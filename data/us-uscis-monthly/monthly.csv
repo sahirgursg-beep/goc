@@ -1,0 +1,265 @@
+month,form,description,received,approvals,denials,pending,pending_6m,avg_months
+2023-09,I-130,Petition for Alien Relative,77979,67846,5230,1993520,1540888,13.5
+2023-09,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",13811,6603,428,128894,80209,6.8
+2023-09,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),4693,4026,259,60972,32803,21.1
+2023-09,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),18112,6870,509,120901,30014,4.8
+2023-09,I-485,Application to Register Permanent Residence or Adjust Status (Employment),4181,11380,1768,184021,153570,14.1
+2023-09,I-485,Application to Register Permanent Residence or Adjust Status (Family),37706,28145,3642,506812,314942,12.2
+2023-09,I-485,Application to Register Permanent Residence or Adjust Status (Other),2373,2280,556,58525,42628,17.6
+2023-09,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),2257,1688,187,25453,14178,20.5
+2023-09,I-751,Petition to Remove Conditions on Residence,10697,8768,540,243043,181282,23.7
+2023-09,I-765,Application for Employment Authorization,345711,323318,29840,1610255,705365,4.4
+2023-09,N-400,Application for Naturalization,69644,84213,6923,418559,100851,6.5
+2023-10,I-130,Petition for Alien Relative,79709,61575,18639,2007061,1555196,13.2
+2023-10,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",11514,7372,455,132663,83387,7
+2023-10,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),4678,4340,207,61137,32866,19.7
+2023-10,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),21880,6975,512,134684,38106,5.7
+2023-10,I-485,Application to Register Permanent Residence or Adjust Status (Employment),14943,6963,1014,191561,154703,16.2
+2023-10,I-485,Application to Register Permanent Residence or Adjust Status (Family),36493,29336,3282,509361,316705,11.9
+2023-10,I-485,Application to Register Permanent Residence or Adjust Status (Other),2446,2289,325,58614,43044,17
+2023-10,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),2276,2111,146,25477,13506,17.1
+2023-10,I-751,Petition to Remove Conditions on Residence,9835,8689,473,243780,182536,23.5
+2023-10,I-765,Application for Employment Authorization,381527,331629,29957,1574518,685814,4
+2023-10,N-400,Application for Naturalization,69523,63078,6954,417681,99234,6.4
+2023-12,I-130,Petition for Alien Relative,77435,59070,7794,2042955,1600707,21.9
+2023-12,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",11646,6893,352,140490,91131,7.2
+2023-12,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),4997,3640,220,63706,34903,18.7
+2023-12,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),28201,9514,424,164215,55219,5.4
+2023-12,I-485,Application to Register Permanent Residence or Adjust Status (Employment),11701,5225,742,204631,152503,13
+2023-12,I-485,Application to Register Permanent Residence or Adjust Status (Family),37190,26702,3245,527964,333161,12.3
+2023-12,I-485,Application to Register Permanent Residence or Adjust Status (Other),3171,2280,270,58017,42464,16.6
+2023-12,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),2441,1633,171,28320,15259,18.2
+2023-12,I-751,Petition to Remove Conditions on Residence,9407,6374,475,249318,188579,25
+2023-12,I-765,Application for Employment Authorization,361654,361510,29713,1553098,644303,4.3
+2023-12,N-400,Application for Naturalization,64383,55063,5773,416964,96105,6.6
+2024-07,I-130,Petition for Alien Relative,75636,64230,9222,2189622,1714949,15
+2024-07,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",12585,6904,584,170959,118125,11.2
+2024-07,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),5770,3342,147,88614,52826,16.4
+2024-07,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),12590,6920,1692,156790,90723,7.1
+2024-07,I-485,Application to Register Permanent Residence or Adjust Status (Employment),9514,16231,1460,183441,139356,11.2
+2024-07,I-485,Application to Register Permanent Residence or Adjust Status (Family),39280,40776,4729,523124,319057,11.3
+2024-07,I-485,Application to Register Permanent Residence or Adjust Status (Other),2105,1950,289,58157,42696,19.4
+2024-07,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),4285,1013,92,44405,23505,15.9
+2024-07,I-751,Petition to Remove Conditions on Residence,4414,11243,400,228941,185654,23.8
+2024-07,I-765,Application for Employment Authorization,416776,395766,42350,1292801,538601,3.7
+2024-07,N-400,Application for Naturalization,92498,67437,6305,483611,75545,5.9
+2024-09,I-130,Petition for Alien Relative,75544,57514,9000,2207387,1800711,17.5
+2024-09,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",11899,6024,478,181482,127168,11.1
+2024-09,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),5459,7693,247,84766,55326,13.5
+2024-09,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),10833,13464,202,151425,97685,6.7
+2024-09,I-485,Application to Register Permanent Residence or Adjust Status (Employment),6801,1637,1626,182313,144708,25.3
+2024-09,I-485,Application to Register Permanent Residence or Adjust Status (Family),38409,35648,5179,515925,333050,12
+2024-09,I-485,Application to Register Permanent Residence or Adjust Status (Other),1936,2142,303,57737,45220,15.1
+2024-09,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),4486,3837,118,46700,22464,12.8
+2024-09,I-751,Petition to Remove Conditions on Residence,5677,10487,426,216281,185432,22.8
+2024-09,I-765,Application for Employment Authorization,356947,411996,27490,1196046,546496,3.2
+2024-09,N-400,Application for Naturalization,88501,73159,5646,517125,96571,6.2
+2024-11,I-130,Petition for Alien Relative,84086,46324,3500,2271955,1830398,17.6
+2024-11,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",11822,5925,545,193853,138408,10.9
+2024-11,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),7132,9483,255,79136,47175,11.6
+2024-11,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),19892,7269,326,169727,101700,10.1
+2024-11,I-485,Application to Register Permanent Residence or Adjust Status (Employment),13575,9820,1096,185831,138046,10.6
+2024-11,I-485,Application to Register Permanent Residence or Adjust Status (Family),40239,26896,4115,539303,329757,13.1
+2024-11,I-485,Application to Register Permanent Residence or Adjust Status (Other),1603,1491,214,57634,47229,21.4
+2024-11,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),4971,6524,133,44859,19825,9
+2024-11,I-751,Petition to Remove Conditions on Residence,9502,9215,356,212525,178161,21.9
+2024-11,I-765,Application for Employment Authorization,423242,369824,23880,1202301,525435,2.5
+2024-11,N-400,Application for Naturalization,85640,66293,5441,533709,111709,6.1
+2024-12,I-130,Petition for Alien Relative,89686,45019,7232,2313876,1853955,16.8
+2024-12,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",12299,5708,630,199910,142558,11.3
+2024-12,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),7082,8310,316,77686,44355,11.5
+2024-12,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),20685,8663,309,181390,104912,8.8
+2024-12,I-485,Application to Register Permanent Residence or Adjust Status (Employment),10847,6453,1000,189370,137103,11.5
+2024-12,I-485,Application to Register Permanent Residence or Adjust Status (Family),41686,27556,4015,549946,331244,11.8
+2024-12,I-485,Application to Register Permanent Residence or Adjust Status (Other),1696,1175,204,58039,48027,22.1
+2024-12,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),5957,4799,161,45907,19049,9.1
+2024-12,I-751,Petition to Remove Conditions on Residence,12448,7449,334,217205,175256,22.6
+2024-12,I-765,Application for Employment Authorization,415609,401008,26989,1190183,507833,3
+2024-12,N-400,Application for Naturalization,74910,66998,5815,535601,119145,6.1
+2025-01,I-130,Petition for Alien Relative,94739,49395,8332,2355271,1872469,17.4
+2025-01,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",10725,6018,626,204129,146727,12.1
+2025-01,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),7105,8509,274,76107,41168,11.9
+2025-01,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),22880,10034,275,194437,106558,8.3
+2025-01,I-485,Application to Register Permanent Residence or Adjust Status (Employment),9334,8733,1291,201863,146952,11.7
+2025-01,I-485,Application to Register Permanent Residence or Adjust Status (Family),46129,30699,4950,560941,331678,12.2
+2025-01,I-485,Application to Register Permanent Residence or Adjust Status (Other),1687,1538,294,45302,37447,21.8
+2025-01,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),5289,5594,195,45371,17968,9.1
+2025-01,I-751,Petition to Remove Conditions on Residence,13768,8052,373,222491,170974,22.8
+2025-01,I-765,Application for Employment Authorization,516330,443947,51664,1219526,499266,3.6
+2025-01,N-400,Application for Naturalization,87174,74957,6914,540820,127193,6.4
+2025-02,I-130,Petition for Alien Relative,84355,51220,8434,2384024,1889486,18.4
+2025-02,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",9035,6659,533,205998,150914,10.7
+2025-02,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),6111,9012,253,73067,38546,11.6
+2025-02,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),24385,10984,298,207564,109059,8.2
+2025-02,I-485,Application to Register Permanent Residence or Adjust Status (Employment),8484,8892,1519,186955,133623,11.3
+2025-02,I-485,Application to Register Permanent Residence or Adjust Status (Family),43347,25479,5159,573826,338195,13.8
+2025-02,I-485,Application to Register Permanent Residence or Adjust Status (Other),1686,2037,269,57676,47633,19.2
+2025-02,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),6617,6846,187,44964,16780,8.4
+2025-02,I-751,Petition to Remove Conditions on Residence,15152,9705,353,226832,165557,22.3
+2025-02,I-765,Application for Employment Authorization,496399,258214,27519,1420295,488237,4.1
+2025-02,N-400,Application for Naturalization,79442,76002,7847,531595,129981,6.4
+2025-03,I-130,Petition for Alien Relative,91037,63556,6249,2408119,1892511,18.9
+2025-03,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",9641,7722,580,207378,155464,10.2
+2025-03,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),6126,6922,208,72181,37477,11.5
+2025-03,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),26187,8065,302,225208,114521,8.3
+2025-03,I-485,Application to Register Permanent Residence or Adjust Status (Employment),6505,7336,1398,185050,132362,12
+2025-03,I-485,Application to Register Permanent Residence or Adjust Status (Family),42729,21233,4868,592146,346432,15.3
+2025-03,I-485,Application to Register Permanent Residence or Adjust Status (Other),1669,2126,374,56892,46880,20.2
+2025-03,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),7844,4682,89,48156,17081,8
+2025-03,I-751,Petition to Remove Conditions on Residence,16272,6603,374,236840,164568,21.9
+2025-03,I-765,Application for Employment Authorization,528151,297357,22488,2100110,930417,3.5
+2025-03,N-400,Application for Naturalization,96982,83989,8034,538903,128946,6.4
+2025-04,I-130,Petition for Alien Relative,86126,74051,12397,2414723,1899108,17
+2025-04,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",10370,7039,642,210086,161627,8.9
+2025-04,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),6535,1095,93,77345,41419,14.9
+2025-04,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),27173,5662,282,246689,123202,8.5
+2025-04,I-485,Application to Register Permanent Residence or Adjust Status (Employment),6973,7906,1453,182819,138777,11.9
+2025-04,I-485,Application to Register Permanent Residence or Adjust Status (Family),45686,30910,6556,601381,358426,12
+2025-04,I-485,Application to Register Permanent Residence or Adjust Status (Other),1593,2078,318,55810,46556,20.9
+2025-04,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),8418,1054,65,55384,19463,9.9
+2025-04,I-751,Petition to Remove Conditions on Residence,14184,6486,380,244076,164962,24.5
+2025-04,I-765,Application for Employment Authorization,492135,357844,24130,1870157,563647,2.9
+2025-04,N-400,Application for Naturalization,93866,88488,8604,535141,118459,6.4
+2025-05,I-130,Petition for Alien Relative,83758,78368,12951,2416102,1916571,15.4
+2025-05,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",10319,5410,671,214343,168362,8.6
+2025-05,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),6236,899,113,82549,46589,16.8
+2025-05,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),23881,3376,226,267090,136077,9.5
+2025-05,I-485,Application to Register Permanent Residence or Adjust Status (Employment),6563,8040,1091,180445,141810,11.1
+2025-05,I-485,Application to Register Permanent Residence or Adjust Status (Family),45424,44518,5985,597695,367356,9.9
+2025-05,I-485,Application to Register Permanent Residence or Adjust Status (Other),1540,1877,262,55222,46639,22.2
+2025-05,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),8382,699,107,62934,22554,12.5
+2025-05,I-751,Petition to Remove Conditions on Residence,12597,5237,259,251159,170202,22.1
+2025-05,I-765,Application for Employment Authorization,395958,311684,78588,1753599,506084,2.6
+2025-05,N-400,Application for Naturalization,84238,82102,7488,530238,118829,6.1
+2025-06,I-130,Petition for Alien Relative,77112,77411,9414,2411946,1928316,13.9
+2025-06,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",8643,4718,773,217571,173348,9.8
+2025-06,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),5719,952,87,87287,51589,15.6
+2025-06,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),21510,1647,277,286309,148186,11.6
+2025-06,I-485,Application to Register Permanent Residence or Adjust Status (Employment),9383,11199,968,177711,138329,10.1
+2025-06,I-485,Application to Register Permanent Residence or Adjust Status (Family),41900,47713,5595,586762,365530,8.9
+2025-06,I-485,Application to Register Permanent Residence or Adjust Status (Other),1734,1667,291,55038,46623,22.4
+2025-06,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),7584,613,98,69887,26314,12.1
+2025-06,I-751,Petition to Remove Conditions on Residence,12795,7299,235,256168,173881,21.1
+2025-06,I-765,Application for Employment Authorization,358919,275035,24585,1813690,541870,2.5
+2025-06,N-400,Application for Naturalization,80259,70704,7105,532310,112551,6.5
+2025-07,I-130,Petition for Alien Relative,81780,84470,12169,2404876,1942951,14.3
+2025-07,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",10914,5784,786,221992,177517,10
+2025-07,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),6598,1330,91,92479,56729,16.3
+2025-07,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),19354,2265,207,302775,167277,11.6
+2025-07,I-485,Application to Register Permanent Residence or Adjust Status (Employment),11991,12520,954,176266,134649,9.6
+2025-07,I-485,Application to Register Permanent Residence or Adjust Status (Family),48064,52181,6556,576735,365642,8.8
+2025-07,I-485,Application to Register Permanent Residence or Adjust Status (Other),1923,1971,328,54757,46804,22.2
+2025-07,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),9261,987,64,78117,30489,12.7
+2025-07,I-751,Petition to Remove Conditions on Residence,13393,10413,222,258982,177959,19.2
+2025-07,I-765,Application for Employment Authorization,374325,294232,30710,1859361,672052,2.5
+2025-07,N-400,Application for Naturalization,80119,72334,7743,532052,110789,6.4
+2025-10,I-130,Petition for Alien Relative,72830,76122,9902,2361576,1961328,15
+2025-10,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",12110,6437,778,237524,193835,9.2
+2025-10,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),4663,1999,138,100895,70257,15.3
+2025-10,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),9059,1954,186,323471,235832,12.9
+2025-10,I-485,Application to Register Permanent Residence or Adjust Status (Employment),27938,9171,822,190583,130885,11.8
+2025-10,I-485,Application to Register Permanent Residence or Adjust Status (Family),37288,40594,4947,535564,367016,8.6
+2025-10,I-485,Application to Register Permanent Residence or Adjust Status (Other),2217,2923,431,48756,43150,22.5
+2025-10,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),8926,2151,87,96569,48957,8.6
+2025-10,I-751,Petition to Remove Conditions on Residence,11928,10286,191,264972,193627,20.9
+2025-10,I-765,Application for Employment Authorization,237428,233842,19939,1679166,1028964,3.6
+2025-10,N-400,Application for Naturalization,169159,58692,6852,641468,130810,6.7
+2025-12,I-130,Petition for Alien Relative,63453,53932,4701,2362651,1993341,16.1
+2025-12,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",13118,4795,655,251172,204960,9.1
+2025-12,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),4487,598,54,107056,79291,19.5
+2025-12,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),8598,41,14,336589,274207,19.4
+2025-12,I-485,Application to Register Permanent Residence or Adjust Status (Employment),14907,7513,591,214585,131810,10.3
+2025-12,I-485,Application to Register Permanent Residence or Adjust Status (Family),36012,24627,3853,539811,384530,9.4
+2025-12,I-485,Application to Register Permanent Residence or Adjust Status (Other),2859,844,276,53142,43838,22.1
+2025-12,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),8807,21,6,112124,62724,16.2
+2025-12,I-751,Petition to Remove Conditions on Residence,12664,5728,155,276028,206072,22.5
+2025-12,I-765,Application for Employment Authorization,187268,124110,14170,1622351,1057281,4.1
+2025-12,N-400,Application for Naturalization,42569,42512,5168,622664,168881,6.8
+2026-02,I-130,Petition for Alien Relative,50534,42813,6669,2357158,2020098,14.8
+2026-02,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",17369,4485,445,269317,217358,8.7
+2026-02,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),3722,370,61,113718,88981,26.1
+2026-02,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),4813,10,21,348318,302719,23.8
+2026-02,I-485,Application to Register Permanent Residence or Adjust Status (Employment),13391,12239,919,217117,130197,9
+2026-02,I-485,Application to Register Permanent Residence or Adjust Status (Family),36702,21670,3885,554391,404808,9.2
+2026-02,I-485,Application to Register Permanent Residence or Adjust Status (Other),4324,856,211,58340,44931,22.9
+2026-02,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),7729,2,7,125531,78494,87.6
+2026-02,I-751,Petition to Remove Conditions on Residence,13153,5318,225,289491,217999,26.3
+2026-02,I-765,Application for Employment Authorization,209279,102530,12031,1775015,1175147,4.8
+2026-02,N-400,Application for Naturalization,44508,23626,4462,647193,234728,7.9
+2026-03,I-130,Petition for Alien Relative,60560,44771,23232,2366204,2036406,18.1
+2026-03,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",33288,4918,479,297394,234126,9.3
+2026-03,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),4662,769,85,117410,92905,25
+2026-03,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),3439,25,21,351423,312848,21.3
+2026-03,I-485,Application to Register Permanent Residence or Adjust Status (Employment),22301,20885,1047,217374,124297,8.1
+2026-03,I-485,Application to Register Permanent Residence or Adjust Status (Family),59202,26141,4843,582487,422870,9.8
+2026-03,I-485,Application to Register Permanent Residence or Adjust Status (Other),4109,1003,339,60729,45372,26.4
+2026-03,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),9928,41,12,135058,86656,24.1
+2026-03,I-751,Petition to Remove Conditions on Residence,16505,5186,547,299880,223337,27.9
+2026-03,I-765,Application for Employment Authorization,262829,105371,15051,1918736,1226826,4.5
+2026-03,N-400,Application for Naturalization,49630,26868,5424,663951,282227,8.6
+2026-04,I-130,Petition for Alien Relative,58222,35174,14708,2383998,2062983,19.1
+2026-04,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",11318,4865,604,303207,240938,9.9
+2026-04,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),5104,707,88,121860,96765,25.8
+2026-04,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),2665,23,38,353450,321681,29.8
+2026-04,I-485,Application to Register Permanent Residence or Adjust Status (Employment),45289,16890,1268,244568,134731,8.9
+2026-04,I-485,Application to Register Permanent Residence or Adjust Status (Family),33780,20447,4526,591298,432507,11.2
+2026-04,I-485,Application to Register Permanent Residence or Adjust Status (Other),4140,897,210,64141,46464,30.3
+2026-04,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),7318,22,5,142754,95511,34.3
+2026-04,I-751,Petition to Remove Conditions on Residence,16544,3916,489,312025,230485,26
+2026-04,I-765,Application for Employment Authorization,240636,109104,16575,2032567,1277556,4.6
+2026-04,N-400,Application for Naturalization,47630,22560,5009,683960,419201,9.5
+2026-05,I-130,Petition for Alien Relative,56320,26751,5510,2424101,2108153,18.4
+2026-05,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",10338,4999,529,308016,247073,9.7
+2026-05,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),4851,676,96,125883,100537,29.6
+2026-05,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),1846,27,129,354649,329417,23.2
+2026-05,I-485,Application to Register Permanent Residence or Adjust Status (Employment),35787,12848,863,266656,139696,9.3
+2026-05,I-485,Application to Register Permanent Residence or Adjust Status (Family),31095,13597,3829,604796,443038,11.9
+2026-05,I-485,Application to Register Permanent Residence or Adjust Status (Other),3137,820,202,66335,48444,25.2
+2026-05,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),5470,29,7,148166,104667,28.5
+2026-05,I-751,Petition to Remove Conditions on Residence,17295,3030,186,325956,239651,24.3
+2026-05,I-765,Application for Employment Authorization,202820,96630,24454,2119836,1327968,4.7
+2026-05,N-400,Application for Naturalization,49534,17038,3757,712572,441362,10.1
+2026-06,I-130,Petition for Alien Relative,54503,28945,5362,2431662,2119021,17.1
+2026-06,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",8365,4740,694,311184,252851,10.7
+2026-06,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),5207,974,117,130090,103653,29.3
+2026-06,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),1774,89,281,355371,336679,21.5
+2026-06,I-485,Application to Register Permanent Residence or Adjust Status (Employment),16657,12216,1076,270157,138889,10
+2026-06,I-485,Application to Register Permanent Residence or Adjust Status (Family),30431,20910,4496,610101,449262,11.4
+2026-06,I-485,Application to Register Permanent Residence or Adjust Status (Other),4608,634,196,70206,50772,23.9
+2026-06,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),4031,49,32,152175,112279,29.1
+2026-06,I-751,Petition to Remove Conditions on Residence,17246,3422,174,339830,247942,22.7
+2026-06,I-765,Application for Employment Authorization,175621,159956,21545,2112052,1368866,5
+2026-06,N-400,Application for Naturalization,53392,18439,3852,744412,458485,10.7
+2026-07,I-130,Petition for Alien Relative,54475,30430,5480,2451921,2142026,17.7
+2026-07,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",7674,5476,775,312489,256364,10.4
+2026-07,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),5174,827,128,134162,106277,30.6
+2026-07,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),1355,308,318,355379,342636,22.2
+2026-07,I-485,Application to Register Permanent Residence or Adjust Status (Employment),14109,12927,1169,269963,136226,10.5
+2026-07,I-485,Application to Register Permanent Residence or Adjust Status (Family),29317,28271,6039,604449,446387,11.8
+2026-07,I-485,Application to Register Permanent Residence or Adjust Status (Other),4353,699,192,73649,52750,27.1
+2026-07,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),3300,60,15,155341,118087,21.3
+2026-07,I-751,Petition to Remove Conditions on Residence,15548,3845,467,350668,256939,23.5
+2026-07,I-765,Application for Employment Authorization,153170,135089,30068,2100336,1383136,5.8
+2026-07,N-400,Application for Naturalization,55579,16514,4160,778489,485003,11.4
+2026-08,I-130,Petition for Alien Relative,54973,28025,14704,2475445,2165902,18.1
+2026-08,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",6702,4516,828,313952,263445,10.4
+2026-08,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),5274,786,105,138562,109605,29.9
+2026-08,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),1213,386,434,355520,345741,20.6
+2026-08,I-485,Application to Register Permanent Residence or Adjust Status (Employment),13797,11694,1323,270857,137354,11.8
+2026-08,I-485,Application to Register Permanent Residence or Adjust Status (Family),29085,25232,5930,601751,449160,12.4
+2026-08,I-485,Application to Register Permanent Residence or Adjust Status (Other),4242,746,204,77774,56614,22.1
+2026-08,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),2620,77,20,157877,126850,16.3
+2026-08,I-751,Petition to Remove Conditions on Residence,14018,3534,983,360671,268379,21.9
+2026-08,I-765,Application for Employment Authorization,130329,125318,29906,1921541,1252419,6.8
+2026-08,N-400,Application for Naturalization,54492,15349,4213,813453,513462,12.7
+2026-09,I-130,Petition for Alien Relative,65887,28880,5714,2512691,2194897,17.3
+2026-09,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",6970,4021,890,316010,269683,10.7
+2026-09,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),6391,660,108,144267,113759,29.9
+2026-09,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),1149,652,466,355314,347613,21.5
+2026-09,I-485,Application to Register Permanent Residence or Adjust Status (Employment),17190,8068,1497,278532,155350,12.9
+2026-09,I-485,Application to Register Permanent Residence or Adjust Status (Family),40845,26428,5903,609857,450070,12.1
+2026-09,I-485,Application to Register Permanent Residence or Adjust Status (Other),5647,2231,473,81711,59999,11.5
+2026-09,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),2464,38,40,160269,136231,66.1
+2026-09,I-751,Petition to Remove Conditions on Residence,13073,2991,158,370542,280638,21.2
+2026-09,I-765,Application for Employment Authorization,137669,132180,31973,1896913,1280328,6.9
+2026-09,N-400,Application for Naturalization,52297,19187,4227,842677,539333,13.5
