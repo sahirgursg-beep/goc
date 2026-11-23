@@ -3,7 +3,9 @@
 
 Usage: python3 site/build.py   (from the repo root)
 """
-import csv, html, json, re, shutil
+import csv, html, json, re, shutil, sys
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import uk_sponsors
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -100,7 +102,7 @@ def tag(slug):
     return f'<span class="tag {group}">{e(label)}</span>'
 
 
-def crs_chart(draws, months=24):
+def crs_chart(draws, months=24, autoscale=False):
     since = (date.today() - timedelta(days=months * 30.5)).isoformat()
     pts = [d for d in draws if d["date"] >= since and d["crs_cutoff"]]
     if not pts:
@@ -110,10 +112,13 @@ def crs_chart(draws, months=24):
     d1 = datetime.strptime(max(p["date"] for p in pts), "%Y-%m-%d")
     span = max((d1 - d0).days, 1)
     lo, hi = min(300, min(p["crs_cutoff"] for p in pts) // 100 * 100), 900
+    if autoscale:
+        lo = max(0, (min(p["crs_cutoff"] for p in pts) - 20) // 50 * 50)
+        hi = min(1200, (max(p["crs_cutoff"] for p in pts) + 70) // 50 * 50)
     x = lambda d: L + (datetime.strptime(d, "%Y-%m-%d") - d0).days / span * (W - L - R)
     y = lambda v: T + (hi - min(max(v, lo), hi)) / (hi - lo) * (H - T - B)
     g = []
-    for v in range(lo, hi + 1, 100):
+    for v in range(lo, hi + 1, 100 if hi - lo > 300 else 50):
         g.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#E3E9EE"/>'
                  f'<text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end" font-size="12" fill="#627D98">{v}</text>')
     m = d0.replace(day=1)
@@ -130,7 +135,7 @@ def crs_chart(draws, months=24):
     present = {CAT.get(p["category"], ("", "category"))[1] for p in pts}
     legend = "".join(f'<span><i style="background:{c}"></i>{e(t)}</span>' for k, t, c in GROUPS if k in present)
     return (f'<figure class="chart" style="margin:0"><svg viewBox="0 0 {W} {H}" role="img" aria-label="Lowest CRS score invited in each Express Entry draw over the last {months} months">'
-            f'{"".join(g)}{dots}</svg><figcaption class="legend">{legend}<span>Dot size: number of invitations. Scores above 900 are drawn at the top.</span></figcaption></figure>')
+            f'{"".join(g)}{dots}</svg><figcaption class="legend">{legend}<span>Dot size: number of invitations.{"" if autoscale else " Scores above 900 are drawn at the top."}</span></figcaption></figure>')
 
 
 def pool_bars(p):
@@ -194,10 +199,58 @@ def ee_pages(pages):
 <tbody>{rows}</tbody></table></div>
 <p class="note">Source: Immigration, Refugees and Citizenship Canada, Express Entry rounds of invitations. Draw 91 was published as two rounds, 91a and 91b.</p>
 </div></section>
+<!--CATS-->
 <script>
 (function(){{var b=[].slice.call(document.querySelectorAll('.filters button')),r=[].slice.call(document.querySelectorAll('tbody tr'));
 b.forEach(function(x){{x.addEventListener('click',function(){{var f=x.dataset.f;b.forEach(function(y){{y.setAttribute('aria-pressed',y===x);}});r.forEach(function(t){{t.hidden=!!f&&t.dataset.c!==f;}});}});}});}})();
 </script>"""
+    body_main = body
+    # ---- one page per program/category
+    cat_links = []
+    for c in cats:
+        ds = [d for d in draws if d["category"] == c]
+        if len(ds) < 3:
+            continue
+        label = "all-program" if c == "general" else CAT.get(c, (c,))[0]
+        url = f"/canada/express-entry/draws/{c}/"
+        cat_links.append(f'<a href="{url}">{e(label)}</a> <span class="note">{len(ds)}</span>')
+        lastc = ds[0]
+        cut = [d["crs_cutoff"] for d in ds[:10] if d["crs_cutoff"]]
+        by_year = {}
+        for d in ds:
+            y = d["date"][:4]
+            by_year.setdefault(y, [0, 0, []])
+            by_year[y][0] += 1
+            by_year[y][1] += d["invitations"] or 0
+            if d["crs_cutoff"]:
+                by_year[y][2].append(d["crs_cutoff"])
+        yrows = "".join(f'<tr><td>{y}</td><td class="num">{n}</td><td class="num">{fmt(inv)}</td><td class="num">{min(cs) if cs else "–"}</td><td class="num">{max(cs) if cs else "–"}</td></tr>'
+                        for y, (n, inv, cs) in sorted(by_year.items(), reverse=True))
+        drows = "".join(f'<tr><td class="num">{e(d["id"])}</td><td>{human(d["date"])}</td><td class="note">{e(d["name"])}</td><td class="num">{fmt(d["invitations"])}</td><td class="num"><b>{fmt(d["crs_cutoff"])}</b></td></tr>' for d in ds)
+        body = intro(f"Express Entry {label} draws",
+                     f'Every {e(label)} round of invitations, {len(ds)} in total since {human(ds[-1]["date"])}. '
+                     f'Latest: <b>#{e(lastc["id"])} on {human(lastc["date"])}</b>, CRS {fmt(lastc["crs_cutoff"])}, {fmt(lastc["invitations"])} invitations.',
+                     [("/", "VisaTide"), ("/canada/express-entry/draws/", "Express Entry draws")])
+        body += f"""<section><div class="wrap grid">
+<div class="card"><div class="k">Latest cut-off</div><div class="v">CRS {fmt(lastc["crs_cutoff"])}</div><div class="n">draw #{e(lastc["id"])}, {human(lastc["date"])}</div></div>
+<div class="card"><div class="k">Last {len(cut)} draws</div><div class="v">{min(cut) if cut else "–"}–{max(cut) if cut else "–"}</div><div class="n">lowest and highest cut-off, average {round(sum(cut) / len(cut)) if cut else "–"}</div></div>
+<div class="card"><div class="k">Invitations in {year}</div><div class="v">{fmt(by_year.get(year, [0, 0])[1])}</div><div class="n">across {by_year.get(year, [0])[0]} draws</div></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<h2>Cut-off scores over time</h2>
+{crs_chart(ds, months=60, autoscale=True)}
+<div style="height:28px"></div>
+<h2>By year</h2>
+<div class="tablewrap" style="max-width:720px"><table><thead><tr><th>Year</th><th class="num">Draws</th><th class="num">Invitations</th><th class="num">Lowest cut-off</th><th class="num">Highest cut-off</th></tr></thead><tbody>{yrows}</tbody></table></div>
+<div style="height:28px"></div>
+<h2>All {e(label)} draws</h2>
+<div class="tablewrap"><table><thead><tr><th class="num">#</th><th>Date</th><th>Round name</th><th class="num">Invitations</th><th class="num">CRS cut-off</th></tr></thead><tbody>{drows}</tbody></table></div>
+<p class="note">Source: Immigration, Refugees and Citizenship Canada, Express Entry rounds of invitations. Past cut-offs do not predict future ones.</p>
+</div></section>"""
+        pages[url] = page(url, f"Express Entry {label} draws: latest CRS {lastc['crs_cutoff']} | VisaTide",
+                          f"All {len(ds)} Express Entry {label} draws with CRS cut-offs and invitations. Latest: #{lastc['id']} on {human(lastc['date'])}, CRS {lastc['crs_cutoff']}.", body, "ee")
+    body = body_main.replace("<!--CATS-->", '<p class="note">Draw history by program: ' + " · ".join(cat_links) + "</p>")
+
     pages["/canada/express-entry/draws/"] = page("/canada/express-entry/draws/", "Express Entry draws: all rounds and CRS cut-offs | VisaTide",
                                                  f"Every Express Entry draw since 2015 with CRS cut-off scores and invitations. Latest: #{last['id']}, CRS {last['crs_cutoff']} on {human(last['date'])}.",
                                                  body, "ee")
@@ -243,6 +296,7 @@ def uk_pages(pages):
         pages[f"/uk/sponsor-register/changes/{v}/"] = page(f"/uk/sponsor-register/changes/{v}/", f"UK sponsor register changes, {human(v)} | VisaTide",
             f"{len(d['added'])} sponsors added, {len(d['removed'])} removed and {len(d['rating_changes'])} rating changes in the {human(v)} Home Office register.", body, "uk")
 
+    ux = uk_sponsors.build(pages, page, intro, fmt, human, DATA, DIST, cur["version"])
     routes = sorted(cur["routes"].items(), key=lambda kv: -kv[1])
     mx = routes[0][1]
     route_bars = '<div class="bars">' + "".join(
@@ -265,15 +319,53 @@ def uk_pages(pages):
 <div class="card"><div class="k">Skilled Worker licences</div><div class="v">{fmt(cur["routes"].get("Skilled Worker"))}</div><div class="n">the largest route by far</div></div>
 <div class="card"><div class="k">Tracking since</div><div class="v" style="font-size:26px;margin-top:8px">{human(started)}</div><div class="n">{len(changes)} updates compared so far</div></div>
 </div></div></section>
+<section style="padding-top:0"><div class="wrap">
+<div class="grid">
+<a class="card" href="/uk/sponsor-register/search/" style="text-decoration:none;color:inherit"><div class="k">Search</div><h3 style="margin:6px 0">Is this company a licensed sponsor?</h3><p class="note" style="margin:0">Look up any of the {fmt(ux["orgs"])} organisations by name.</p></a>
+<a class="card" href="/uk/sponsor-register/towns/" style="text-decoration:none;color:inherit"><div class="k">Browse</div><h3 style="margin:6px 0">Sponsors by town</h3><p class="note" style="margin:0">{ux["towns"]} towns and cities with at least 25 licensed sponsors.</p></a>
+<a class="card" href="/uk/sponsor-register/b-rated/" style="text-decoration:none;color:inherit"><div class="k">Compliance</div><h3 style="margin:6px 0">B-rated sponsors</h3><p class="note" style="margin:0">{fmt(ux["brated"])} organisations that cannot assign new certificates for now.</p></a>
+</div>
+<h3 style="margin-top:28px">Largest towns</h3><p class="note">{ux["top_towns"]}</p>
+</div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Changes by update</h2>
 <p class="sub">Each row compares one version of the register with the previous one.</p>{log}</div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Licences by route</h2>
 <p class="sub">An organisation can hold licences for several routes. Routes with fewer than 50 licences are left out.</p>{route_bars}
+<h3 style="margin-top:24px">Sponsors by route</h3><ul>{ux["routes_links"]}</ul>
 <p class="note">Source: Home Office, Register of licensed sponsors: workers (GOV.UK), published under the Open Government Licence v3.0.</p></div></section>"""
     pages["/uk/sponsor-register/"] = page("/uk/sponsor-register/", "UK sponsor register changes: added, removed and downgraded sponsors | VisaTide",
         f"Daily changes to the Home Office register of licensed sponsors. {cur['organisations']:,} organisations as of {human(cur['version'])}.", body, "uk")
     return cur, changes
 
+
+
+def line_chart(points, label, fmtv=lambda v: f"{v:g}", w=1000, h=300):
+    """points: list of (YYYY-MM, value). Simple SVG line with month labels."""
+    pts = [(m, v) for m, v in points if v is not None]
+    if len(pts) < 2:
+        return ""
+    L, R, T, B = 64, 40, 14, 34
+    lo, hi = 0, max(v for _, v in pts) * 1.1 or 1
+    n = len(pts) - 1
+    x = lambda i: L + i / n * (w - L - R)
+    y = lambda v: T + (hi - v) / (hi - lo) * (h - T - B)
+    grid = []
+    for k in range(5):
+        v = lo + (hi - lo) * k / 4
+        grid.append(f'<line x1="{L}" x2="{w - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#E3E9EE"/><text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end" font-size="12" fill="#627D98">{fmtv(round(v, 1))}</text>')
+    step = max(1, len(pts) // 8)
+    for i, (m, _) in enumerate(pts):
+        if i % step == 0 or i == n:
+            grid.append(f'<text x="{x(i):.1f}" y="{h - 10}" text-anchor="middle" font-size="12" fill="#627D98">{datetime.strptime(m + "-01", "%Y-%m-%d").strftime("%b %Y")}</text>')
+    path = " ".join(f'{"M" if i == 0 else "L"}{x(i):.1f},{y(v):.1f}' for i, (_, v) in enumerate(pts))
+    dots = "".join(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="3.5" fill="#0B2545"><title>{datetime.strptime(m + "-01", "%Y-%m-%d").strftime("%B %Y")}: {fmtv(v)}</title></circle>' for i, (m, v) in enumerate(pts))
+    return (f'<figure class="chart" style="margin:0"><svg viewBox="0 0 {w} {h}" role="img" aria-label="{e(label)}">{"".join(grid)}'
+            f'<path d="{path}" fill="none" stroke="#13A89E" stroke-width="2.5"/>{dots}</svg></figure>')
+
+
+def form_slug(form, desc):
+    m = re.search(r"\(([^)]+)\)\s*$", desc)
+    return (form + ("-" + m.group(1) if m else "")).lower().replace(" ", "-")
 
 # ---------- USCIS monthly ----------
 
@@ -323,7 +415,7 @@ def us_pages(pages):
         dv = (r["avg_months"] - pr["avg_months"]) if pr and pr["avg_months"] is not None and r["avg_months"] is not None else None
         dcell = "" if dv is None else (f'<span class="down">+{dv:.1f}</span>' if dv > 0 else f'<span class="up">{dv:.1f}</span>' if dv < 0 else "0.0")
         share = f'{r["pending_6m"] / r["pending"] * 100:.0f}%' if r["pending"] and r["pending_6m"] is not None else "–"
-        trs.append(f'<tr><td><b>{e(r["form"])}</b><div class="note">{e(r["description"])}</div></td>'
+        trs.append(f'<tr><td><b><a href="/us/uscis/{form_slug(r["form"], r["description"])}/">{e(r["form"])}</a></b><div class="note">{e(r["description"])}</div></td>'
                    f'<td class="num">{fmt(r["received"])}</td><td class="num">{fmt(r["approvals"])}</td><td class="num">{fmt(r["denials"])}</td>'
                    f'<td class="num">{fmt(r["pending"])}<div class="note">{share} over 6 months</div></td>'
                    f'<td class="num"><b>{r["avg_months"] if r["avg_months"] is not None else "–"}</b><div class="note">{dcell}</div></td>'
@@ -350,6 +442,43 @@ def us_pages(pages):
 <tbody>{"".join(trs)}</tbody></table></div>
 <p class="note">Source: USCIS, Application Processing Data reported monthly to Congress under the Consolidated Appropriations Act, 2022. USCIS notes that pending counts can’t be derived from earlier months because of transfers and administrative closures, and that its averages can differ from the processing times shown elsewhere on uscis.gov.</p>
 </div></section>"""
+    for r in cur:
+        hist = by[key(r)]
+        ms = sorted(hist)
+        sl = form_slug(r["form"], r["description"])
+        sub = short(r["description"])
+        name = f'{r["form"]} ({sub})' if sub != r["description"] else r["form"]
+        rows_h = "".join(
+            f'<tr><td>{month_name(m)}</td><td class="num">{fmt(hist[m]["received"])}</td><td class="num">{fmt(hist[m]["approvals"])}</td>'
+            f'<td class="num">{fmt(hist[m]["denials"])}</td><td class="num">{fmt(hist[m]["pending"])}</td><td class="num"><b>{hist[m]["avg_months"] if hist[m]["avg_months"] is not None else "–"}</b></td></tr>'
+            for m in reversed(ms))
+        avg = [hist[m]["avg_months"] for m in ms if hist[m]["avg_months"] is not None]
+        lo_m = min(ms, key=lambda m: hist[m]["avg_months"] if hist[m]["avg_months"] is not None else 1e9)
+        hi_m = max(ms, key=lambda m: hist[m]["avg_months"] if hist[m]["avg_months"] is not None else -1)
+        dec = (r["approvals"] or 0) + (r["denials"] or 0)
+        rate = f'{(r["approvals"] or 0) / dec * 100:.0f}%' if dec else "–"
+        body = intro(f"{name} processing time and backlog",
+                     f'{e(r["description"])}. USCIS took <b>{r["avg_months"]} months</b> on average to decide these cases in {month_name(latest)}, '
+                     f'and <b>{fmt(r["pending"])}</b> were still pending.', [("/", "VisaTide"), ("/us/uscis/monthly/", "USCIS backlog")])
+        body += f"""<section><div class="wrap grid">
+<div class="card"><div class="k">Average processing time, {month_name(latest)}</div><div class="v">{r["avg_months"]} months</div><div class="n">range in our data: {hist[lo_m]["avg_months"]} ({month_name(lo_m)}) to {hist[hi_m]["avg_months"]} ({month_name(hi_m)})</div></div>
+<div class="card"><div class="k">Pending at month end</div><div class="v">{fmt(r["pending"])}</div><div class="n">{fmt(r["pending_6m"])} pending more than six months</div></div>
+<div class="card"><div class="k">Decided in {month_name(latest)}</div><div class="v">{fmt(dec)}</div><div class="n">{rate} approved, {fmt(r["received"])} new cases received</div></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<h2>Average processing time by month</h2><p class="sub">Months from receipt to decision, averaged over every case USCIS decided that month.</p>
+{line_chart([(m, hist[m]["avg_months"]) for m in ms], f"Average {name} processing time by month", lambda v: f"{v:g}")}
+<div style="height:28px"></div>
+<h2>Pending cases by month</h2>
+{line_chart([(m, hist[m]["pending"]) for m in ms], f"Pending {name} cases by month", lambda v: f"{int(v):,}")}
+<div style="height:28px"></div>
+<h2>Every month we hold</h2>
+<div class="tablewrap"><table><thead><tr><th>Month</th><th class="num">Received</th><th class="num">Approved</th><th class="num">Denied</th><th class="num">Pending</th><th class="num">Avg. months</th></tr></thead><tbody>{rows_h}</tbody></table></div>
+<p class="note">Source: USCIS, Application Processing Data reported monthly to Congress. These are averages for cases decided in each month, not a prediction for any single case; individual cases can take much longer or shorter. Some months were never published at a findable address and are missing.</p>
+</div></section>"""
+        pages[f"/us/uscis/{sl}/"] = page(f"/us/uscis/{sl}/", f"{name} processing time: {r['avg_months']} months ({month_name(latest)}) | VisaTide",
+            f"How long USCIS takes to decide {name}: {r['avg_months']} months on average in {month_name(latest)}, {fmt(r['pending'])} pending. Monthly history since {month_name(ms[0])}.", body, "us")
+
     pages["/us/uscis/monthly/"] = page("/us/uscis/monthly/", f"USCIS backlog and processing times by month ({month_name(latest)}) | VisaTide",
         f"Monthly USCIS data for I-130, I-485, I-765, N-400 and more: received, approved, denied, pending and average processing time. Latest: {month_name(latest)}.", body, "us")
     return {"latest": latest, "cur": cur}
@@ -387,7 +516,7 @@ def build():
 <a class="card" href="/uk/sponsor-register/" style="text-decoration:none;color:inherit">
 <div class="k">United Kingdom · Sponsor register</div><h2 style="margin:6px 0">{fmt(cur["organisations"])} licensed sponsors</h2>
 <p class="note" style="margin:0">{uk_line}</p>
-<p style="margin:14px 0 0"><span style="color:var(--teal-ink);text-decoration:underline">See sponsor register changes</span></p></a>
+<p style="margin:14px 0 0"><span style="color:var(--teal-ink);text-decoration:underline">See sponsor register changes</span> · <span style="color:var(--teal-ink);text-decoration:underline">search a company</span> on the register page</p></a>
 </div></section>
 {us_card}"""
     pages["/"] = page("/", "VisaTide: immigration data for the US, UK and Canada, with history",
