@@ -66,7 +66,7 @@ def build(pages, page, intro, draws, human):
 <label>Your highest level of education<select name="edu">{edu}</select></label>
 </fieldset>
 <fieldset><legend>Language</legend>
-<p class="note">Enter your Canadian Language Benchmark level for each ability. CELPIP scores equal CLB levels. For IELTS, PTE Core, TEF or TCF, convert your scores with <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html" rel="noopener">IRCC's language level tool</a>.</p>
+<p class="note">Enter your Canadian Language Benchmark level for each ability. CELPIP scores equal CLB levels. For IELTS, PTE Core, TEF or TCF, convert your scores first with our <a href="/canada/express-entry/clb-converter/">CLB converter</a>, which uses IRCC's official charts.</p>
 <label>Your first official language<select name="l1lang">{opts([("en", "English"), ("fr", "French")])}</select></label>
 <div class="four">{four("a")}</div>
 <label>Did you also take a test in the other official language?<select name="has2">{opts([("no", "No"), ("yes", "Yes")])}</select></label>
@@ -116,7 +116,8 @@ def build(pages, page, intro, draws, human):
 </div></div></section>
 <script>
 (function(){{var G={json.dumps(GRID, separators=(",", ":"))},CMP={json.dumps(cmp, separators=(",", ":"))};
-var f=document.getElementById('crs');function v(n){{return f.elements[n].value;}}function n(x){{return x===''?null:parseInt(x,10);}}
+var f=document.getElementById('crs');function v(n){{return f.elements[n].value;}}
+new URLSearchParams(location.search).forEach(function(val,key){{var el=f.elements[key];if(el&&[].some.call(el.options||[],function(o){{return o.value===val;}}))el.value=val;}});function n(x){{return x===''?null:parseInt(x,10);}}
 function show(){{f.querySelectorAll('[data-show]').forEach(function(el){{var k=el.getAttribute('data-show');el.hidden=k==='partner'?v('partner')!=='yes':v(k)!=='yes';}});}}
 function calc(){{show();var sp=v('partner')==='yes',i=sp?0:1;
 var a=['l','r','w','s'].map(function(k){{return n(v('a'+k));}});var b=v('has2')==='yes'?['l','r','w','s'].map(function(k){{return n(v('b'+k));}}):null;

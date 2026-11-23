@@ -97,9 +97,9 @@ tr:last-child td{border-bottom:0}
 .calcform fieldset{min-width:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 20px 6px;margin:0 0 16px}
 .calcform legend{font-weight:700;color:var(--navy);font-size:18px;padding:0 6px}
 .calcform label{display:grid;gap:6px;font-size:15px;font-weight:550;margin:0 0 14px}
-.calcform select{width:100%;font:inherit;font-weight:400;min-height:46px;padding:8px 10px;border:1px solid #C9D6DE;border-radius:8px;background:#fff;color:var(--ink)}
-.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media(max-width:560px){.four{grid-template-columns:repeat(2,1fr)}}
+.calcform select,.calcform input{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-weight:400;min-height:46px;padding:8px 10px;border:1px solid #C9D6DE;border-radius:8px;background:#fff;color:var(--ink)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sticky{position:sticky;top:16px;box-shadow:var(--sh)}
 .breakdown{font-size:15px;width:100%}.breakdown td{padding:8px 0;border-bottom:1px solid var(--line)}
 #total{font-size:60px;color:var(--navy)}

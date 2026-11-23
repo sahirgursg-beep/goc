@@ -5,7 +5,7 @@ Usage: python3 site/build.py   (from the repo root)
 """
 import csv, html, json, re, shutil, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-import uk_sponsors, crs
+import uk_sponsors, crs, clb
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -90,7 +90,7 @@ def page(path, title, desc, body, current=""):
 </main>
 <footer class="foot"><div class="wrap">
 <div><b>VisaTide</b>Public government immigration data, kept with its history. Not legal advice and not affiliated with any government.</div>
-<div><b>Data</b><ul><li><a href="/canada/express-entry/draws/">Express Entry draws</a></li><li><a href="/canada/express-entry/crs-calculator/">CRS calculator</a></li><li><a href="/uk/sponsor-register/">UK sponsor register</a></li><li><a href="/us/uscis/monthly/">USCIS backlog</a></li></ul></div>
+<div><b>Data</b><ul><li><a href="/canada/express-entry/draws/">Express Entry draws</a></li><li><a href="/canada/express-entry/crs-calculator/">CRS calculator</a></li><li><a href="/canada/express-entry/clb-converter/">IELTS to CLB converter</a></li><li><a href="/uk/sponsor-register/">UK sponsor register</a></li><li><a href="/us/uscis/monthly/">USCIS backlog</a></li></ul></div>
 <div><b>About</b><ul><li><a href="/about/">About the data</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:info@sahirgur.com">Contact</a></li></ul></div>
 </div></footer>
 </body>
@@ -265,6 +265,7 @@ m.addEventListener('click',function(){{lim+=100;go();}});go();}})();
         pages[url] = page(url, f"Express Entry {label} draws: latest CRS {lastc['crs_cutoff']} | VisaTide",
                           f"All {len(ds)} Express Entry {label} draws with CRS cut-offs and invitations. Latest: #{lastc['id']} on {human(lastc['date'])}, CRS {lastc['crs_cutoff']}.", body, "ee")
     crs.build(pages, page, intro, draws, human)
+    clb.build(pages, page, intro, human)
     body = body_main.replace("<!--CATS-->", '<p class="note">Draw history by program: ' + " · ".join(cat_links) + "</p>")
 
     pages["/canada/express-entry/draws/"] = page("/canada/express-entry/draws/", "Express Entry draws: all rounds and CRS cut-offs | VisaTide",
@@ -592,7 +593,7 @@ def build():
 <div><h2>Is this company a licensed UK sponsor?</h2><p class="sub" style="margin-bottom:14px">Search {fmt(cur["organisations"])} organisations on the Home Office register.</p>
 <form class="sbox" action="/uk/sponsor-register/search/" role="search"><label for="hq" class="sr">Company name</label><input id="hq" name="q" type="search" placeholder="Company name, e.g. care home"><button type="submit">Search</button></form></div>
 <div><h2>What is your CRS score?</h2><p class="sub" style="margin-bottom:14px">Express Entry points with the rules IRCC introduced on 3 November 2026.</p>
-<a class="btnlink" href="/canada/express-entry/crs-calculator/">Open the CRS calculator</a></div>
+<a class="btnlink" href="/canada/express-entry/crs-calculator/">Open the CRS calculator</a> <a class="btnlink" href="/canada/express-entry/clb-converter/" style="margin-left:6px">Convert IELTS or CELPIP to CLB</a></div>
 </div></div></section>
 <section style="padding-top:8px"><div class="wrap">
 <h2>Explore the data</h2><p class="sub">Three countries, each tracked from its official source.</p>
