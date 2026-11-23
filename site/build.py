@@ -25,6 +25,16 @@ gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_person
 </script>"""
 GTM_BODY = f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 e = html.escape
+CSS = " ".join(l.strip() for l in (Path(__file__).resolve().parent / "assets" / "site.css").read_text().splitlines())
+LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#7FD8CF"/>'
+        '<stop offset="1" stop-color="#13A89E"/></linearGradient></defs><path d="M7 47c7-14 14-15 20-5s14 11 22-24" fill="none" stroke="url(#lg)" '
+        'stroke-width="6.5" stroke-linecap="round"/><circle cx="51.5" cy="13.5" r="5.5" fill="#F26B4F"/></svg>')
+TIDE = ('<svg class="tide" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true">'
+        '<path d="M0 50C160 30 300 70 480 52S820 18 1000 40 1300 66 1440 44V84H0Z" fill="#F4F7F7"/>'
+        '<path d="M0 40C180 18 320 62 500 44S840 8 1020 30 1310 58 1440 34" fill="none" stroke="#13A89E" stroke-width="2" opacity=".9"/>'
+        '<path d="M0 28C200 8 340 50 520 34S860 0 1040 20 1320 46 1440 24" fill="none" stroke="#13A89E" stroke-width="1.2" opacity=".45"/>'
+        '<path d="M0 16C220 0 360 38 540 24S880-6 1060 10 1330 34 1440 14" fill="none" stroke="#7FD8CF" stroke-width="1" opacity=".3"/>'
+        '</svg><i class="sun" aria-hidden="true"></i>')
 
 CAT = {  # slug -> (label, chart group)
     "general": ("All programs", "general"), "cec": ("Canadian Experience Class", "cec"), "pnp": ("Provincial Nominee Program", "pnp"),
@@ -65,23 +75,22 @@ def page(path, title, desc, body, current=""):
 <meta property="og:url" content="{SITE}{path}">
 <meta name="theme-color" content="#0B2545">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<style>{CSS}</style>
 </head>
 <body>
 {GTM_BODY}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">VisaTide</a>
+<a class="brand" href="/">{LOGO}VisaTide</a>
 <nav class="nav" aria-label="Main">{links}</nav>
 </div></header>
 <main id="main">
 {body}
 </main>
 <footer class="foot"><div class="wrap">
-<span>VisaTide organizes public government data. It is not legal advice and is not affiliated with any government.</span>
-<span><a href="/about/">About the data</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:info@sahirgur.com">Contact</a></span>
+<div><b>VisaTide</b>Public government immigration data, kept with its history. Not legal advice and not affiliated with any government.</div>
+<div><b>Data</b><ul><li><a href="/canada/express-entry/draws/">Express Entry draws</a></li><li><a href="/canada/express-entry/crs-calculator/">CRS calculator</a></li><li><a href="/uk/sponsor-register/">UK sponsor register</a></li><li><a href="/us/uscis/monthly/">USCIS backlog</a></li></ul></div>
+<div><b>About</b><ul><li><a href="/about/">About the data</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:info@sahirgur.com">Contact</a></li></ul></div>
 </div></footer>
 </body>
 </html>
@@ -92,7 +101,7 @@ def intro(h1, p, crumbs=None):
     c = ""
     if crumbs:
         c = '<div class="crumbs">' + " / ".join(f'<a href="{u}">{e(t)}</a>' for u, t in crumbs) + "</div>"
-    return f'<section class="intro"><div class="wrap">{c}<h1>{e(h1)}</h1><p>{p}</p></div></section>'
+    return f'<section class="intro"><div class="wrap">{c}<h1>{e(h1)}</h1><p>{p}</p></div>{TIDE}</section>'
 
 
 # ---------- Express Entry ----------
@@ -507,27 +516,33 @@ def build():
     latest_change = changes[-1] if changes else None
     uk_line = (f'{len(latest_change["added"])} added, {len(latest_change["removed"])} removed and {len(latest_change["rating_changes"])} rating changes in the {human(latest_change["version"])} update.'
                if latest_change else f'Tracking started with the {human(cur["version"])} register; daily changes appear from the next update.')
-    us_card = ""
-    if us:
-        n4 = next((r for r in us["cur"] if r["form"] == "N-400"), None)
-        line = f'Citizenship applications took {n4["avg_months"]} months on average in {month_name(us["latest"])}, with {fmt(n4["pending"])} still pending.' if n4 else ""
-        us_card = f"""<section style="padding-top:0"><div class="wrap"><a class="card" href="/us/uscis/monthly/" style="display:block;text-decoration:none;color:inherit">
-<div class="k">United States · USCIS</div><h2 style="margin:6px 0">Backlog and processing times, month by month</h2>
-<p class="note" style="margin:0">{line}</p><p style="margin:14px 0 0"><span style="color:var(--teal-ink);text-decoration:underline">See all forms</span></p></a></div></section>"""
-    home = intro("Immigration numbers, with the history behind them",
-                 "Official sites show today’s figures. VisaTide keeps every version, so you can see how draws, sponsor lists and waiting times move over time. "
-                 "All data comes from government sources and is updated automatically.")
-    home += f"""<section><div class="wrap grid">
-<a class="card" href="/canada/express-entry/draws/" style="text-decoration:none;color:inherit">
-<div class="k">Canada · Express Entry</div><h2 style="margin:6px 0">Latest draw: CRS {fmt(last["crs_cutoff"])}</h2>
-<p class="note" style="margin:0">Draw #{e(last["id"])} on {human(last["date"])}: {fmt(last["invitations"])} invitations, {e(CAT.get(last["category"], (last["name"],))[0])}. {fmt(inv_year)} invitations in {year} so far.</p>
-<p style="margin:14px 0 0"><span style="color:var(--teal-ink);text-decoration:underline">See all draws and cut-offs</span> · CRS calculator inside</p></a>
-<a class="card" href="/uk/sponsor-register/" style="text-decoration:none;color:inherit">
-<div class="k">United Kingdom · Sponsor register</div><h2 style="margin:6px 0">{fmt(cur["organisations"])} licensed sponsors</h2>
-<p class="note" style="margin:0">{uk_line}</p>
-<p style="margin:14px 0 0"><span style="color:var(--teal-ink);text-decoration:underline">See sponsor register changes</span> · <span style="color:var(--teal-ink);text-decoration:underline">search a company</span> on the register page</p></a>
-</div></section>
-{us_card}"""
+    n4 = next((r for r in us["cur"] if r["form"] == "N-400"), None) if us else None
+    stats = (f'<a href="/canada/express-entry/draws/"><span class="sl">Latest Express Entry cut-off</span><span class="sv">CRS {fmt(last["crs_cutoff"])}<i class="dot"></i></span>'
+             f'<span class="sn">draw #{e(last["id"])}, {human(last["date"])}</span></a>'
+             f'<a href="/uk/sponsor-register/"><span class="sl">Licensed UK visa sponsors</span><span class="sv">{fmt(cur["organisations"])}</span>'
+             f'<span class="sn">register of {human(cur["version"])}</span></a>')
+    if n4:
+        stats += (f'<a href="/us/uscis/n-400/"><span class="sl">US citizenship (N-400) wait</span><span class="sv">{n4["avg_months"]} months</span>'
+                  f'<span class="sn">average, {month_name(us["latest"])}</span></a>')
+    home = f"""<section class="intro hero"><div class="wrap">
+<h1>Immigration numbers, with the history behind them</h1>
+<p>Official sites show today’s figures. VisaTide keeps every version, so you can see how draws, sponsor lists and waiting times move. All data comes from government sources and updates automatically.</p>
+<div class="stats">{stats}</div>
+</div>{TIDE}</section>
+<section style="padding-top:0"><div class="wrap">
+<div class="panel feature">
+<div><h2>Is this company a licensed UK sponsor?</h2><p class="sub" style="margin-bottom:14px">Search {fmt(cur["organisations"])} organisations on the Home Office register.</p>
+<form class="sbox" action="/uk/sponsor-register/search/" role="search"><label for="hq" class="sr">Company name</label><input id="hq" name="q" type="search" placeholder="Company name, e.g. care home"><button type="submit">Search</button></form></div>
+<div><h2>What is your CRS score?</h2><p class="sub" style="margin-bottom:14px">Express Entry points with the rules IRCC introduced on 3 November 2026.</p>
+<a class="btnlink" href="/canada/express-entry/crs-calculator/">Open the CRS calculator</a></div>
+</div></div></section>
+<section style="padding-top:8px"><div class="wrap">
+<h2>Explore the data</h2><p class="sub">Three countries, each tracked from its official source.</p>
+<div class="grid">
+<a class="card" href="/canada/express-entry/draws/"><h3>Canada: Express Entry draws</h3><p class="note" style="margin:0">All {fmt(len(json.loads((DATA / "ca-express-entry" / "draws.json").read_text())))} rounds since 2015 with cut-off scores, a page per program, and the pool’s score distribution. {fmt(inv_year)} invitations in {year} so far.</p><span class="go">See draws</span></a>
+<a class="card" href="/uk/sponsor-register/"><h3>UK: sponsor register</h3><p class="note" style="margin:0">{uk_line} Browse sponsors by town and visa route, or see who is B-rated.</p><span class="go">See the register</span></a>
+<a class="card" href="/us/uscis/monthly/"><h3>US: USCIS backlog</h3><p class="note" style="margin:0">{f"Citizenship applications took {n4['avg_months']} months on average in {month_name(us['latest'])}, with {fmt(n4['pending'])} still pending." if n4 else ""} Monthly figures for 11 forms.</p><span class="go">See processing times</span></a>
+</div></div></section>"""
     pages["/"] = page("/", "VisaTide: immigration data for the US, UK and Canada, with history",
                       "Express Entry draws, UK sponsor register changes and more, collected from official sources and tracked over time.", home)
 
