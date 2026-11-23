@@ -197,12 +197,15 @@ def ee_pages(pages):
 <div class="filters" role="group" aria-label="Filter draws">{btns}</div>
 <div class="tablewrap"><table><thead><tr><th class="num">#</th><th>Date</th><th>Program or category</th><th class="num">Invitations</th><th class="num">CRS cut-off</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
+<button type="button" id="more" class="morebtn" hidden>Show more</button>
 <p class="note">Source: Immigration, Refugees and Citizenship Canada, Express Entry rounds of invitations. Draw 91 was published as two rounds, 91a and 91b.</p>
 </div></section>
 <!--CATS-->
 <script>
-(function(){{var b=[].slice.call(document.querySelectorAll('.filters button')),r=[].slice.call(document.querySelectorAll('tbody tr'));
-b.forEach(function(x){{x.addEventListener('click',function(){{var f=x.dataset.f;b.forEach(function(y){{y.setAttribute('aria-pressed',y===x);}});r.forEach(function(t){{t.hidden=!!f&&t.dataset.c!==f;}});}});}});}})();
+(function(){{var b=[].slice.call(document.querySelectorAll('.filters button')),r=[].slice.call(document.querySelectorAll('tbody tr')),m=document.getElementById('more'),f='',lim=50;
+function go(){{var k=0,all=0;r.forEach(function(t){{var ok=!f||t.dataset.c===f;if(ok)all++;t.hidden=!(ok&&k<lim);if(ok&&k<lim)k++;}});m.hidden=all<=lim;m.textContent='Show more ('+(all-lim)+' older draws)';}}
+b.forEach(function(x){{x.addEventListener('click',function(){{f=x.dataset.f;lim=50;b.forEach(function(y){{y.setAttribute('aria-pressed',y===x);}});go();}});}});
+m.addEventListener('click',function(){{lim+=100;go();}});go();}})();
 </script>"""
     body_main = body
     # ---- one page per program/category
@@ -320,8 +323,11 @@ def uk_pages(pages):
 <div class="card"><div class="k">Tracking since</div><div class="v" style="font-size:26px;margin-top:8px">{human(started)}</div><div class="n">{len(changes)} updates compared so far</div></div>
 </div></div></section>
 <section style="padding-top:0"><div class="wrap">
+<h2>Is this company a licensed sponsor?</h2>
+<p class="sub">Search all {fmt(ux["orgs"])} organisations on the register by any word in their name.</p>
+{ux["search_box"]}{ux["search_results"]}
+<div style="height:32px"></div>
 <div class="grid">
-<a class="card" href="/uk/sponsor-register/search/" style="text-decoration:none;color:inherit"><div class="k">Search</div><h3 style="margin:6px 0">Is this company a licensed sponsor?</h3><p class="note" style="margin:0">Look up any of the {fmt(ux["orgs"])} organisations by name.</p></a>
 <a class="card" href="/uk/sponsor-register/towns/" style="text-decoration:none;color:inherit"><div class="k">Browse</div><h3 style="margin:6px 0">Sponsors by town</h3><p class="note" style="margin:0">{ux["towns"]} towns and cities with at least 25 licensed sponsors.</p></a>
 <a class="card" href="/uk/sponsor-register/b-rated/" style="text-decoration:none;color:inherit"><div class="k">Compliance</div><h3 style="margin:6px 0">B-rated sponsors</h3><p class="note" style="margin:0">{fmt(ux["brated"])} organisations that cannot assign new certificates for now.</p></a>
 </div>
@@ -332,7 +338,7 @@ def uk_pages(pages):
 <section style="padding-top:0"><div class="wrap"><h2>Licences by route</h2>
 <p class="sub">An organisation can hold licences for several routes. Routes with fewer than 50 licences are left out.</p>{route_bars}
 <h3 style="margin-top:24px">Sponsors by route</h3><ul>{ux["routes_links"]}</ul>
-<p class="note">Source: Home Office, Register of licensed sponsors: workers (GOV.UK), published under the Open Government Licence v3.0.</p></div></section>"""
+<p class="note">Source: Home Office, Register of licensed sponsors: workers (GOV.UK), published under the Open Government Licence v3.0.</p></div></section>{ux["search_js"]}"""
     pages["/uk/sponsor-register/"] = page("/uk/sponsor-register/", "UK sponsor register changes: added, removed and downgraded sponsors | VisaTide",
         f"Daily changes to the Home Office register of licensed sponsors. {cur['organisations']:,} organisations as of {human(cur['version'])}.", body, "uk")
     return cur, changes
