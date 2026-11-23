@@ -5,7 +5,7 @@ Usage: python3 site/build.py   (from the repo root)
 """
 import csv, html, json, re, shutil, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-import uk_sponsors
+import uk_sponsors, crs
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -47,7 +47,7 @@ def human(d):
 
 
 def page(path, title, desc, body, current=""):
-    nav = [("/us/uscis/monthly/", "USCIS backlog", "us"), ("/canada/express-entry/draws/", "Express Entry draws", "ee"), ("/uk/sponsor-register/", "UK sponsor register", "uk"),
+    nav = [("/us/uscis/monthly/", "USCIS backlog", "us"), ("/canada/express-entry/draws/", "Express Entry", "ee"), ("/canada/express-entry/crs-calculator/", "CRS calculator", "crs"), ("/uk/sponsor-register/", "UK sponsor register", "uk"),
            ("/about/", "About the data", "about")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{t}</a>' for h, t, k in nav)
     robots = "" if INDEX else '<meta name="robots" content="noindex">\n'
@@ -179,7 +179,9 @@ def ee_pages(pages):
 <div class="card"><div class="k">Latest draw · #{e(last["id"])}</div><div class="v">CRS {fmt(last["crs_cutoff"])}</div><div class="n">{tag(last["category"])} {fmt(last["invitations"])} invitations on {human(last["date"])}</div></div>
 <div class="card"><div class="k">Compared with the last similar draw</div><div class="v" style="font-size:24px;margin-top:10px">{delta or "First draw of its kind."}</div></div>
 <div class="card"><div class="k">Invitations in {year} so far</div><div class="v">{fmt(inv_year)}</div><div class="n">across {len(this_year)} draws</div></div>
-</div></div></section>
+</div>
+<p style="margin:20px 0 0"><a class="btnlink" href="/canada/express-entry/crs-calculator/">Calculate your CRS score with the November 2026 rules</a></p>
+</div></section>
 <section style="padding-top:0"><div class="wrap">
 <h2>Cut-off scores over the last two years</h2>
 <p class="sub">Each dot is one draw. Provincial Nominee draws sit far above the rest because a provincial nomination adds 600 points.</p>
@@ -252,6 +254,7 @@ m.addEventListener('click',function(){{lim+=100;go();}});go();}})();
 </div></section>"""
         pages[url] = page(url, f"Express Entry {label} draws: latest CRS {lastc['crs_cutoff']} | VisaTide",
                           f"All {len(ds)} Express Entry {label} draws with CRS cut-offs and invitations. Latest: #{lastc['id']} on {human(lastc['date'])}, CRS {lastc['crs_cutoff']}.", body, "ee")
+    crs.build(pages, page, intro, draws, human)
     body = body_main.replace("<!--CATS-->", '<p class="note">Draw history by program: ' + " · ".join(cat_links) + "</p>")
 
     pages["/canada/express-entry/draws/"] = page("/canada/express-entry/draws/", "Express Entry draws: all rounds and CRS cut-offs | VisaTide",
@@ -518,7 +521,7 @@ def build():
 <a class="card" href="/canada/express-entry/draws/" style="text-decoration:none;color:inherit">
 <div class="k">Canada · Express Entry</div><h2 style="margin:6px 0">Latest draw: CRS {fmt(last["crs_cutoff"])}</h2>
 <p class="note" style="margin:0">Draw #{e(last["id"])} on {human(last["date"])}: {fmt(last["invitations"])} invitations, {e(CAT.get(last["category"], (last["name"],))[0])}. {fmt(inv_year)} invitations in {year} so far.</p>
-<p style="margin:14px 0 0"><span style="color:var(--teal-ink);text-decoration:underline">See all draws and cut-offs</span></p></a>
+<p style="margin:14px 0 0"><span style="color:var(--teal-ink);text-decoration:underline">See all draws and cut-offs</span> · CRS calculator inside</p></a>
 <a class="card" href="/uk/sponsor-register/" style="text-decoration:none;color:inherit">
 <div class="k">United Kingdom · Sponsor register</div><h2 style="margin:6px 0">{fmt(cur["organisations"])} licensed sponsors</h2>
 <p class="note" style="margin:0">{uk_line}</p>
