@@ -283,12 +283,16 @@ def uk_pages(pages):
     started = hist[0]["version"]
     changes = [d for d in diffs.values() if not d.get("baseline")]
 
-    def ctable(items, cols):
+    def ctable(items, cols, cap=500):
         if not items:
             return '<p class="empty">None in this update.</p>'
+        more = ""
+        if len(items) > cap:
+            more = f'<p class="note">Showing the first {cap} of {len(items):,}. The full lists are on the running pages linked above.</p>'
+            items = items[:cap]
         head = "".join(f"<th>{c}</th>" for c, _ in cols)
         body = "".join("<tr>" + "".join(f"<td>{e(str(i.get(k) or ''))}</td>" for _, k in cols) + "</tr>" for i in items)
-        return f'<div class="tablewrap"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+        return f'<div class="tablewrap"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>{more}'
 
     for d in changes:
         v = d["version"]
@@ -311,6 +315,58 @@ def uk_pages(pages):
 {ctable(d["rating_changes"], [("Organisation", "name"), ("Town", "town"), ("Route", "route"), ("From", "from"), ("To", "to")])}</div></section>"""
         pages[f"/uk/sponsor-register/changes/{v}/"] = page(f"/uk/sponsor-register/changes/{v}/", f"UK sponsor register changes, {human(v)} | VisaTide",
             f"{len(d['added'])} sponsors added, {len(d['removed'])} removed and {len(d['rating_changes'])} rating changes in the {human(v)} Home Office register.", body, "uk")
+
+    # ---- running lists across every update: added, removed, downgraded (100 per page, newest first)
+    PER = 100
+    kinds = [("added", "added", "Sponsors added to the UK register", "Organisations that appeared on the Home Office register of licensed sponsors, newest first.",
+              "New UK visa sponsors: organisations added to the sponsor register"),
+             ("removed", "removed", "Sponsors removed from the UK register", "Organisations that disappeared from the register, newest first. Removal can mean a licence was revoked, surrendered or expired, or a change of name; the register does not say which.",
+              "UK sponsor licences removed: revoked, surrendered or expired"),
+             ("downgraded", "rating_changes", "UK sponsors whose rating changed", "Organisations whose licence type or rating changed, newest first. A move from A to B rating usually follows a Home Office compliance check.",
+              "UK sponsors downgraded to a B rating and other rating changes")]
+    run_counts = {}
+    for key, field, h1, lede, title in kinds:
+        items = [dict(i, _v=d["version"]) for d in reversed(changes) for i in d.get(field, [])]
+        run_counts[key] = len(items)
+        total = max(1, -(-len(items) // PER))
+        for n in range(1, total + 1):
+            url = f"/uk/sponsor-register/{key}/" + ("" if n == 1 else f"page/{n}/")
+            chunk = items[(n - 1) * PER:n * PER]
+            if key == "downgraded":
+                cols = [("Date", "_v"), ("Organisation", "name"), ("Town", "town"), ("Route", "route"), ("From", "from"), ("To", "to")]
+            else:
+                cols = [("Date", "_v"), ("Organisation", "name"), ("Town", "town"), ("Route", "route"), ("Type and rating", "rating")]
+            if chunk:
+                head = "".join(f"<th>{c}</th>" for c, _ in cols)
+                rows = "".join("<tr>" + "".join(f'<td>{human(i["_v"]) if k == "_v" else e(str(i.get(k) or ""))}</td>' for _, k in cols) + "</tr>" for i in chunk)
+                tbl = f'<div class="tablewrap"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+            else:
+                tbl = (f'<p class="empty">Tracking started with the {human(started)} register. Entries appear here after the Home Office publishes '
+                       f'its next update, usually within one working day.</p>')
+            nav = ""
+            if total > 1:
+                lk = lambda m: f"/uk/sponsor-register/{key}/" + ("" if m == 1 else f"page/{m}/")
+                nav = ('<nav class="pager" aria-label="Pages">' + (f'<a href="{lk(n - 1)}">Previous</a>' if n > 1 else "")
+                       + f'<span>Page {n} of {total}</span>' + (f'<a href="{lk(n + 1)}">Next</a>' if n < total else "") + "</nav>")
+            others = " · ".join(f'<a href="/uk/sponsor-register/{k2}/">{t2.split(":")[0]}</a>' for k2, _, t2, _, _ in kinds if k2 != key)
+            body = intro(h1 if n == 1 else f"{h1}: page {n}", lede, [("/", "VisaTide"), ("/uk/sponsor-register/", "UK sponsor register")])
+            body += (f'<section><div class="wrap"><p class="sub">{fmt(len(items))} entries since tracking began on {human(started)}. '
+                     f'Updated every working day. Also see: {others} · <a href="/uk/sponsor-register/changes.xml">RSS feed</a></p>'
+                     f'{tbl}{nav}<p class="note">Source: Home Office, Register of licensed sponsors: workers (GOV.UK), Open Government Licence v3.0. '
+                     f'Check the current register before relying on an entry.</p></div></section>')
+            pages[url] = page(url, f"{title}{'' if n == 1 else f' (page {n})'} | VisaTide",
+                              f"{fmt(len(items))} entries since {human(started)}. {lede[:110]}", body, "uk")
+
+    # ---- RSS feed of updates
+    items_xml = "".join(
+        f"<item><title>UK sponsor register {human(d['version'])}: +{len(d['added'])} added, −{len(d['removed'])} removed, {len(d['rating_changes'])} rating changes</title>"
+        f"<link>{SITE}/uk/sponsor-register/changes/{d['version']}/</link><guid>{SITE}/uk/sponsor-register/changes/{d['version']}/</guid>"
+        f"<pubDate>{datetime.strptime(d['version'], '%Y-%m-%d').strftime('%a, %d %b %Y 12:00:00 +0000')}</pubDate></item>"
+        for d in list(reversed(changes))[:60])
+    rss = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>UK sponsor register changes | VisaTide</title>'
+           f"<link>{SITE}/uk/sponsor-register/</link><description>Sponsors added, removed and re-rated in each Home Office register update.</description>{items_xml}</channel></rss>\n")
+    (DIST / "uk" / "sponsor-register").mkdir(parents=True, exist_ok=True)
+    (DIST / "uk" / "sponsor-register" / "changes.xml").write_text(rss, encoding="utf-8")
 
     ux = uk_sponsors.build(pages, page, intro, fmt, human, DATA, DIST, cur["version"])
     routes = sorted(cur["routes"].items(), key=lambda kv: -kv[1])
@@ -342,12 +398,13 @@ def uk_pages(pages):
 <div style="height:32px"></div>
 <div class="grid">
 <a class="card" href="/uk/sponsor-register/towns/" style="text-decoration:none;color:inherit"><div class="k">Browse</div><h3 style="margin:6px 0">Sponsors by town</h3><p class="note" style="margin:0">{ux["towns"]} towns and cities with at least 25 licensed sponsors.</p></a>
+<a class="card" href="/uk/sponsor-register/removed/" style="text-decoration:none;color:inherit"><div class="k">Changes</div><h3 style="margin:6px 0">Removed sponsors</h3><p class="note" style="margin:0">Licences that left the register since {human(started)}, with dates. Also <span style="text-decoration:underline">added</span> and downgraded lists.</p></a>
 <a class="card" href="/uk/sponsor-register/b-rated/" style="text-decoration:none;color:inherit"><div class="k">Compliance</div><h3 style="margin:6px 0">B-rated sponsors</h3><p class="note" style="margin:0">{fmt(ux["brated"])} organisations that cannot assign new certificates for now.</p></a>
 </div>
 <h3 style="margin-top:28px">Largest towns</h3><p class="note">{ux["top_towns"]}</p>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Changes by update</h2>
-<p class="sub">Each row compares one version of the register with the previous one.</p>{log}</div></section>
+<p class="sub">Each row compares one version of the register with the previous one. Running lists: <a href="/uk/sponsor-register/added/">added</a> · <a href="/uk/sponsor-register/removed/">removed</a> · <a href="/uk/sponsor-register/downgraded/">rating changes</a> · <a href="/uk/sponsor-register/changes.xml">RSS feed</a></p>{log}</div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Licences by route</h2>
 <p class="sub">An organisation can hold licences for several routes. Routes with fewer than 50 licences are left out.</p>{route_bars}
 <h3 style="margin-top:24px">Sponsors by route</h3><ul>{ux["routes_links"]}</ul>
