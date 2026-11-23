@@ -1,0 +1,22 @@
+name: Source probe
+on:
+  push:
+    paths: [".github/workflows/probe.yml"]
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="VisaTide data pipeline (+https://visatide.com)"
+          for u in \
+            "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html" \
+            "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html" \
+            "https://egov.uscis.gov/processing-times/api/processingtime/I-485/NBC" \
+            "https://egov.uscis.gov/processing-times/api/forms" \
+            "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data" \
+            "https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin" ; do
+            code=$(curl -s -o /tmp/b -w "%{http_code} %{size_download}" -A "$UA" -H "Accept: */*" --max-time 30 "$u" || echo "ERR")
+            echo "$code  $u"
+            head -c 300 /tmp/b | tr '\n' ' '; echo; echo
+          done
