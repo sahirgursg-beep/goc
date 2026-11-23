@@ -38,8 +38,8 @@ class T(unittest.TestCase):
         self.assertEqual(d[0]["pool"]["total"], 228724)
         self.assertIsNone(d[1]["pool"])
         added = c.run(feed(rnd(453, name="Transport Occupations, 2026-Version 2", size="150", crs="477"), rnd(452), rnd(451, name="Provincial Nominee Program", crs="790", pool=False)))
-        self.assertEqual([x["number"] for x in added], [453])
-        self.assertEqual(json.loads((c.OUT / "state.json").read_text())["latest"], 453)
+        self.assertEqual([x["id"] for x in added], ["453"])
+        self.assertEqual(json.loads((c.OUT / "state.json").read_text())["latest"], "453")
         self.assertEqual(len((c.OUT / "pool.csv").read_text().strip().splitlines()), 3)
 
     def test_pool_ranges_add_up(self):
@@ -60,6 +60,22 @@ class T(unittest.TestCase):
     def test_date_fallback(self):
         r = rnd(5, date="")
         self.assertEqual(c.normalize({"rounds": [r]})[0]["date"], "2026-10-28")
+
+    def test_split_draw_numbers(self):
+        d = c.normalize({"rounds": [rnd("91a", name="Federal Skilled Trades"), rnd("91b", name="Provincial Nominee Program"), rnd(92)]})
+        self.assertEqual([x["id"] for x in d], ["92", "91b", "91a"])
+        self.assertEqual([x["category"] for x in d], ["cec", "pnp", "fst"])
+
+    def test_categories(self):
+        for name, slug in [("Senior managers with Canadian Work Experience, 2026-Version 1", "senior-managers"),
+                           ("Physicians with Canadian Work Experience, 2026-Version 1", "physicians"),
+                           ("Skilled Military Recruits, 2026-Version 1", "military"), ("Trades Occupations, 2026-Version 3", "trades"),
+                           ("French-Language proficiency 2026-Version 2", "french"), ("No Program Specified", "general")]:
+            self.assertEqual(c.category(name), slug, name)
+
+    def test_duplicate_ids_refused(self):
+        with self.assertRaises(SystemExit):
+            c.normalize({"rounds": [rnd(5), rnd(5)]})
 
     def test_bad_feed_refused(self):
         with self.assertRaises(SystemExit):

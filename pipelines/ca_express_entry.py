@@ -26,6 +26,7 @@ POOL = [("601-1200", "dd1"), ("501-600", "dd2"), ("451-500", "dd3"), ("491-500",
         ("301-350", "dd16"), ("0-300", "dd17"), ("total", "dd18")]
 
 CATEGORIES = [  # (slug, pattern on drawName), first match wins
+    ("senior-managers", r"senior manager"), ("physicians", r"physician"), ("military", r"military"),
     ("cec", r"canadian experience"), ("pnp", r"provincial nominee"), ("fsw", r"federal skilled worker"),
     ("fst", r"federal skilled trades"), ("french", r"french"), ("healthcare", r"health"), ("stem", r"stem|science, technology"),
     ("trades", r"trade"), ("transport", r"transport"), ("agriculture", r"agricultur"), ("education", r"education"),
@@ -74,12 +75,13 @@ def normalize(feed):
         raise SystemExit("Feed has no 'rounds' list; the format may have changed.")
     out = []
     for r in rounds:
-        n, d = num(r.get("drawNumber")), date(r)
+        rid = re.sub(r"[^0-9a-z]", "", str(r.get("drawNumber") or "").lower())  # e.g. "453", "91a"
+        n, d = num(rid), date(r)
         if n is None or d is None:
             raise SystemExit(f"Round without number or date: {r.get('drawNumber')!r} {r.get('drawDate')!r}")
         name = text(r.get("drawName"))
         out.append({
-            "number": n, "date": d, "name": name, "category": category(name),
+            "id": rid, "number": n, "date": d, "name": name, "category": category(name),
             "invitations": num(r.get("drawSize")), "crs_cutoff": num(r.get("drawCRS")),
             "programs": text(r.get("drawText2")) or None,
             "draw_time_utc": text(r.get("drawDateTime")) or None,
@@ -87,10 +89,10 @@ def normalize(feed):
             "pool_as_of": text(r.get("drawDistributionAsOn")) or None,
             "pool": {k: num(r.get(f)) for k, f in POOL} if r.get("dd18") else None,
         })
-    nums = [x["number"] for x in out]
-    if len(set(nums)) != len(nums):
-        raise SystemExit("Duplicate draw numbers in feed.")
-    out.sort(key=lambda x: x["number"], reverse=True)
+    ids = [x["id"] for x in out]
+    if len(set(ids)) != len(ids):
+        raise SystemExit("Duplicate draw ids in feed.")
+    out.sort(key=lambda x: (x["number"], x["id"]), reverse=True)  # 91b before 91a
     return out
 
 
@@ -98,33 +100,33 @@ def validate(old, new):
     if old and len(new) < len(old):
         raise SystemExit(f"Feed shrank from {len(old)} to {len(new)} draws; needs a human check.")
     if old:
-        old_by = {x["number"]: x for x in old}
+        old_by = {x["id"]: x for x in old}
         for x in new:
-            o = old_by.get(x["number"])
+            o = old_by.get(x["id"])
             if o and (o["date"], o["invitations"], o["crs_cutoff"]) != (x["date"], x["invitations"], x["crs_cutoff"]):
-                print(f"Note: draw {x['number']} was revised by IRCC: {o['date']}/{o['invitations']}/{o['crs_cutoff']} -> "
+                print(f"Note: draw {x['id']} was revised by IRCC: {o['date']}/{o['invitations']}/{o['crs_cutoff']} -> "
                       f"{x['date']}/{x['invitations']}/{x['crs_cutoff']}", file=sys.stderr)
 
 
 def write(draws, old):
     OUT.mkdir(parents=True, exist_ok=True)
-    old_nums = {x["number"] for x in old or []}
-    added = [x for x in draws if x["number"] not in old_nums] if old else []
+    old_ids = {x["id"] for x in old or []}
+    added = [x for x in draws if x["id"] not in old_ids] if old else []
     (OUT / "draws.json").write_text(json.dumps(draws, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    cols = ["number", "date", "category", "name", "invitations", "crs_cutoff", "programs", "tie_break", "pool_as_of"]
+    cols = ["id", "number", "date", "category", "name", "invitations", "crs_cutoff", "programs", "tie_break", "pool_as_of"]
     with (OUT / "draws.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(draws)
     with (OUT / "pool.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["number", "pool_as_of"] + [k for k, _ in POOL])
+        w.writerow(["id", "pool_as_of"] + [k for k, _ in POOL])
         for x in draws:
             if x["pool"]:
-                w.writerow([x["number"], x["pool_as_of"]] + [x["pool"][k] for k, _ in POOL])
-    state = {"latest": draws[0]["number"], "latest_date": draws[0]["date"], "draws": len(draws),
+                w.writerow([x["id"], x["pool_as_of"]] + [x["pool"][k] for k, _ in POOL])
+    state = {"latest": draws[0]["id"], "latest_date": draws[0]["date"], "draws": len(draws),
              "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "added_last_update": [x["number"] for x in added]}
+             "added_last_update": [x["id"] for x in added]}
     (OUT / "state.json").write_text(json.dumps(state, indent=1) + "\n")
     return added
 
@@ -138,7 +140,7 @@ def run(raw):
         print(f"No change: latest draw #{draws[0]['number']}.")
         return []
     added = write(draws, old)
-    print(f"{len(draws)} draws, latest #{draws[0]['number']} on {draws[0]['date']}; new: {[x['number'] for x in added] or 'baseline'}")
+    print(f"{len(draws)} draws, latest #{draws[0]['number']} on {draws[0]['date']}; new: {[x['id'] for x in added] or 'baseline'}")
     return added
 
 
