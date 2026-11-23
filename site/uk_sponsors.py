@@ -53,8 +53,9 @@ def load(data_dir):
     orgs = {}
     town_names = defaultdict(Counter)
     for r in rows:
-        tkey = re.sub(r"\s+", " ", r["town"].strip()).casefold()
-        town_names[tkey][r["town"].strip()] += 1
+        clean = re.sub(r"\s+", " ", r["town"]).strip(" ,.;:-")
+        tkey = slug(clean)  # "London", "LONDON" and "London," are one town
+        town_names[tkey][clean] += 1
         key = (r["name"].casefold(), tkey)
         o = orgs.setdefault(key, {"name": r["name"], "tkey": tkey, "county": r["county"], "routes": [], "ratings": set()})
         o["routes"].append(r["route"])
@@ -95,10 +96,10 @@ def build(pages, page, intro, fmt, human, data_dir, dist, version):
     by_town = defaultdict(list)
     for o in orgs:
         by_town[o["tkey"]].append(o)
-    big = sorted(((len(v), k) for k, v in by_town.items() if len(v) >= MIN_TOWN and k), reverse=True)
+    big = sorted(((len(v), k) for k, v in by_town.items() if len(v) >= MIN_TOWN and k and k != "other"), reverse=True)
     town_url = {}
     for n, k in big:
-        town_url[k] = f"{BASE}/town/{slug(towns[k])}/"
+        town_url[k] = f"{BASE}/town/{k}/"
     crumbs = [("/", "VisaTide"), (BASE + "/", "UK sponsor register")]
 
     # ---- town pages
