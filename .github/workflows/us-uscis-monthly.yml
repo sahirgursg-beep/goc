@@ -1,0 +1,52 @@
+name: USCIS monthly processing data
+
+on:
+  schedule:
+    - cron: "41 14 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Look for older monthly files (one-time)"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - "pipelines/us_uscis_monthly.py"
+      - ".github/workflows/us-uscis-monthly.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      - name: Fetch
+        env:
+          # The first run from a push also backfills history.
+          BACKFILL: ${{ (github.event_name == 'push' || inputs.backfill) && '1' || '' }}
+        run: python pipelines/us_uscis_monthly.py
+      - name: Commit data
+        run: |
+          git config user.name "visatide-bot"
+          git config user.email "visatide-bot@users.noreply.github.com"
+          git add data/us-uscis-monthly
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            m=$(python -c "import json;print(json.load(open('data/us-uscis-monthly/state.json'))['latest'])")
+            git commit -m "USCIS monthly data: $m"
+            git pull --rebase
+            git push
+          fi

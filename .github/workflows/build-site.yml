@@ -8,7 +8,7 @@ on:
       - "data/**"
       - ".github/workflows/build-site.yml"
   workflow_run:
-    workflows: ["UK sponsor register", "Canada Express Entry draws"]
+    workflows: ["UK sponsor register", "Canada Express Entry draws", "USCIS monthly processing data"]
     types: [completed]
   workflow_dispatch:
 
