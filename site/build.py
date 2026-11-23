@@ -76,6 +76,7 @@ def page(path, title, desc, body, current=""):
 <meta name="theme-color" content="#0B2545">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <style>{CSS}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1543873596510156" crossorigin="anonymous"></script>
 </head>
 <body>
 {GTM_BODY}
@@ -567,7 +568,9 @@ def build():
 <h2>Analytics</h2>
 <p>We use Google Tag Manager to load Google Analytics, which tells us which pages are read and how visitors find the site. Google may set cookies and process your IP address and device information to do this. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
 <p>Visitors in the United Kingdom, the European Economic Area and Switzerland: analytics and advertising cookies are off by default, and Google receives only cookieless signals. You can also block analytics in any browser with <a href="https://tools.google.com/dlpage/gaoptout">Google’s opt-out add-on</a>.</p>
-<p>If advertising is added later, this page will be updated first.</p>
+<h2>Advertising</h2>
+<p>VisaTide shows ads served by Google AdSense, which keeps the site free. Google and its partners use cookies to show ads and measure them, and may personalise ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com">Google’s Ad Settings</a>, and learn more in <a href="https://policies.google.com/technologies/ads">how Google uses cookies in advertising</a>.</p>
+<p>Visitors in the United Kingdom, the European Economic Area and Switzerland are asked for consent before any advertising or analytics cookies are used.</p>
 <p>Questions: <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
 </div></div></section>"""
     pages["/privacy/"] = page("/privacy/", "Privacy | VisaTide", "What VisaTide collects about visitors.", privacy)
