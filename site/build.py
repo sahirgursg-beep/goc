@@ -3,14 +3,14 @@
 
 Usage: python3 site/build.py   (from the repo root)
 """
-import csv, html, json, shutil
+import csv, html, json, re, shutil
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, SRC, DIST = ROOT / "data", ROOT / "site", ROOT / "dist"
 SITE = "https://visatide.com"
-INDEX = False  # flip to True when the site is ready for search engines
+INDEX = True  # open to search engines (approved 2026-11-23)
 e = html.escape
 
 CAT = {  # slug -> (label, chart group)
@@ -34,7 +34,7 @@ def human(d):
 
 
 def page(path, title, desc, body, current=""):
-    nav = [("/canada/express-entry/draws/", "Express Entry draws", "ee"), ("/uk/sponsor-register/", "UK sponsor register", "uk"),
+    nav = [("/us/uscis/monthly/", "USCIS backlog", "us"), ("/canada/express-entry/draws/", "Express Entry draws", "ee"), ("/uk/sponsor-register/", "UK sponsor register", "uk"),
            ("/about/", "About the data", "about")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{t}</a>' for h, t, k in nav)
     robots = "" if INDEX else '<meta name="robots" content="noindex">\n'
@@ -262,6 +262,86 @@ def uk_pages(pages):
     return cur, changes
 
 
+# ---------- USCIS monthly ----------
+
+def spark(vals, w=120, h=28):
+    pts = [(i, v) for i, v in enumerate(vals) if v is not None]
+    if len(pts) < 2:
+        return ""
+    lo, hi = min(v for _, v in pts), max(v for _, v in pts)
+    rng = (hi - lo) or 1
+    n = len(vals) - 1 or 1
+    path = " ".join(f'{"M" if k == 0 else "L"}{i / n * (w - 4) + 2:.1f},{h - 3 - (v - lo) / rng * (h - 6):.1f}' for k, (i, v) in enumerate(pts))
+    lx, ly = pts[-1][0] / n * (w - 4) + 2, h - 3 - (pts[-1][1] - lo) / rng * (h - 6)
+    return (f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" aria-hidden="true"><path d="{path}" fill="none" stroke="#13A89E" stroke-width="1.6"/>'
+            f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="2.5" fill="#0B2545"/></svg>')
+
+
+def month_name(m):
+    return datetime.strptime(m + "-01", "%Y-%m-%d").strftime("%B %Y")
+
+
+def us_pages(pages):
+    p = DATA / "us-uscis-monthly" / "monthly.csv"
+    if not p.exists():
+        return None
+    rows = list(csv.DictReader(p.open(encoding="utf-8")))
+    for r in rows:
+        for k in ("received", "approvals", "denials", "pending", "pending_6m"):
+            r[k] = int(float(r[k])) if r[k] not in ("", None) else None
+        r["avg_months"] = float(r["avg_months"]) if r["avg_months"] not in ("", None) else None
+    months = sorted({r["month"] for r in rows})
+    latest, prev = months[-1], (months[-2] if len(months) > 1 else None)
+    key = lambda r: (r["form"], r["description"])
+    by = {}
+    for r in rows:
+        by.setdefault(key(r), {})[r["month"]] = r
+    cur = sorted([r for r in rows if r["month"] == latest], key=lambda r: (r["form"], r["description"]))
+    window = months[-24:]
+
+    def short(d):
+        m = re.search(r"\(([^)]+)\)\s*$", d)
+        return m.group(1) if m else d
+
+    trs = []
+    for r in cur:
+        hist = by[key(r)]
+        pr = hist.get(prev) if prev else None
+        dv = (r["avg_months"] - pr["avg_months"]) if pr and pr["avg_months"] is not None and r["avg_months"] is not None else None
+        dcell = "" if dv is None else (f'<span class="down">+{dv:.1f}</span>' if dv > 0 else f'<span class="up">{dv:.1f}</span>' if dv < 0 else "0.0")
+        share = f'{r["pending_6m"] / r["pending"] * 100:.0f}%' if r["pending"] and r["pending_6m"] is not None else "–"
+        trs.append(f'<tr><td><b>{e(r["form"])}</b><div class="note">{e(r["description"])}</div></td>'
+                   f'<td class="num">{fmt(r["received"])}</td><td class="num">{fmt(r["approvals"])}</td><td class="num">{fmt(r["denials"])}</td>'
+                   f'<td class="num">{fmt(r["pending"])}<div class="note">{share} over 6 months</div></td>'
+                   f'<td class="num"><b>{r["avg_months"] if r["avg_months"] is not None else "–"}</b><div class="note">{dcell}</div></td>'
+                   f'<td>{spark([hist.get(m, {}).get("avg_months") for m in window])}</td></tr>')
+
+    def card(form, desc_part, label):
+        r = next((x for x in cur if x["form"] == form and desc_part in x["description"]), None)
+        if not r:
+            return ""
+        return (f'<div class="card"><div class="k">{e(label)}</div><div class="v">{r["avg_months"]} months</div>'
+                f'<div class="n">average processing time in {month_name(latest)} · {fmt(r["pending"])} pending</div></div>')
+
+    cards = card("N-400", "Naturalization", "Citizenship (N-400)") + card("I-485", "(Employment)", "Employment green card (I-485)") + card("I-130", "Alien Relative", "Family petition (I-130)")
+    span = f"{month_name(months[0])} to {month_name(latest)}"
+    body = intro("USCIS backlog and processing times, month by month",
+                 f"How many applications USCIS received, decided and still has pending for its main forms, with the average time to a decision. "
+                 f"Latest month: <b>{month_name(latest)}</b>. History held: {len(months)} monthly reports, {span}. Some months were never published at a findable address, so a few gaps remain.",
+                 [("/", "VisaTide"), ("/us/uscis/monthly/", "United States")])
+    body += f"""<section><div class="wrap"><div class="grid">{cards}</div></div></section>
+<section style="padding-top:0"><div class="wrap">
+<h2>All forms in the report, {month_name(latest)}</h2>
+<p class="sub">Average processing time is in months, counted from receipt to decision for every case decided that month. The small number below it is the change from {month_name(prev) if prev else "the previous month"}; the line shows the last {len(window)} reports.</p>
+<div class="tablewrap"><table><thead><tr><th>Form</th><th class="num">Received</th><th class="num">Approved</th><th class="num">Denied</th><th class="num">Pending</th><th class="num">Avg. months</th><th>Trend</th></tr></thead>
+<tbody>{"".join(trs)}</tbody></table></div>
+<p class="note">Source: USCIS, Application Processing Data reported monthly to Congress under the Consolidated Appropriations Act, 2022. USCIS notes that pending counts can’t be derived from earlier months because of transfers and administrative closures, and that its averages can differ from the processing times shown elsewhere on uscis.gov.</p>
+</div></section>"""
+    pages["/us/uscis/monthly/"] = page("/us/uscis/monthly/", f"USCIS backlog and processing times by month ({month_name(latest)}) | VisaTide",
+        f"Monthly USCIS data for I-130, I-485, I-765, N-400 and more: received, approved, denied, pending and average processing time. Latest: {month_name(latest)}.", body, "us")
+    return {"latest": latest, "cur": cur}
+
+
 def build():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -272,9 +352,17 @@ def build():
     pages = {}
     last, inv_year, year = ee_pages(pages)
     cur, changes = uk_pages(pages)
+    us = us_pages(pages)
     latest_change = changes[-1] if changes else None
     uk_line = (f'{len(latest_change["added"])} added, {len(latest_change["removed"])} removed and {len(latest_change["rating_changes"])} rating changes in the {human(latest_change["version"])} update.'
                if latest_change else f'Tracking started with the {human(cur["version"])} register; daily changes appear from the next update.')
+    us_card = ""
+    if us:
+        n4 = next((r for r in us["cur"] if r["form"] == "N-400"), None)
+        line = f'Citizenship applications took {n4["avg_months"]} months on average in {month_name(us["latest"])}, with {fmt(n4["pending"])} still pending.' if n4 else ""
+        us_card = f"""<section style="padding-top:0"><div class="wrap"><a class="card" href="/us/uscis/monthly/" style="display:block;text-decoration:none;color:inherit">
+<div class="k">United States · USCIS</div><h2 style="margin:6px 0">Backlog and processing times, month by month</h2>
+<p class="note" style="margin:0">{line}</p><p style="margin:14px 0 0"><span style="color:var(--teal-ink);text-decoration:underline">See all forms</span></p></a></div></section>"""
     home = intro("Immigration numbers, with the history behind them",
                  "Official sites show today’s figures. VisaTide keeps every version, so you can see how draws, sponsor lists and waiting times move over time. "
                  "All data comes from government sources and is updated automatically.")
@@ -288,8 +376,7 @@ def build():
 <p class="note" style="margin:0">{uk_line}</p>
 <p style="margin:14px 0 0"><span style="color:var(--teal-ink);text-decoration:underline">See sponsor register changes</span></p></a>
 </div></section>
-<section style="padding-top:0"><div class="wrap"><div class="card"><h3>Coming next</h3>
-<p class="note" style="margin:0">USCIS processing times tracked over time, and Visa Bulletin history by category and country.</p></div></div></section>"""
+{us_card}"""
     pages["/"] = page("/", "VisaTide: immigration data for the US, UK and Canada, with history",
                       "Express Entry draws, UK sponsor register changes and more, collected from official sources and tracked over time.", home)
 
@@ -297,6 +384,7 @@ def build():
     about += """<section><div class="wrap prose">
 <h2>Sources</h2>
 <p><b>Express Entry draws</b> come from the rounds-of-invitations data that Immigration, Refugees and Citizenship Canada (IRCC) publishes on canada.ca. The pool distribution is the one IRCC reports with each draw.</p>
+<p><b>USCIS backlog and processing times</b> come from the monthly Application Processing Data that USCIS reports to Congress and publishes on uscis.gov.</p>
 <p><b>UK sponsor register</b> data comes from the Home Office “Register of licensed sponsors: workers” on GOV.UK, published under the Open Government Licence v3.0.</p>
 <h2>How it is collected</h2>
 <p>Automated jobs check each source on a schedule and save every new version. Each version is compared with the one before it to find what changed. If a file looks wrong, for example its columns change or a large share of records disappears at once, nothing is published until a person has checked it.</p>
