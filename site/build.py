@@ -394,7 +394,7 @@ def build():
                       "Express Entry draws, UK sponsor register changes and more, collected from official sources and tracked over time.", home)
 
     about = intro("About the data", "Where every number on VisaTide comes from, how it is collected and what it can’t tell you.")
-    about += """<section><div class="wrap prose">
+    about += """<section><div class="wrap"><div class="prose">
 <h2>Sources</h2>
 <p><b>Express Entry draws</b> come from the rounds-of-invitations data that Immigration, Refugees and Citizenship Canada (IRCC) publishes on canada.ca. The pool distribution is the one IRCC reports with each draw.</p>
 <p><b>USCIS backlog and processing times</b> come from the monthly Application Processing Data that USCIS reports to Congress and publishes on uscis.gov.</p>
@@ -405,18 +405,18 @@ def build():
 <p>VisaTide shows public government data as published. It does not predict outcomes and is not legal advice. Removal from the sponsor register, for example, can mean a revoked licence, a surrendered licence or a change of name; the register itself does not say which. Always confirm with the official source before acting.</p>
 <h2>Corrections</h2>
 <p>If you spot an error, email <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
-</div></section>"""
+</div></div></section>"""
     pages["/about/"] = page("/about/", "About the data | VisaTide", "Sources, collection method and limits of VisaTide's immigration data.", about, "about")
 
     privacy = intro("Privacy", "What VisaTide collects about visitors.")
-    privacy += """<section><div class="wrap prose">
+    privacy += """<section><div class="wrap"><div class="prose">
 <p>VisaTide has no accounts and no forms. Our hosting provider keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
 <h2>Analytics</h2>
 <p>We use Google Tag Manager to load Google Analytics, which tells us which pages are read and how visitors find the site. Google may set cookies and process your IP address and device information to do this. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
 <p>Visitors in the United Kingdom, the European Economic Area and Switzerland: analytics and advertising cookies are off by default, and Google receives only cookieless signals. You can also block analytics in any browser with <a href="https://tools.google.com/dlpage/gaoptout">Google’s opt-out add-on</a>.</p>
 <p>If advertising is added later, this page will be updated first.</p>
 <p>Questions: <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
-</div></section>"""
+</div></div></section>"""
     pages["/privacy/"] = page("/privacy/", "Privacy | VisaTide", "What VisaTide collects about visitors.", privacy)
 
     nf = intro("Page not found", 'The address may have changed. Try the <a href="/" style="color:#fff">home page</a>.')
