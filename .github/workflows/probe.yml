@@ -3,11 +3,15 @@ on:
   push:
     paths: [".github/workflows/probe.yml"]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
+          exec > probe-result.txt 2>&1
           UA="VisaTide data pipeline (+https://visatide.com)"
           for u in \
             "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html" \
@@ -20,3 +24,6 @@ jobs:
             echo "$code  $u"
             head -c 300 /tmp/b | tr '\n' ' '; echo; echo
           done
+      - run: |
+          git config user.name "visatide-bot"; git config user.email "visatide-bot@users.noreply.github.com"
+          git add probe-result.txt && git commit -qm "probe result" && git pull --rebase -q && git push -q
