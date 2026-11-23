@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""VisaTide static site. Reads data/ and writes dist/. Standard library only.
+
+Usage: python3 site/build.py   (from the repo root)
+"""
+import csv, html, json, shutil
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA, SRC, DIST = ROOT / "data", ROOT / "site", ROOT / "dist"
+SITE = "https://visatide.com"
+INDEX = False  # flip to True when the site is ready for search engines
+e = html.escape
+
+CAT = {  # slug -> (label, chart group)
+    "general": ("All programs", "general"), "cec": ("Canadian Experience Class", "cec"), "pnp": ("Provincial Nominee Program", "pnp"),
+    "fsw": ("Federal Skilled Worker", "general"), "fst": ("Federal Skilled Trades", "category"), "french": ("French proficiency", "french"),
+    "healthcare": ("Healthcare", "category"), "stem": ("STEM", "category"), "trades": ("Trades", "category"),
+    "transport": ("Transport", "category"), "agriculture": ("Agriculture", "category"), "education": ("Education", "category"),
+    "senior-managers": ("Senior managers", "category"), "physicians": ("Physicians", "category"), "military": ("Military recruits", "category"),
+    "other": ("Other", "category"),
+}
+GROUPS = [("pnp", "Provincial Nominee", "#F26B4F"), ("cec", "Canadian Experience", "#13315C"),
+          ("general", "All programs", "#13A89E"), ("category", "Occupation categories", "#7A9CB8"), ("french", "French", "#7B5EB0")]
+
+
+def fmt(n):
+    return f"{n:,}" if isinstance(n, int) else "–"
+
+
+def human(d):
+    return datetime.strptime(d, "%Y-%m-%d").strftime("%-d %B %Y")
+
+
+def page(path, title, desc, body, current=""):
+    nav = [("/canada/express-entry/draws/", "Express Entry draws", "ee"), ("/uk/sponsor-register/", "UK sponsor register", "uk"),
+           ("/about/", "About the data", "about")]
+    links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{t}</a>' for h, t, k in nav)
+    robots = "" if INDEX else '<meta name="robots" content="noindex">\n'
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+{robots}<link rel="canonical" href="{SITE}{path}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE}{path}">
+<meta name="theme-color" content="#0B2545">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">VisaTide</a>
+<nav class="nav" aria-label="Main">{links}</nav>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer class="foot"><div class="wrap">
+<span>VisaTide organizes public government data. It is not legal advice and is not affiliated with any government.</span>
+<span><a href="/about/">About the data</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:info@sahirgur.com">Contact</a></span>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def intro(h1, p, crumbs=None):
+    c = ""
+    if crumbs:
+        c = '<div class="crumbs">' + " / ".join(f'<a href="{u}">{e(t)}</a>' for u, t in crumbs) + "</div>"
+    return f'<section class="intro"><div class="wrap">{c}<h1>{e(h1)}</h1><p>{p}</p></div></section>'
+
+
+# ---------- Express Entry ----------
+
+def tag(slug):
+    label, group = CAT.get(slug, (slug, "category"))
+    return f'<span class="tag {group}">{e(label)}</span>'
+
+
+def crs_chart(draws, months=24):
+    since = (date.today() - timedelta(days=months * 30.5)).isoformat()
+    pts = [d for d in draws if d["date"] >= since and d["crs_cutoff"]]
+    if not pts:
+        return ""
+    W, H, L, R, T, B = 1000, 380, 52, 16, 14, 34
+    d0 = datetime.strptime(min(p["date"] for p in pts), "%Y-%m-%d")
+    d1 = datetime.strptime(max(p["date"] for p in pts), "%Y-%m-%d")
+    span = max((d1 - d0).days, 1)
+    lo, hi = min(300, min(p["crs_cutoff"] for p in pts) // 100 * 100), 900
+    x = lambda d: L + (datetime.strptime(d, "%Y-%m-%d") - d0).days / span * (W - L - R)
+    y = lambda v: T + (hi - min(max(v, lo), hi)) / (hi - lo) * (H - T - B)
+    g = []
+    for v in range(lo, hi + 1, 100):
+        g.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#E3E9EE"/>'
+                 f'<text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end" font-size="12" fill="#627D98">{v}</text>')
+    m = d0.replace(day=1)
+    while m <= d1:
+        if m >= d0 and m.month in (1, 4, 7, 10):
+            xx = x(m.strftime("%Y-%m-%d"))
+            g.append(f'<text x="{xx:.1f}" y="{H - 10}" text-anchor="middle" font-size="12" fill="#627D98">{m.strftime("%b %Y")}</text>')
+        m = (m + timedelta(days=32)).replace(day=1)
+    col = {k: c for k, _, c in GROUPS}
+    dots = "".join(
+        f'<circle cx="{x(p["date"]):.1f}" cy="{y(p["crs_cutoff"]):.1f}" r="{3 + min(p["invitations"] or 0, 6000) / 1500:.1f}" fill="{col[CAT.get(p["category"], ("", "category"))[1]]}" fill-opacity=".85">'
+        f'<title>#{p["id"]} · {human(p["date"])} · {e(CAT.get(p["category"], (p["name"],))[0])} · CRS {p["crs_cutoff"]} · {fmt(p["invitations"])} invitations</title></circle>'
+        for p in sorted(pts, key=lambda p: p["date"]))
+    present = {CAT.get(p["category"], ("", "category"))[1] for p in pts}
+    legend = "".join(f'<span><i style="background:{c}"></i>{e(t)}</span>' for k, t, c in GROUPS if k in present)
+    return (f'<figure class="chart" style="margin:0"><svg viewBox="0 0 {W} {H}" role="img" aria-label="Lowest CRS score invited in each Express Entry draw over the last {months} months">'
+            f'{"".join(g)}{dots}</svg><figcaption class="legend">{legend}<span>Dot size: number of invitations. Scores above 900 are drawn at the top.</span></figcaption></figure>')
+
+
+def pool_bars(p):
+    rows = [("601-1200", "601–1200"), ("501-600", "501–600"), ("451-500", "451–500"), ("401-450", "401–450"),
+            ("351-400", "351–400"), ("301-350", "301–350"), ("0-300", "0–300")]
+    mx = max(p[k] for k, _ in rows) or 1
+    return '<div class="bars">' + "".join(
+        f'<div class="bar"><span>{t}</span><span><b style="width:{p[k] / mx * 100:.1f}%"></b></span><span class="num">{fmt(p[k])}</span></div>' for k, t in rows) + "</div>"
+
+
+def ee_pages(pages):
+    draws = json.loads((DATA / "ca-express-entry" / "draws.json").read_text(encoding="utf-8"))
+    last = draws[0]
+    year = last["date"][:4]
+    this_year = [d for d in draws if d["date"].startswith(year)]
+    inv_year = sum(d["invitations"] or 0 for d in this_year)
+    prev_same = next((d for d in draws[1:] if d["category"] == last["category"]), None)
+    delta = ""
+    if prev_same and prev_same["crs_cutoff"] and last["crs_cutoff"]:
+        dv = last["crs_cutoff"] - prev_same["crs_cutoff"]
+        word = "higher" if dv > 0 else "lower" if dv < 0 else "the same as"
+        cls = "down" if dv > 0 else "up"
+        delta = (f'<span class="{cls}">{abs(dv) if dv else ""} {"points " if dv else ""}{word}</span> than the previous '
+                 f'{e(CAT.get(last["category"], (last["name"],))[0])} draw on {human(prev_same["date"])}.')
+    pool = last["pool"]
+
+    cats = sorted({d["category"] for d in draws}, key=lambda c: -sum(1 for d in draws if d["category"] == c))
+    btns = '<button type="button" data-f="" aria-pressed="true">All draws</button>' + "".join(
+        f'<button type="button" data-f="{c}" aria-pressed="false">{e(CAT.get(c, (c,))[0])}</button>' for c in cats)
+    rows = "".join(
+        f'<tr data-c="{d["category"]}"><td class="num">{e(d["id"])}</td><td>{human(d["date"])}</td><td>{tag(d["category"])}'
+        f'<div class="note">{e(d["name"])}</div></td><td class="num">{fmt(d["invitations"])}</td><td class="num"><b>{fmt(d["crs_cutoff"])}</b></td></tr>'
+        for d in draws)
+
+    body = intro("Express Entry draws: every round since 2015",
+                 f'All {len(draws)} rounds of invitations published by IRCC, with the lowest CRS score invited in each. '
+                 f'Updated automatically when a new draw is published. Latest draw: <b>#{e(last["id"])} on {human(last["date"])}</b>.',
+                 [("/", "VisaTide"), ("/canada/express-entry/draws/", "Canada")])
+    body += f"""<section><div class="wrap">
+<div class="grid">
+<div class="card"><div class="k">Latest draw · #{e(last["id"])}</div><div class="v">CRS {fmt(last["crs_cutoff"])}</div><div class="n">{tag(last["category"])} {fmt(last["invitations"])} invitations on {human(last["date"])}</div></div>
+<div class="card"><div class="k">Compared with the last similar draw</div><div class="v" style="font-size:24px;margin-top:10px">{delta or "First draw of its kind."}</div></div>
+<div class="card"><div class="k">Invitations in {year} so far</div><div class="v">{fmt(inv_year)}</div><div class="n">across {len(this_year)} draws</div></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap">
+<h2>Cut-off scores over the last two years</h2>
+<p class="sub">Each dot is one draw. Provincial Nominee draws sit far above the rest because a provincial nomination adds 600 points.</p>
+{crs_chart(draws)}
+</div></section>
+<section style="padding-top:0"><div class="wrap feature">
+<div><h2>Who is in the pool</h2>
+<p class="sub">CRS scores of candidates in the Express Entry pool as of {e(pool and last["pool_as_of"] or "–")}, as reported by IRCC with draw #{e(last["id"])}. Total: <b>{fmt(pool and pool["total"])}</b> profiles.</p>
+{pool_bars(pool) if pool else '<p class="empty">No pool distribution was published with this draw.</p>'}</div>
+<div class="card"><h3>How to read this</h3><p class="note" style="margin:0">A draw invites everyone in the chosen program or category whose score is at or above the cut-off. When several people share the cut-off score, IRCC invites those who created their profile before the tie-breaking time (for the latest draw: {e(last["tie_break"] or "not published")}).</p></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<h2>All draws</h2>
+<p class="sub">Filter by program or occupation category. Newest first.</p>
+<div class="filters" role="group" aria-label="Filter draws">{btns}</div>
+<div class="tablewrap"><table><thead><tr><th class="num">#</th><th>Date</th><th>Program or category</th><th class="num">Invitations</th><th class="num">CRS cut-off</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<p class="note">Source: Immigration, Refugees and Citizenship Canada, Express Entry rounds of invitations. Draw 91 was published as two rounds, 91a and 91b.</p>
+</div></section>
+<script>
+(function(){{var b=[].slice.call(document.querySelectorAll('.filters button')),r=[].slice.call(document.querySelectorAll('tbody tr'));
+b.forEach(function(x){{x.addEventListener('click',function(){{var f=x.dataset.f;b.forEach(function(y){{y.setAttribute('aria-pressed',y===x);}});r.forEach(function(t){{t.hidden=!!f&&t.dataset.c!==f;}});}});}});}})();
+</script>"""
+    pages["/canada/express-entry/draws/"] = page("/canada/express-entry/draws/", "Express Entry draws: all rounds and CRS cut-offs | VisaTide",
+                                                 f"Every Express Entry draw since 2015 with CRS cut-off scores and invitations. Latest: #{last['id']}, CRS {last['crs_cutoff']} on {human(last['date'])}.",
+                                                 body, "ee")
+    return last, inv_year, year
+
+
+# ---------- UK sponsor register ----------
+
+def uk_pages(pages):
+    base = DATA / "uk-sponsors"
+    hist = list(csv.DictReader((base / "history.csv").open(encoding="utf-8")))
+    diffs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((base / "diffs").glob("*.json"))}
+    cur = diffs[hist[-1]["version"]]
+    started = hist[0]["version"]
+    changes = [d for d in diffs.values() if not d.get("baseline")]
+
+    def ctable(items, cols):
+        if not items:
+            return '<p class="empty">None in this update.</p>'
+        head = "".join(f"<th>{c}</th>" for c, _ in cols)
+        body = "".join("<tr>" + "".join(f"<td>{e(str(i.get(k) or ''))}</td>" for _, k in cols) + "</tr>" for i in items)
+        return f'<div class="tablewrap"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+    for d in changes:
+        v = d["version"]
+        body = intro(f"UK sponsor register changes: {human(v)}",
+                     f'What changed in the Home Office register of licensed sponsors between the {human(d["previous_version"])} and {human(v)} versions.',
+                     [("/", "VisaTide"), ("/uk/sponsor-register/", "UK sponsor register")])
+        body += f"""<section><div class="wrap">
+<div class="grid">
+<div class="card"><div class="k">Added</div><div class="v up">{len(d["added"])}</div></div>
+<div class="card"><div class="k">Removed</div><div class="v down">{len(d["removed"])}</div></div>
+<div class="card"><div class="k">Rating changed</div><div class="v">{len(d["rating_changes"])}</div></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Added to the register</h2>
+{ctable(d["added"], [("Organisation", "name"), ("Town", "town"), ("Route", "route"), ("Type and rating", "rating")])}</div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Removed from the register</h2>
+<p class="sub">Removal can mean a licence was revoked, surrendered or expired, or that the organisation changed its name. The register does not say which.</p>
+{ctable(d["removed"], [("Organisation", "name"), ("Town", "town"), ("Route", "route"), ("Type and rating", "rating")])}</div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Rating changes</h2>
+<p class="sub">A move from A to B rating usually means the Home Office found compliance problems; a B-rated sponsor cannot assign new certificates of sponsorship until it follows an action plan.</p>
+{ctable(d["rating_changes"], [("Organisation", "name"), ("Town", "town"), ("Route", "route"), ("From", "from"), ("To", "to")])}</div></section>"""
+        pages[f"/uk/sponsor-register/changes/{v}/"] = page(f"/uk/sponsor-register/changes/{v}/", f"UK sponsor register changes, {human(v)} | VisaTide",
+            f"{len(d['added'])} sponsors added, {len(d['removed'])} removed and {len(d['rating_changes'])} rating changes in the {human(v)} Home Office register.", body, "uk")
+
+    routes = sorted(cur["routes"].items(), key=lambda kv: -kv[1])
+    mx = routes[0][1]
+    route_bars = '<div class="bars">' + "".join(
+        f'<div class="bar" style="grid-template-columns:minmax(140px,300px) 1fr 76px"><span>{e(k)}</span><span><b style="width:{v / mx * 100:.1f}%"></b></span><span class="num">{fmt(v)}</span></div>'
+        for k, v in routes if v >= 50) + "</div>"
+    if changes:
+        log = "".join(f'<tr><td><a href="/uk/sponsor-register/changes/{d["version"]}/">{human(d["version"])}</a></td><td class="num up">+{len(d["added"])}</td>'
+                      f'<td class="num down">−{len(d["removed"])}</td><td class="num">{len(d["rating_changes"])}</td><td class="num">{fmt(d["organisations"])}</td></tr>'
+                      for d in reversed(changes))
+        log = f'<div class="tablewrap"><table><thead><tr><th>Register version</th><th class="num">Added</th><th class="num">Removed</th><th class="num">Rating changes</th><th class="num">Organisations</th></tr></thead><tbody>{log}</tbody></table></div>'
+    else:
+        log = (f'<p class="empty">Tracking started with the {human(started)} register. The first list of changes will appear here '
+               f'after the Home Office publishes its next update, usually within one working day.</p>')
+    body = intro("UK sponsor register: who was added, removed or downgraded",
+                 f'The Home Office publishes a new list of licensed sponsors almost every working day but keeps no history. VisaTide compares each version with the one before. '
+                 f'Current version: <b>{human(cur["version"])}</b>.', [("/", "VisaTide"), ("/uk/sponsor-register/", "UK")])
+    body += f"""<section><div class="wrap">
+<div class="grid">
+<div class="card"><div class="k">Licensed organisations</div><div class="v">{fmt(cur["organisations"])}</div><div class="n">{fmt(cur["rows"])} licences across all routes</div></div>
+<div class="card"><div class="k">Skilled Worker licences</div><div class="v">{fmt(cur["routes"].get("Skilled Worker"))}</div><div class="n">the largest route by far</div></div>
+<div class="card"><div class="k">Tracking since</div><div class="v" style="font-size:26px;margin-top:8px">{human(started)}</div><div class="n">{len(changes)} updates compared so far</div></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Changes by update</h2>
+<p class="sub">Each row compares one version of the register with the previous one.</p>{log}</div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Licences by route</h2>
+<p class="sub">An organisation can hold licences for several routes. Routes with fewer than 50 licences are left out.</p>{route_bars}
+<p class="note">Source: Home Office, Register of licensed sponsors: workers (GOV.UK), published under the Open Government Licence v3.0.</p></div></section>"""
+    pages["/uk/sponsor-register/"] = page("/uk/sponsor-register/", "UK sponsor register changes: added, removed and downgraded sponsors | VisaTide",
+        f"Daily changes to the Home Office register of licensed sponsors. {cur['organisations']:,} organisations as of {human(cur['version'])}.", body, "uk")
+    return cur, changes
+
+
+def build():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    DIST.mkdir()
+    shutil.copytree(SRC / "assets", DIST / "assets")
+    for f in (SRC / "static").glob("*"):
+        shutil.copy(f, DIST / f.name)
+    pages = {}
+    last, inv_year, year = ee_pages(pages)
+    cur, changes = uk_pages(pages)
+    latest_change = changes[-1] if changes else None
+    uk_line = (f'{len(latest_change["added"])} added, {len(latest_change["removed"])} removed and {len(latest_change["rating_changes"])} rating changes in the {human(latest_change["version"])} update.'
+               if latest_change else f'Tracking started with the {human(cur["version"])} register; daily changes appear from the next update.')
+    home = intro("Immigration numbers, with the history behind them",
+                 "Official sites show today’s figures. VisaTide keeps every version, so you can see how draws, sponsor lists and waiting times move over time. "
+                 "All data comes from government sources and is updated automatically.")
+    home += f"""<section><div class="wrap grid">
+<a class="card" href="/canada/express-entry/draws/" style="text-decoration:none;color:inherit">
+<div class="k">Canada · Express Entry</div><h2 style="margin:6px 0">Latest draw: CRS {fmt(last["crs_cutoff"])}</h2>
+<p class="note" style="margin:0">Draw #{e(last["id"])} on {human(last["date"])}: {fmt(last["invitations"])} invitations, {e(CAT.get(last["category"], (last["name"],))[0])}. {fmt(inv_year)} invitations in {year} so far.</p>
+<p style="margin:14px 0 0"><span style="color:var(--teal-ink);text-decoration:underline">See all draws and cut-offs</span></p></a>
+<a class="card" href="/uk/sponsor-register/" style="text-decoration:none;color:inherit">
+<div class="k">United Kingdom · Sponsor register</div><h2 style="margin:6px 0">{fmt(cur["organisations"])} licensed sponsors</h2>
+<p class="note" style="margin:0">{uk_line}</p>
+<p style="margin:14px 0 0"><span style="color:var(--teal-ink);text-decoration:underline">See sponsor register changes</span></p></a>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="card"><h3>Coming next</h3>
+<p class="note" style="margin:0">USCIS processing times tracked over time, and Visa Bulletin history by category and country.</p></div></div></section>"""
+    pages["/"] = page("/", "VisaTide: immigration data for the US, UK and Canada, with history",
+                      "Express Entry draws, UK sponsor register changes and more, collected from official sources and tracked over time.", home)
+
+    about = intro("About the data", "Where every number on VisaTide comes from, how it is collected and what it can’t tell you.")
+    about += """<section><div class="wrap prose">
+<h2>Sources</h2>
+<p><b>Express Entry draws</b> come from the rounds-of-invitations data that Immigration, Refugees and Citizenship Canada (IRCC) publishes on canada.ca. The pool distribution is the one IRCC reports with each draw.</p>
+<p><b>UK sponsor register</b> data comes from the Home Office “Register of licensed sponsors: workers” on GOV.UK, published under the Open Government Licence v3.0.</p>
+<h2>How it is collected</h2>
+<p>Automated jobs check each source on a schedule and save every new version. Each version is compared with the one before it to find what changed. If a file looks wrong, for example its columns change or a large share of records disappears at once, nothing is published until a person has checked it.</p>
+<h2>What it can’t tell you</h2>
+<p>VisaTide shows public government data as published. It does not predict outcomes and is not legal advice. Removal from the sponsor register, for example, can mean a revoked licence, a surrendered licence or a change of name; the register itself does not say which. Always confirm with the official source before acting.</p>
+<h2>Corrections</h2>
+<p>If you spot an error, email <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
+</div></section>"""
+    pages["/about/"] = page("/about/", "About the data | VisaTide", "Sources, collection method and limits of VisaTide's immigration data.", about, "about")
+
+    privacy = intro("Privacy", "What VisaTide collects about visitors.")
+    privacy += """<section><div class="wrap prose">
+<p>VisaTide has no accounts and no forms. The site itself does not set cookies. Our hosting provider keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
+<p>If advertising or analytics are added later, this page will be updated first and will explain what those services collect and how to opt out.</p>
+<p>Questions: <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
+</div></section>"""
+    pages["/privacy/"] = page("/privacy/", "Privacy | VisaTide", "What VisaTide collects about visitors.", privacy)
+
+    nf = intro("Page not found", 'The address may have changed. Try the <a href="/" style="color:#fff">home page</a>.')
+    pages["/404.html"] = page("/404.html", "Page not found | VisaTide", "Page not found.", nf)
+
+    for path, content in pages.items():
+        out = DIST / "404.html" if path == "/404.html" else DIST / path.strip("/") / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(content, encoding="utf-8")
+    urls = [p for p in pages if p != "/404.html"]
+    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+                                      "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if INDEX else "Disallow:\n") + f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    print(f"pages: {len(pages)}")
+
+
+if __name__ == "__main__":
+    build()
