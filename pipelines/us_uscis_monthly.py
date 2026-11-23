@@ -16,6 +16,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 PAGE = "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data"
+# The page's own search lists every monthly file, including older ones that are no longer linked on the default view.
+SEARCH = PAGE + "?query=Appropriations%20Reporting%20Requirement&items_per_page=100&page={}"
 BASE = "https://www.uscis.gov/sites/default/files/document/data/"
 OUT = Path(os.environ.get("US_USCIS_DIR", Path(__file__).resolve().parent.parent / "data" / "us-uscis-monthly"))
 UA = "VisaTide data pipeline (+https://visatide.com)"
@@ -63,9 +65,29 @@ def parse(raw):
     return month, rows
 
 
+LINK = re.compile(r'(?:https://www\.uscis\.gov)?/sites/default/files/document/[a-z0-9\-]+/appropriation_?requirement[a-z0-9_.%\- ]*\.csv', re.I)
+
+
+def links_in(html):
+    return sorted(set(LINK.findall(html)))
+
+
 def links_on_page():
-    html = fetch(PAGE).decode("utf-8", errors="replace")
-    return sorted(set(re.findall(r'(?:https://www\.uscis\.gov)?/sites/default/files/document/data/appropriation_requirement_[a-z0-9_.\-]+\.csv', html, re.I)))
+    found = set(links_in(fetch(PAGE).decode("utf-8", errors="replace")))
+    for n in range(6):
+        html = fetch(SEARCH.format(n)).decode("utf-8", errors="replace")
+        found |= set(links_in(html))
+        if f"page={n + 1}" not in html:
+            break
+        time.sleep(1)
+    return sorted(found)
+
+
+def month_of_url(u):
+    """YYYY-MM from a file name such as appropriation_requirement_january%202026_v1.0.csv, or None."""
+    name = u.rsplit("/", 1)[-1].lower().replace("%20", "_").replace(" ", "_")
+    m = re.search(r"(" + "|".join(MONTHS) + r")_?(\d{4})", name)
+    return f"{m.group(2)}-{MONTHS.index(m.group(1)) + 1:02d}" if m else None
 
 
 def guesses(y, m):
@@ -102,7 +124,7 @@ def main():
         while (y, m) < (today.year, today.month):
             urls.append(("guess", y, m))
             y, m = (y + 1, 1) if m == 12 else (y, m + 1)
-    raw_by_month, parsed = {}, {}
+    raw_by_month, parsed, errors = {}, {}, []
     for u in urls:
         if isinstance(u, tuple):
             _, y, m = u
@@ -119,13 +141,29 @@ def main():
                 print(f"{y}-{m:02d}: not found")
                 continue
         else:
+            if month_of_url(u) in have or month_of_url(u) in parsed:
+                continue
             raw = fetch(u)
-        month, rows = parse(raw)
+            time.sleep(1)
+        try:
+            month, rows = parse(raw)
+        except SystemExit as err:
+            # One old file in an unexpected layout must not block the others; it is reported and skipped.
+            errors.append(f"{u if isinstance(u, str) else u[1:]}: {err}")
+            continue
         if month not in have:
             raw_by_month[month], parsed[month] = raw, rows
             print(f"{month}: {len(rows)} form rows")
+    for x in errors:
+        print("SKIPPED", x)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a") as f:
+            f.write(f"New months: {', '.join(sorted(parsed)) or 'none'}\n\n" + "".join(f"- skipped {x}\n" for x in errors))
     if not parsed:
         print("No new months.")
+        if errors and not have:
+            sys.exit(1)
         return
     save(raw_by_month, parsed)
 

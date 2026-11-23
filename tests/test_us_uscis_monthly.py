@@ -53,3 +53,13 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LinkTests(unittest.TestCase):
+    def test_finds_files_in_any_folder_and_spelling(self):
+        import us_uscis_monthly as u
+        html = ('<a href="https://www.uscis.gov/sites/default/files/document/reports/Appropriation_Requirement_July%202023.csv">a</a>'
+                '<a href="/sites/default/files/document/data/AppropriationRequirementFebruary2023.csv">b</a>'
+                '<a href="https://www.uscis.gov/sites/default/files/document/data/appropriation_requirement_january%202026_v1.0.csv">c</a>')
+        months = sorted(u.month_of_url(x) for x in u.links_in(html))
+        self.assertEqual(months, ["2023-02", "2023-07", "2026-01"])
