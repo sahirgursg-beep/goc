@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: uk-sponsors
+  group: data-commit
   cancel-in-progress: false
 
 jobs:
@@ -41,5 +41,6 @@ jobs:
           else
             v=$(python -c "import json;print(json.load(open('data/uk-sponsors/state.json'))['version'])")
             git commit -m "UK sponsor register: $v"
+            git pull --rebase
             git push
           fi

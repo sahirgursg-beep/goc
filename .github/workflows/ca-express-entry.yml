@@ -1,0 +1,46 @@
+name: Canada Express Entry draws
+
+on:
+  schedule:
+    # Draws are usually published on weekdays during the Ottawa afternoon.
+    - cron: "23 21 * * 1-5"
+    - cron: "53 12 * * 2-6"
+  workflow_dispatch:
+  push:
+    paths:
+      - "pipelines/ca_express_entry.py"
+      - ".github/workflows/ca-express-entry.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      - name: Fetch draws
+        run: python pipelines/ca_express_entry.py
+      - name: Commit data
+        run: |
+          git config user.name "visatide-bot"
+          git config user.email "visatide-bot@users.noreply.github.com"
+          git add data/ca-express-entry
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            n=$(python -c "import json;print(json.load(open('data/ca-express-entry/state.json'))['latest'])")
+            git commit -m "Express Entry draws: latest #$n"
+            git pull --rebase
+            git push
+          fi
