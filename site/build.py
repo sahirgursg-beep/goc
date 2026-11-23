@@ -11,6 +11,17 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA, SRC, DIST = ROOT / "data", ROOT / "site", ROOT / "dist"
 SITE = "https://visatide.com"
 INDEX = True  # open to search engines (approved 2026-11-23)
+GTM_ID = "GTM-5GXRL23K"
+# Consent Mode v2: storage denied by default for the UK, EEA and Switzerland until a consent banner (CMP) is added.
+CONSENT_REGIONS = ["GB", "IS", "LI", "NO", "CH", "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT",
+                   "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]
+GTM_HEAD = f"""<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:{json.dumps(CONSENT_REGIONS)}}});
+gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});
+(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');
+</script>"""
+GTM_BODY = f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 e = html.escape
 
 CAT = {  # slug -> (label, chart group)
@@ -42,6 +53,7 @@ def page(path, title, desc, body, current=""):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{GTM_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -56,6 +68,7 @@ def page(path, title, desc, body, current=""):
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+{GTM_BODY}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">VisaTide</a>
@@ -397,8 +410,11 @@ def build():
 
     privacy = intro("Privacy", "What VisaTide collects about visitors.")
     privacy += """<section><div class="wrap prose">
-<p>VisaTide has no accounts and no forms. The site itself does not set cookies. Our hosting provider keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
-<p>If advertising or analytics are added later, this page will be updated first and will explain what those services collect and how to opt out.</p>
+<p>VisaTide has no accounts and no forms. Our hosting provider keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
+<h2>Analytics</h2>
+<p>We use Google Tag Manager to load Google Analytics, which tells us which pages are read and how visitors find the site. Google may set cookies and process your IP address and device information to do this. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
+<p>Visitors in the United Kingdom, the European Economic Area and Switzerland: analytics and advertising cookies are off by default, and Google receives only cookieless signals. You can also block analytics in any browser with <a href="https://tools.google.com/dlpage/gaoptout">Google’s opt-out add-on</a>.</p>
+<p>If advertising is added later, this page will be updated first.</p>
 <p>Questions: <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
 </div></section>"""
     pages["/privacy/"] = page("/privacy/", "Privacy | VisaTide", "What VisaTide collects about visitors.", privacy)
