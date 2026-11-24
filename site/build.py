@@ -5,7 +5,7 @@ Usage: python3 site/build.py   (from the repo root)
 """
 import csv, html, json, re, shutil, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-import uk_sponsors, crs, clb
+import uk_sponsors, crs, clb, visa_bulletin
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -57,7 +57,7 @@ def human(d):
 
 
 def page(path, title, desc, body, current=""):
-    nav = [("/us/uscis/monthly/", "USCIS backlog", "us"), ("/canada/express-entry/draws/", "Express Entry", "ee"), ("/canada/express-entry/crs-calculator/", "CRS calculator", "crs"), ("/uk/sponsor-register/", "UK sponsor register", "uk"),
+    nav = [("/us/visa-bulletin/", "Visa Bulletin", "vb"), ("/us/uscis/monthly/", "USCIS backlog", "us"), ("/canada/express-entry/draws/", "Express Entry", "ee"), ("/canada/express-entry/crs-calculator/", "CRS calculator", "crs"), ("/uk/sponsor-register/", "UK sponsor register", "uk"),
            ("/about/", "About the data", "about")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{t}</a>' for h, t, k in nav)
     robots = "" if INDEX else '<meta name="robots" content="noindex">\n'
@@ -90,7 +90,7 @@ def page(path, title, desc, body, current=""):
 </main>
 <footer class="foot"><div class="wrap">
 <div><b>VisaTide</b>Public government immigration data, kept with its history. Not legal advice and not affiliated with any government.</div>
-<div><b>Data</b><ul><li><a href="/canada/express-entry/draws/">Express Entry draws</a></li><li><a href="/canada/express-entry/crs-calculator/">CRS calculator</a></li><li><a href="/canada/express-entry/clb-converter/">IELTS to CLB converter</a></li><li><a href="/uk/sponsor-register/">UK sponsor register</a></li><li><a href="/us/uscis/monthly/">USCIS backlog</a></li></ul></div>
+<div><b>Data</b><ul><li><a href="/canada/express-entry/draws/">Express Entry draws</a></li><li><a href="/canada/express-entry/crs-calculator/">CRS calculator</a></li><li><a href="/canada/express-entry/clb-converter/">IELTS to CLB converter</a></li><li><a href="/uk/sponsor-register/">UK sponsor register</a></li><li><a href="/us/visa-bulletin/">Visa Bulletin</a></li><li><a href="/us/uscis/monthly/">USCIS backlog</a></li></ul></div>
 <div><b>About</b><ul><li><a href="/about/">About the data</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:info@sahirgur.com">Contact</a></li></ul></div>
 </div></footer>
 </body>
@@ -572,6 +572,7 @@ def build():
     last, inv_year, year = ee_pages(pages)
     cur, changes = uk_pages(pages)
     us = us_pages(pages)
+    vb = visa_bulletin.build(pages, page, intro, human, DATA)
     latest_change = changes[-1] if changes else None
     uk_line = (f'{len(latest_change["added"])} added, {len(latest_change["removed"])} removed and {len(latest_change["rating_changes"])} rating changes in the {human(latest_change["version"])} update.'
                if latest_change else f'Tracking started with the {human(cur["version"])} register; daily changes appear from the next update.')
@@ -600,6 +601,7 @@ def build():
 <div class="grid">
 <a class="card" href="/canada/express-entry/draws/"><h3>Canada: Express Entry draws</h3><p class="note" style="margin:0">All {fmt(len(json.loads((DATA / "ca-express-entry" / "draws.json").read_text())))} rounds since 2015 with cut-off scores, a page per program, and the pool’s score distribution. {fmt(inv_year)} invitations in {year} so far.</p><span class="go">See draws</span></a>
 <a class="card" href="/uk/sponsor-register/"><h3>UK: sponsor register</h3><p class="note" style="margin:0">{uk_line} Browse sponsors by town and visa route, or see who is B-rated.</p><span class="go">See the register</span></a>
+{f'<a class="card" href="/us/visa-bulletin/"><h3>US: Visa Bulletin</h3><p class="note" style="margin:0">The {vb["month"]} charts for every family and employment category, with a priority date checker. EB-2 India final action date: {"current" if vb["eb2_india"] == "C" else human(vb["eb2_india"])}.</p><span class="go">See the bulletin</span></a>' if vb else ""}
 <a class="card" href="/us/uscis/monthly/"><h3>US: USCIS backlog</h3><p class="note" style="margin:0">{f"Citizenship applications took {n4['avg_months']} months on average in {month_name(us['latest'])}, with {fmt(n4['pending'])} still pending." if n4 else ""} Monthly figures for 11 forms.</p><span class="go">See processing times</span></a>
 </div></div></section>"""
     pages["/"] = page("/", "VisaTide: immigration data for the US, UK and Canada, with history",
@@ -610,6 +612,7 @@ def build():
 <h2>Sources</h2>
 <p><b>Express Entry draws</b> come from the rounds-of-invitations data that Immigration, Refugees and Citizenship Canada (IRCC) publishes on canada.ca. The pool distribution is the one IRCC reports with each draw.</p>
 <p><b>USCIS backlog and processing times</b> come from the monthly Application Processing Data that USCIS reports to Congress and publishes on uscis.gov.</p>
+<p><b>Visa Bulletin</b> dates come from the monthly Visa Bulletin published by the U.S. Department of State. Each month’s bulletin is converted from the official PDF, checked against it and published.</p>
 <p><b>UK sponsor register</b> data comes from the Home Office “Register of licensed sponsors: workers” on GOV.UK, published under the Open Government Licence v3.0.</p>
 <h2>How it is collected</h2>
 <p>Automated jobs check each source on a schedule and save every new version. Each version is compared with the one before it to find what changed. If a file looks wrong, for example its columns change or a large share of records disappears at once, nothing is published until a person has checked it.</p>

@@ -109,3 +109,4 @@ footer.foot .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,mi
 footer.foot b{color:#fff;display:block;margin-bottom:6px;font-size:15px}
 footer.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.four.three{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){.four.three{grid-template-columns:1fr}}
