@@ -1,5 +1,38 @@
 [
  {
+  "id": "456",
+  "number": 456,
+  "date": "2026-11-26",
+  "name": "STEM occupations, 2026-Version 3",
+  "category": "stem",
+  "invitations": 600,
+  "crs_cutoff": 547,
+  "programs": "Federal Skilled Worker Program, Canadian Experience Class and Federal Skilled Trades Program",
+  "draw_time_utc": "November 26, 2026 at 12:52:00 UTC",
+  "tie_break": "December 02, 2025 at 16:52:51 UTC",
+  "pool_as_of": "November 22, 2026",
+  "pool": {
+   "601-1200": 2068,
+   "501-600": 43754,
+   "451-500": 66810,
+   "491-500": 11199,
+   "481-490": 12464,
+   "471-480": 15296,
+   "461-470": 14435,
+   "451-460": 13416,
+   "401-450": 56261,
+   "441-450": 12147,
+   "431-440": 11716,
+   "421-430": 10611,
+   "411-420": 10522,
+   "401-410": 11265,
+   "351-400": 45934,
+   "301-350": 16627,
+   "0-300": 7238,
+   "total": 238692
+  }
+ },
+ {
   "id": "455",
   "number": 455,
   "date": "2026-11-25",
