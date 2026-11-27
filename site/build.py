@@ -56,11 +56,14 @@ def human(d):
     return datetime.strptime(d, "%Y-%m-%d").strftime("%-d %B %Y")
 
 
+PAGED = re.compile(r"/(page/)?\d+/$")  # page 2+ of long lists: crawled for links, kept out of the index
+
+
 def page(path, title, desc, body, current=""):
     nav = [("/us/visa-bulletin/", "Visa Bulletin", "vb"), ("/us/uscis/monthly/", "USCIS backlog", "us"), ("/canada/express-entry/draws/", "Express Entry", "ee"), ("/canada/express-entry/crs-calculator/", "CRS calculator", "crs"), ("/uk/sponsor-register/", "UK sponsor register", "uk"),
            ("/about/", "About the data", "about")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{t}</a>' for h, t, k in nav)
-    robots = "" if INDEX else '<meta name="robots" content="noindex">\n'
+    robots = ("" if not PAGED.search(path) else '<meta name="robots" content="noindex, follow">\n') if INDEX else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -643,7 +646,7 @@ def build():
         out = DIST / "404.html" if path == "/404.html" else DIST / path.strip("/") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(content, encoding="utf-8")
-    urls = [p for p in pages if p != "/404.html"]
+    urls = [p for p in pages if p != "/404.html" and not PAGED.search(p)]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                       "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DIST / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if INDEX else "Disallow:\n") + f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
