@@ -94,7 +94,7 @@ def page(path, title, desc, body, current=""):
 <footer class="foot"><div class="wrap">
 <div><b>VisaTide</b>Public government immigration data, kept with its history. Not legal advice and not affiliated with any government.</div>
 <div><b>Data</b><ul><li><a href="/canada/express-entry/draws/">Express Entry draws</a></li><li><a href="/canada/express-entry/crs-calculator/">CRS calculator</a></li><li><a href="/canada/express-entry/clb-converter/">IELTS to CLB converter</a></li><li><a href="/uk/sponsor-register/">UK sponsor register</a></li><li><a href="/us/visa-bulletin/">Visa Bulletin</a></li><li><a href="/us/uscis/monthly/">USCIS backlog</a></li></ul></div>
-<div><b>About</b><ul><li><a href="/about/">About the data</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:info@sahirgur.com">Contact</a></li></ul></div>
+<div><b>About</b><ul><li><a href="/about/">About the data</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 </div></footer>
 </body>
 </html>
@@ -639,6 +639,26 @@ def build():
 <p>Questions: <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
 </div></div></section>"""
     pages["/privacy/"] = page("/privacy/", "Privacy | VisaTide", "What VisaTide collects about visitors.", privacy)
+
+    # ---- trust pages
+    contact = intro("Contact", "How to reach the people behind VisaTide.", [("/", "VisaTide"), ("/contact/", "Contact")])
+    contact += """<section><div class="wrap prose">
+<p>VisaTide is an independent site published by Sahir Gür (<a href="https://sahirgur.com/">sahirgur.com</a>). It is not affiliated with any government agency.</p>
+<h2>Email</h2><p><a href="mailto:info@sahirgur.com">info@sahirgur.com</a>. We read every message and usually reply within two working days.</p>
+<h2>Corrections</h2><p>If a number, rule or link on the site is wrong or out of date, please tell us the page address and what you found, with a link to the official source if you have one. We check every report against the source and fix confirmed errors, usually the same week.</p>
+<h2>What we cannot help with</h2><p>We cannot give advice on individual cases, file applications or contact agencies on your behalf. For that, please speak to a qualified professional.</p>
+</div></section>"""
+    pages["/contact/"] = page("/contact/", "Contact | VisaTide", "How to contact VisaTide and report a correction.", contact)
+    ed = intro("Editorial policy", "How VisaTide collects, checks and updates the information it publishes.", [("/", "VisaTide"), ("/editorial-policy/", "Editorial policy")])
+    ed += """<section><div class="wrap prose">
+<h2>What we publish</h2><p>Immigration data for the United States, Canada and the United Kingdom, presented as tables, charts and calculators, and guides that explain how to read it.</p>
+<h2>Where the information comes from</h2><p>All data comes from government publications: the U.S. Department of State (Visa Bulletin), USCIS (processing and receipt data), Immigration, Refugees and Citizenship Canada (Express Entry rounds) and the UK Home Office (register of licensed sponsors). Each page names its source and links to it. When sources disagree, we follow the official one and say so.</p>
+<h2>How it is kept current</h2><p>Automated jobs check each source on its publication schedule, from every working day for the UK sponsor register to monthly for the Visa Bulletin. New data is validated before publishing, and failed checks leave the previous data in place. Pages that explain rules show the date they were last reviewed.</p>
+<h2>Independence</h2><p>The site is funded by advertising. Advertisers and companies mentioned on the site have no say over what we publish, nobody pays to be listed, and we do not accept payment for links or reviews.</p>
+<h2>Corrections</h2><p>We fix confirmed errors as soon as we can and do not hide them. To report one, see the <a href="/contact/">contact page</a>.</p>
+<h2>Not professional advice</h2><p>Everything on the site is general information to help you understand official data and rules. It is not legal, tax or professional advice for your situation.</p>
+</div></section>"""
+    pages["/editorial-policy/"] = page("/editorial-policy/", "Editorial policy | VisaTide", "How VisaTide collects, checks, updates and corrects its information.", ed)
 
     nf = intro("Page not found", 'The address may have changed. Try the <a href="/" style="color:#fff">home page</a>.')
     pages["/404.html"] = page("/404.html", "Page not found | VisaTide", "Page not found.", nf)
