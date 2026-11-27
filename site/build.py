@@ -5,7 +5,7 @@ Usage: python3 site/build.py   (from the repo root)
 """
 import csv, html, json, re, shutil, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-import uk_sponsors, crs, clb, visa_bulletin
+import uk_sponsors, crs, clb, visa_bulletin, guides
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -61,7 +61,7 @@ PAGED = re.compile(r"/(page/)?\d+/$")  # page 2+ of long lists: crawled for link
 
 def page(path, title, desc, body, current=""):
     nav = [("/us/visa-bulletin/", "Visa Bulletin", "vb"), ("/us/uscis/monthly/", "USCIS backlog", "us"), ("/canada/express-entry/draws/", "Express Entry", "ee"), ("/canada/express-entry/crs-calculator/", "CRS calculator", "crs"), ("/uk/sponsor-register/", "UK sponsor register", "uk"),
-           ("/about/", "About the data", "about")]
+           ("/guides/", "Guides", "guides"), ("/about/", "About the data", "about")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{t}</a>' for h, t, k in nav)
     robots = ("" if not PAGED.search(path) else '<meta name="robots" content="noindex, follow">\n') if INDEX else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
@@ -576,6 +576,7 @@ def build():
     cur, changes = uk_pages(pages)
     us = us_pages(pages)
     vb = visa_bulletin.build(pages, page, intro, human, DATA)
+    guides.build(pages, page, intro)
     latest_change = changes[-1] if changes else None
     uk_line = (f'{len(latest_change["added"])} added, {len(latest_change["removed"])} removed and {len(latest_change["rating_changes"])} rating changes in the {human(latest_change["version"])} update.'
                if latest_change else f'Tracking started with the {human(cur["version"])} register; daily changes appear from the next update.')
