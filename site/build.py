@@ -386,8 +386,8 @@ def uk_pages(pages):
     else:
         log = (f'<p class="empty">Tracking started with the {human(started)} register. The first list of changes will appear here '
                f'after the Home Office publishes its next update, usually within one working day.</p>')
-    body = intro("UK sponsor register: who was added, removed or downgraded",
-                 f'The Home Office publishes a new list of licensed sponsors almost every working day but keeps no history. VisaTide compares each version with the one before. '
+    body = intro("UK visa sponsor list: search every licensed sponsor",
+                 f'Check whether a UK company can sponsor a work visa. Search all {fmt(ux["orgs"])} organisations on the Home Office register of licensed sponsors, including Skilled Worker (formerly Tier 2) sponsors, and see who was added, removed or downgraded. '
                  f'Current version: <b>{human(cur["version"])}</b>.', [("/", "VisaTide"), ("/uk/sponsor-register/", "UK")])
     body += f"""<section><div class="wrap">
 <div class="grid">
@@ -413,8 +413,8 @@ def uk_pages(pages):
 <p class="sub">An organisation can hold licences for several routes. Routes with fewer than 50 licences are left out.</p>{route_bars}
 <h3 style="margin-top:24px">Sponsors by route</h3><ul>{ux["routes_links"]}</ul>
 <p class="note">Source: Home Office, Register of licensed sponsors: workers (GOV.UK), published under the Open Government Licence v3.0.</p></div></section>{ux["search_js"]}"""
-    pages["/uk/sponsor-register/"] = page("/uk/sponsor-register/", "UK sponsor register changes: added, removed and downgraded sponsors | VisaTide",
-        f"Daily changes to the Home Office register of licensed sponsors. {cur['organisations']:,} organisations as of {human(cur['version'])}.", body, "uk")
+    pages["/uk/sponsor-register/"] = page("/uk/sponsor-register/", f"UK Visa Sponsor List: search {cur['organisations']:,} licensed sponsors (Skilled Worker, Tier 2) | VisaTide",
+        f"Search the UK visa sponsor list: {cur['organisations']:,} companies licensed to sponsor Skilled Worker (Tier 2) and other work visas, updated daily from the Home Office register, with sponsors by town and route.", body, "uk")
     return cur, changes
 
 
