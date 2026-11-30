@@ -79,11 +79,34 @@ o.innerHTML='<p><b>'+(A[0]?'Yes: your date is current for final action':'Not yet
 '<p><b>'+(B[0]?'You can file under the dates for filing chart':'Not yet within the dates for filing chart')+'</b> ('+B[1]+').</p>'+
 '<p class="note">A priority date is current when it is earlier than the date shown. Inside the US, USCIS announces each month which chart it accepts for adjustment of status.</p>';}}
 f.addEventListener('input',go);f.addEventListener('change',go);go();}})();</script>"""
+
+    # ---- what moved this month (from the previous bulletin)
+    moved = ""
+    if prev:
+        items = []
+        for kind, label in (("final_action", "final action"), ("filing", "dates for filing")):
+            for part in ("employment", "family"):
+                for k, vals in cur[kind][part].items():
+                    for c, cn in COUNTRIES:
+                        a, b = prev[kind][part].get(k, {}).get(c), vals[c]
+                        if a is None or a == b:
+                            continue
+                        if a in ("C", "U") or b in ("C", "U"):
+                            txt, mag = f"now {show(b, human).lower() if b in ('C', 'U') else human(b)} (was {show(a, human).lower() if a in ('C', 'U') else human(a)})", 99
+                        else:
+                            n = months_between(a, b)
+                            d = (date.fromisoformat(b) - date.fromisoformat(a)).days
+                            step = f"{abs(n)} month{'s' if abs(n) != 1 else ''}" if n else f"{abs(d)} days"
+                            txt, mag = f"{'advanced' if d > 0 else 'retrogressed'} {step} to {human(b)}", abs(d) / 30.44
+                        cname = cn.split(" (")[0] if c != "all" else "all other countries"
+                        items.append((kind != "final_action", -mag, f'<li><a href="{BASE}/{k.lower().replace("_", "-")}/">{e(SHORT[k])}</a> {e(cname)}, {label}: {txt}</li>'))
+        items.sort()
+        moved = (f'<h2>What changed from {pm}</h2><ul>' + "".join(x[2] for x in items) + "</ul>") if items else f"<h2>What changed from {pm}</h2><p>No dates moved this month.</p>"
     note_prev = f" Changes are shown against the {pm} bulletin." if prev else " This is the first bulletin VisaTide holds; month-to-month changes will appear from next month."
     body = intro(f"Visa Bulletin for {mname}",
                  f"Final action dates and dates for filing for family and employment green cards, from the U.S. Department of State.{note_prev}",
                  [("/", "VisaTide"), (BASE + "/", "Visa Bulletin")])
-    body += f"""<section><div class="wrap">{checker}</div></section>
+    body += f"""<section><div class="wrap">{checker}{f'<div class="prose" style="margin-top:24px">{moved}</div>' if moved else ''}</div></section>
 <section style="padding-top:0"><div class="wrap">
 <h2>Employment-based: final action dates</h2><p class="sub">A green card can be approved only if the priority date is earlier than the date shown. “Current” means no wait for a visa number.</p>
 {chart(cur, prev, "final_action", "employment", human)}
