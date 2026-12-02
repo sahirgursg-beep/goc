@@ -1,0 +1,44 @@
+name: UK going rates
+
+on:
+  schedule:
+    # Appendix Skilled Occupations changes a few times a year; check weekly.
+    - cron: "29 7 * * 2"
+  workflow_dispatch:
+  push:
+    paths:
+      - "pipelines/uk_going_rates.py"
+      - ".github/workflows/uk-going-rates.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      - name: Fetch
+        run: python pipelines/uk_going_rates.py
+      - name: Commit data
+        run: |
+          git config user.name "visatide-bot"
+          git config user.email "visatide-bot@users.noreply.github.com"
+          git add data/uk-going-rates
+          if git diff --cached --quiet; then
+            echo "No new version."
+          else
+            git commit -m "UK going rates update"
+            git pull --rebase
+            git push
+          fi
