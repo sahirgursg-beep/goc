@@ -1,0 +1,5936 @@
+{
+"medium": [
+{
+"code": "1150",
+"examples": [
+"Managers and directors in retail and wholesale"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+36400,
+18.67
+],
+"title": "Managers and directors in retail and wholesale"
+},
+{
+"code": "1211",
+"examples": [
+"Managers and proprietors in agriculture and horticulture"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+35900,
+18.41
+],
+"title": "Managers and proprietors in agriculture and horticulture"
+},
+{
+"code": "1212",
+"examples": [
+"Cattery and kennel managers and proprietors",
+"Fisheries managers and proprietors",
+"Forestry managers",
+"Livery yard and stud farm managers and proprietors",
+"Racehorse trainers",
+"Managers and proprietors in forestry, fishing and related services not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Managers and proprietors in forestry, fishing and related services"
+},
+{
+"code": "1221",
+"examples": [
+"Hotel and accommodation managers and proprietors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+38300,
+19.64
+],
+"title": "Hotel and accommodation managers and proprietors"
+},
+{
+"code": "1222",
+"examples": [
+"Café and restaurant managers and proprietors",
+"Catering operations managers",
+"Takeaway managers and proprietors",
+"Restaurant and catering establishment managers and proprietors not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Restaurant and catering establishment managers and proprietors"
+},
+{
+"code": "1223",
+"examples": [
+"Publicans and managers of licensed premises"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+36300,
+18.62
+],
+"title": "Publicans and managers of licensed premises"
+},
+{
+"code": "1224",
+"examples": [
+"Cinema managers and proprietors",
+"Golf course managers",
+"Gym, fitness and leisure services managers and proprietors",
+"Marina managers",
+"Museum managers and proprietors",
+"Parks and gardens managers",
+"Theatre managers (excludes hospital service)",
+"Leisure and sports managers and proprietors not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+34100,
+17.49
+],
+"title": "Leisure and sports managers and proprietors"
+},
+{
+"code": "1225",
+"examples": [
+"Travel agency managers and proprietors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+36000,
+18.46
+],
+"title": "Travel agency managers and proprietors"
+},
+{
+"code": "1231",
+"examples": [
+"Dental practice managers",
+"Medical practice managers",
+"Opticians managers",
+"Veterinary practice managers",
+"Health care practice managers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+40400,
+20.72
+],
+"title": "Health care practice managers"
+},
+{
+"code": "1232",
+"examples": [
+"Day care managers",
+"Home care managers",
+"Residential care managers and proprietors",
+"Residential, day and domiciliary care managers and proprietors not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+40400,
+20.72
+],
+"title": "Residential, day and domiciliary care managers and proprietors"
+},
+{
+"code": "1233",
+"examples": [
+"Early education and childcare services proprietors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Early education and childcare services proprietors"
+},
+{
+"code": "1242",
+"examples": [
+"Managers in storage and warehousing"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+35100,
+18.0
+],
+"title": "Managers in storage and warehousing"
+},
+{
+"code": "1243",
+"examples": [
+"Managers in logistics"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+44900,
+23.03
+],
+"title": "Managers in logistics"
+},
+{
+"code": "1251",
+"examples": [
+"Facilities managers",
+"Landlords, property and housing managers",
+"Property investors and developers",
+"Sales and lettings managers",
+"Shopping centre managers",
+"Property, housing and estate managers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+42600,
+21.85
+],
+"title": "Property, housing and estate managers"
+},
+{
+"code": "1252",
+"examples": [
+"Garage managers and proprietors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+45600,
+23.38
+],
+"title": "Garage managers and proprietors"
+},
+{
+"code": "1253",
+"examples": [
+"Beauty salon managers and proprietors",
+"Hairdressing managers and proprietors",
+"Hairdressing and beauty salon managers and proprietors not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Hairdressing and beauty salon managers and proprietors"
+},
+{
+"code": "1256",
+"examples": [
+"Betting shop managers",
+"Bingo hall managers",
+"Casino managers",
+"Betting shop and gambling establishment managers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Betting shop and gambling establishment managers"
+},
+{
+"code": "1257",
+"examples": [
+"Hire services managers and proprietors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Hire services managers and proprietors"
+},
+{
+"code": "1258",
+"examples": [
+"Design consultancy directors",
+"Environmental consultancy directors",
+"Management consultancy directors",
+"Surveying consultancy directors",
+"Directors in consultancy services not elsewhere classified"
+],
+"p70": [
+49100,
+25.18
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+70100,
+35.95
+],
+"title": "Directors in consultancy services"
+},
+{
+"code": "1259",
+"examples": [
+"Cleaning and hygiene services managers and proprietors",
+"Educational establishment managers and proprietors",
+"Funeral services and crematorium managers and proprietors",
+"Library managers",
+"Recruitment agency managers and proprietors",
+"Security services managers and proprietors",
+"Managers and proprietors in other services not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+41700,
+21.38
+],
+"title": "Managers and proprietors in other services not elsewhere classified"
+},
+{
+"code": "2324",
+"examples": [
+"Early education and childcare services managers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+33400,
+17.13
+],
+"title": "Early education and childcare services managers"
+},
+{
+"code": "3111",
+"examples": [
+"Biological laboratory technicians",
+"Chemical laboratory technicians",
+"Health physics monitors",
+"Laboratory food technicians",
+"Medical laboratory technicians",
+"Laboratory technicians not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+33400,
+17.13
+],
+"title": "Laboratory technicians"
+},
+{
+"code": "3112",
+"examples": [
+"Avionics technicians",
+"Electrical and electronics technicians not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+35400,
+18.15
+],
+"phd": true,
+"rate": [
+39300,
+20.15
+],
+"title": "Electrical and electronics technicians"
+},
+{
+"code": "3113",
+"examples": [
+"Aerospace technicians",
+"Wind turbine technicians",
+"Engineering technicians not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+34000,
+17.44
+],
+"p90": [
+38300,
+19.64
+],
+"phd": true,
+"rate": [
+42500,
+21.79
+],
+"title": "Engineering technicians"
+},
+{
+"code": "3114",
+"examples": [
+"Building technicians",
+"Civil engineering technicians",
+"Surveying technicians",
+"Building and civil engineering technicians not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+33400,
+17.13
+],
+"title": "Building and civil engineering technicians"
+},
+{
+"code": "3115",
+"examples": [
+"Quality assurance technicians"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+33400,
+17.13
+],
+"title": "Quality assurance technicians"
+},
+{
+"code": "3116",
+"examples": [
+"Planning, process and production technicians"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+34800,
+17.85
+],
+"title": "Planning, process and production technicians"
+},
+{
+"code": "3119",
+"examples": [
+"School technicians",
+"Textile consultants",
+"Science, engineering and production technicians not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+34600,
+17.74
+],
+"title": "Science, engineering and production technicians not elsewhere classified"
+},
+{
+"code": "3120",
+"examples": [
+"Architectural technicians",
+"BIM and CAD technicians",
+"Cartographers",
+"CAD, drawing and architectural technicians not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+33800,
+17.33
+],
+"title": "CAD, drawing and architectural technicians"
+},
+{
+"code": "3131",
+"examples": [
+"Games testers",
+"Network and systems administrators",
+"Quality assurance testers",
+"Software technicians",
+"IT operations technicians not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+35200,
+18.05
+],
+"title": "IT operations technicians"
+},
+{
+"code": "3132",
+"examples": [
+"IT user support technicians"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+33400,
+17.13
+],
+"title": "IT user support technicians"
+},
+{
+"code": "3133",
+"examples": [
+"Database administrators",
+"Web content technicians",
+"Database administrators and web content technicians not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+34600,
+17.74
+],
+"title": "Database administrators and web content technicians"
+},
+{
+"code": "3211",
+"examples": [
+"Dispensing opticians"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Dispensing opticians"
+},
+{
+"code": "3212",
+"examples": [
+"Pharmaceutical technicians"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Pharmaceutical technicians"
+},
+{
+"code": "3221",
+"examples": [
+"Community workers",
+"Family support workers",
+"Youth workers (excludes youth work professionals)",
+"Youth and community workers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Youth and community workers"
+},
+{
+"code": "3222",
+"examples": [
+"Child protection officers",
+"Learning and behaviour mentors",
+"Welfare and attendance officers",
+"Child and early years officers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Child and early years officers"
+},
+{
+"code": "3223",
+"examples": [
+"Housing officers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Housing officers"
+},
+{
+"code": "3224",
+"examples": [
+"Bereavement counsellors",
+"Debt advisers",
+"Life coaches",
+"Relationship counsellors",
+"Substance misuse workers",
+"Counsellors not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Counsellors"
+},
+{
+"code": "3229",
+"examples": [
+"Advocates (excludes solicitor advocates)",
+"Celebrants",
+"Charity workers",
+"Day care officers",
+"Health advisers",
+"Homelessness and housing advice support workers",
+"Mental health project workers",
+"Probation service workers",
+"Student support workers",
+"Victim support workers",
+"Welfare and housing associate professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Welfare and housing associate professionals not elsewhere classified"
+},
+{
+"code": "3232",
+"examples": [
+"Early education and childcare practitioners"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Early education and childcare practitioners"
+},
+{
+"code": "3240",
+"examples": [
+"Veterinary nurses"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Veterinary nurses"
+},
+{
+"code": "3312",
+"examples": [
+"Police constable",
+"Police sergeant",
+"Police officers (sergeant and below) not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+46900,
+24.05
+],
+"title": "Police officers (sergeant and below)"
+},
+{
+"code": "3313",
+"examples": [
+"Firefighters",
+"Fire service crew managers",
+"Watch managers",
+"Fire service officers (watch manager and below) not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+42100,
+21.59
+],
+"title": "Fire service officers (watch manager and below)"
+},
+{
+"code": "3314",
+"examples": [
+"Operational support grades",
+"Prison officers",
+"Prison service officers (below principal officer) not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+38800,
+19.9
+],
+"title": "Prison service officers (below principal officer)"
+},
+{
+"code": "3319",
+"examples": [
+"Coastguard",
+"Customs and border control officers",
+"Fraud investigators (excludes benefit fraud)",
+"Immigration officers",
+"Private investigators",
+"Security consultants and managers (excludes cyber security)",
+"Protective service associate professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+41100,
+21.08
+],
+"title": "Protective service associate professionals not elsewhere classified"
+},
+{
+"code": "3411",
+"examples": [
+"Art technicians (excludes education)",
+"Drawing and painting artists",
+"Hand drawn animators",
+"Illustrators (excludes medical and scientific)",
+"Medical and scientific illustrators",
+"Picture restorers",
+"Sculptors",
+"Tattoo and henna artists",
+"Artists not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+38200,
+19.59
+],
+"title": "Artists"
+},
+{
+"code": "3412",
+"examples": [
+"Authors",
+"Bloggers",
+"Copywriters",
+"Literary editors",
+"Poets",
+"Script writers",
+"Technical writers (excludes computing)",
+"Translators and interpreters",
+"Authors, writers and translators not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+36100,
+18.51
+],
+"title": "Authors, writers and translators"
+},
+{
+"code": "3413",
+"examples": [
+"Actors",
+"Broadcasters, podcasters and presenters",
+"Children’s entertainers",
+"Comedians",
+"Disc jockeys",
+"Magicians",
+"Models",
+"Singers",
+"Social media influencers",
+"Actors, entertainers and presenters not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Actors, entertainers and presenters"
+},
+{
+"code": "3414",
+"examples": [
+"Choreographers",
+"Dance teachers (excludes educational establishments)",
+"Dancers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Dancers and choreographers"
+},
+{
+"code": "3417",
+"examples": [
+"Camera operators and videographers",
+"Lighting designers",
+"Photographers",
+"Sound designers",
+"Sound engineers",
+"Theatre technicians (excludes hospitals)",
+"Photographers, audio-visual and broadcasting equipment operators not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Photographers, audio-visual and broadcasting equipment operators"
+},
+{
+"code": "3421",
+"examples": [
+"Interior designers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+35200,
+18.05
+],
+"title": "Interior designers"
+},
+{
+"code": "3422",
+"examples": [
+"Clothing and fashion consultants",
+"Clothing and fashion designers",
+"Footwear designers",
+"Jewellery designers",
+"Textile designers",
+"Clothing, fashion and accessories designers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+36500,
+18.72
+],
+"title": "Clothing, fashion and accessories designers"
+},
+{
+"code": "3429",
+"examples": [
+"Industrial and product designers",
+"Packaging designers",
+"Performance make-up artists",
+"Set designers",
+"Visual merchandising managers and designers",
+"Design occupations not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+39300,
+20.15
+],
+"title": "Design occupations not elsewhere classified"
+},
+{
+"code": "3433",
+"examples": [
+"Group fitness instructors and personal trainers",
+"Pilates teachers",
+"Yoga teachers",
+"Fitness and wellbeing instructors not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Fitness and wellbeing instructors"
+},
+{
+"code": "3512",
+"examples": [
+"Ship and hovercraft captains and deck officers (excludes armed forces and fishing)",
+"Marine engineers",
+"Ship and hovercraft officers not elsewhere classified"
+],
+"p70": [
+40800,
+20.92
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+58300,
+29.9
+],
+"title": "Ship and hovercraft officers"
+},
+{
+"code": "3520",
+"examples": [
+"Conveyancing professionals",
+"Cost lawyers",
+"Barrister’s and judge’s clerks",
+"Litigation officers",
+"Probate managers",
+"Will writers",
+"Legal associate professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Legal associate professionals"
+},
+{
+"code": "3532",
+"examples": [
+"Insurance underwriters"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+36500,
+18.72
+],
+"title": "Insurance underwriters"
+},
+{
+"code": "3533",
+"examples": [
+"Accounting technicians",
+"Financial control technicians",
+"Financial and accounting technicians not elsewhere classified"
+],
+"p70": [
+34100,
+17.49
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+48700,
+24.97
+],
+"title": "Financial and accounting technicians"
+},
+{
+"code": "3541",
+"examples": [
+"Energy advisers and assessors",
+"Estimators",
+"Loss adjusters",
+"Valuers",
+"Vehicle damage assessors",
+"Estimators, valuers and assessors not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+35300,
+18.1
+],
+"title": "Estimators, valuers and assessors"
+},
+{
+"code": "3542",
+"examples": [
+"Importers and exporters"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+35700,
+18.31
+],
+"title": "Importers and exporters"
+},
+{
+"code": "3543",
+"examples": [
+"Project support officers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33900,
+17.38
+],
+"title": "Project support officers"
+},
+{
+"code": "3544",
+"examples": [
+"Data analysts"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+34900,
+17.9
+],
+"title": "Data analysts"
+},
+{
+"code": "3549",
+"examples": [
+"Business support officers",
+"Business systems analysts",
+"Contract administrators",
+"Clinical coders",
+"Clinical trials administrators",
+"Research coordinators",
+"Business associate professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Business associate professionals not elsewhere classified"
+},
+{
+"code": "3551",
+"examples": [
+"Buyers and procurement officers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+35500,
+18.21
+],
+"title": "Buyers and procurement officers"
+},
+{
+"code": "3552",
+"examples": [
+"Business sales executives"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+36700,
+18.82
+],
+"title": "Business sales executives"
+},
+{
+"code": "3553",
+"examples": [
+"Merchandisers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Merchandisers"
+},
+{
+"code": "3554",
+"examples": [
+"Advertising and marketing executives",
+"Fundraisers",
+"Market researchers (excludes interviewers)",
+"Marketing associate professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Advertising and marketing associate professionals"
+},
+{
+"code": "3555",
+"examples": [
+"Estate agents",
+"Land and property auctioneers and valuers",
+"Letting agents",
+"Estate agents and auctioneers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Estate agents and auctioneers"
+},
+{
+"code": "3557",
+"examples": [
+"Conference managers and organisers",
+"Exhibition managers and organisers",
+"Festival managers and organisers",
+"Hospitality managers",
+"Wedding planners and organisers",
+"Event managers and organisers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Events managers and organisers"
+},
+{
+"code": "3560",
+"examples": [
+"Electoral services officers",
+"Health service administrators",
+"Job Centre officers",
+"Waste management officers",
+"Public services associate professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+39500,
+20.26
+],
+"title": "Public services associate professionals"
+},
+{
+"code": "3571",
+"examples": [
+"Equality and diversity officers",
+"Human resources advisers",
+"Recruitment consultants",
+"Human resources and industrial relations officers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Human resources and industrial relations officers"
+},
+{
+"code": "3572",
+"examples": [
+"Careers advisers and coaches",
+"Work placement officers",
+"Careers advisers and vocational guidance specialists not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Careers advisers and vocational guidance specialists"
+},
+{
+"code": "3573",
+"examples": [
+"Information technology trainers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+40000,
+20.51
+],
+"title": "Information technology trainers"
+},
+{
+"code": "3574",
+"examples": [
+"Business coaches",
+"Retail and store trainers",
+"Training assessors",
+"Other vocational and industrial trainers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+34500,
+17.69
+],
+"title": "Other vocational and industrial trainers"
+},
+{
+"code": "3581",
+"examples": [
+"Animal health inspectors and officers",
+"Building control officers",
+"Driving examiners",
+"Health and safety inspectors",
+"Housing and planning inspectors",
+"Licensing officers",
+"Meat hygiene inspectors",
+"Nuclear safety inspectors",
+"Trading standards officers",
+"Traffic and vehicle examiners and inspectors",
+"Inspectors of standards and regulations not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+34400,
+17.64
+],
+"title": "Inspectors of standards and regulations"
+},
+{
+"code": "3582",
+"examples": [
+"Asbestos safety officers",
+"Fire safety managers and officers",
+"Occupational health and safety managers and officers",
+"Road traffic and transport safety officers",
+"Occupational hygienists",
+"Health and safety managers and officers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+42500,
+21.79
+],
+"title": "Health and safety managers and officers"
+},
+{
+"code": "4111",
+"examples": [
+"National government benefits officers",
+"National government revenue officers",
+"Passport officers",
+"National government administrative occupations not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "National government administrative occupations"
+},
+{
+"code": "4112",
+"examples": [
+"Local government benefits officers",
+"Local government housing assistants",
+"Local government revenue officers",
+"Parish clerks",
+"Local government administrative occupations not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Local government administrative occupations"
+},
+{
+"code": "4113",
+"examples": [
+"Charity administrators",
+"Clerks to governors",
+"Union officials",
+"Officers of non-governmental organisations not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Officers of non-governmental organisations"
+},
+{
+"code": "4121",
+"examples": [
+"Credit controllers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Credit controllers"
+},
+{
+"code": "4122",
+"examples": [
+"Accounting clerks and bookkeepers",
+"Payroll officers and wages clerks",
+"Bookkeepers, payroll managers and wage clerks not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Book-keepers, payroll managers and wages clerks"
+},
+{
+"code": "4124",
+"examples": [
+"Finance officers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Finance officers"
+},
+{
+"code": "4129",
+"examples": [
+"Box office assistants",
+"Grants officers",
+"Mortgage administrators",
+"Revenue assistants (excludes National and Local government revenue occupations)",
+"Treasury assistants",
+"Finance administrative occupations not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Financial administrative occupations not elsewhere classified"
+},
+{
+"code": "4132",
+"examples": [
+"Claims handlers",
+"Insurance administrators",
+"Pensions administrators",
+"Pensions and insurance clerks and assistants not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Pensions and insurance clerks and assistants"
+},
+{
+"code": "4134",
+"examples": [
+"Transport and distribution clerks and assistants"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Transport and distribution clerks and assistants"
+},
+{
+"code": "4141",
+"examples": [
+"Office managers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+37400,
+19.18
+],
+"title": "Office managers"
+},
+{
+"code": "4143",
+"examples": [
+"Call centre managers",
+"Customer service managers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+35200,
+18.05
+],
+"title": "Customer service managers"
+},
+{
+"code": "4151",
+"examples": [
+"Sales administrators"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Sales administrators"
+},
+{
+"code": "4159",
+"examples": [
+"Business administrators",
+"Church administrators",
+"Facilities coordinators",
+"Proofreaders",
+"Property administrators",
+"Warranty administrators",
+"Other administrative occupations not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Other administrative occupations not elsewhere classified"
+},
+{
+"code": "4214",
+"examples": [
+"Company secretaries and administrators"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Company secretaries and administrators"
+},
+{
+"code": "4215",
+"examples": [
+"Farm secretaries",
+"Personal assistants (excludes care workers)",
+"Personal assistants and other secretaries not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Personal assistants and other secretaries"
+},
+{
+"code": "5111",
+"examples": [
+"Agricultural contractors",
+"Aquaculture farmers",
+"Arable farmers",
+"Dairy farmers",
+"Livestock farmers",
+"Poultry farmers",
+"Farmers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+34100,
+17.49
+],
+"title": "Farmers"
+},
+{
+"code": "5112",
+"examples": [
+"Horticultural trades"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Horticultural trades"
+},
+{
+"code": "5113",
+"examples": [
+"Garden designers",
+"Gardeners (excludes horticultural/market gardening)",
+"Green roof installers",
+"Landscape gardeners",
+"Gardeners and landscape gardeners not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Gardeners and landscape gardeners"
+},
+{
+"code": "5114",
+"examples": [
+"Groundsmen and greenkeepers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Groundsmen and greenkeepers"
+},
+{
+"code": "5119",
+"examples": [
+"Arborists",
+"Beekeepers",
+"Countryside and park officers and rangers",
+"Falconers",
+"Fish and river keepers",
+"Fishers",
+"Gamekeepers",
+"Agricultural and fishing trades not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Agricultural and fishing trades not elsewhere classified"
+},
+{
+"code": "5211",
+"examples": [
+"Metal fabricators and finishers",
+"Panel beaters (excludes vehicles)",
+"Whitesmiths",
+"Sheet metal workers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Sheet metal workers"
+},
+{
+"code": "5212",
+"examples": [
+"Die casters",
+"Farriers",
+"Moulders, mould makers and core makers",
+"Smiths",
+"Metal plate workers, smiths, moulders and related occupations not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+36700,
+18.82
+],
+"title": "Metal plate workers, smiths, moulders and related occupations"
+},
+{
+"code": "5213",
+"examples": [
+"Braziers and solderers",
+"Pipe welders",
+"Plate welders",
+"Welding trades not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+34900,
+17.9
+],
+"title": "Welding trades"
+},
+{
+"code": "5214",
+"examples": [
+"Pipe fitters"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+46000,
+23.59
+],
+"title": "Pipe fitters"
+},
+{
+"code": "5221",
+"examples": [
+"Computer numerical control (CNC) machine setters and setter-operators",
+"Metal machining setters and setter-operators not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+34600,
+17.74
+],
+"title": "Metal machining setters and setter-operators"
+},
+{
+"code": "5222",
+"examples": [
+"Tool fitters",
+"Tool makers",
+"Tool makers, tool fitters and markers-out not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+38400,
+19.69
+],
+"title": "Tool makers, tool fitters and markers-out"
+},
+{
+"code": "5223",
+"examples": [
+"Automation maintenance technicians",
+"Bicycle mechanics",
+"Catering equipment technicians",
+"Door fitters and makers",
+"Gunsmiths",
+"Heavy plant maintenance technicians",
+"Hydraulic technicians",
+"Lift technicians",
+"Locksmiths",
+"Pump technicians",
+"Textile machine technicians",
+"Turbine fitters"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+39300,
+20.15
+],
+"title": "Metal working production and maintenance fitters"
+},
+{
+"code": "5224",
+"examples": [
+"Calibration and precision instrument technicians",
+"Camera and photographic equipment technicians",
+"Horologists, watch makers and repairers",
+"Optical technicians",
+"Precision instrument makers and repairers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Precision instrument makers and repairers"
+},
+{
+"code": "5225",
+"examples": [
+"Air-conditioning and refrigeration installers and repairers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+41100,
+21.08
+],
+"title": "Air-conditioning and refrigeration installers and repairers"
+},
+{
+"code": "5231",
+"examples": [
+"Auto electricians",
+"Car/light vehicle technicians",
+"Heavy and large vehicle technicians",
+"Motorcycle technicians",
+"Motorsport technicians",
+"MOT testers",
+"Roadside assistance technicians",
+"Vehicle technicians, mechanics and electricians not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+35500,
+18.21
+],
+"title": "Vehicle technicians, mechanics and electricians"
+},
+{
+"code": "5232",
+"examples": [
+"Vehicle body builders and repairers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Vehicle body builders and repairers"
+},
+{
+"code": "5233",
+"examples": [
+"Vehicle paint technicians"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Vehicle paint technicians"
+},
+{
+"code": "5234",
+"examples": [
+"Aircraft maintenance and related trades"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+45000,
+23.08
+],
+"title": "Aircraft maintenance and related trades"
+},
+{
+"code": "5235",
+"examples": [
+"Boat and ship builders and repairers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33700,
+17.28
+],
+"title": "Boat and ship builders and repairers"
+},
+{
+"code": "5236",
+"examples": [
+"Rail and rolling stock builders and repairers"
+],
+"p70": [
+39900,
+20.46
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+57000,
+29.23
+],
+"title": "Rail and rolling stock builders and repairers"
+},
+{
+"code": "5241",
+"examples": [
+"Electric vehicle charging point installers",
+"Electro-mechanical technicians",
+"Installation and maintenance electricians",
+"Smart energy experts",
+"Solar panel installers",
+"Street lighting electrician",
+"Electricians and electrical fitters not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+38800,
+19.9
+],
+"title": "Electricians and electrical fitters"
+},
+{
+"code": "5242",
+"examples": [
+"Telecoms and related network installers and repairers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+36700,
+18.82
+],
+"title": "Telecoms and related network installers and repairers"
+},
+{
+"code": "5243",
+"examples": [
+"TV, video and audio servicers and repairers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "TV, video and audio servicers and repairers"
+},
+{
+"code": "5244",
+"examples": [
+"Computer system and equipment installers and servicers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+35100,
+18.0
+],
+"title": "Computer system and equipment installers and servicers"
+},
+{
+"code": "5245",
+"examples": [
+"Security system installers and repairers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+36300,
+18.62
+],
+"title": "Security system installers and repairers"
+},
+{
+"code": "5246",
+"examples": [
+"Electrical service and maintenance mechanics and repairers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+39700,
+20.36
+],
+"title": "Electrical service and maintenance mechanics and repairers"
+},
+{
+"code": "5249",
+"examples": [
+"Broadcast and communications technicians",
+"Overhead line workers",
+"Signal workers",
+"Electrical and electronic trades not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+45800,
+23.49
+],
+"title": "Electrical and electronic trades not elsewhere classified"
+},
+{
+"code": "5250",
+"examples": [
+"Skilled metal, electrical and electronic trades supervisors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+42400,
+21.74
+],
+"title": "Skilled metal, electrical and electronic trades supervisors"
+},
+{
+"code": "5311",
+"examples": [
+"Steel erectors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+35000,
+17.95
+],
+"title": "Steel erectors"
+},
+{
+"code": "5312",
+"examples": [
+"Dry stone wallers",
+"Monumental masons",
+"Stonemasons",
+"Stonemasons and related trades not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Stonemasons and related trades"
+},
+{
+"code": "5313",
+"examples": [
+"Bricklayers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Bricklayers"
+},
+{
+"code": "5314",
+"examples": [
+"Felt and flat roofers",
+"Sheeters and cladders",
+"Thatchers",
+"Tilers and slaters",
+"Roofers, roof tilers and slaters not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Roofers, roof tilers and slaters"
+},
+{
+"code": "5315",
+"examples": [
+"Plumbers and heating and ventilation installers and repairers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+38100,
+19.54
+],
+"title": "Plumbers and heating and ventilating installers and repairers"
+},
+{
+"code": "5316",
+"examples": [
+"Bedroom and kitchen fitters",
+"Carpenters",
+"Joiners",
+"Carpenters and joiners not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Carpenters and joiners"
+},
+{
+"code": "5317",
+"examples": [
+"Glass cutters and glaziers",
+"Window fabricators",
+"Window fitters",
+"Glaziers, window fabricators and fitters not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Glaziers, window fabricators and fitters"
+},
+{
+"code": "5319",
+"examples": [
+"Builders",
+"Divers",
+"Fence erectors",
+"Industrial climbers",
+"Remotely Operated Vehicle (ROV) operators",
+"Steel fixers and underpinners",
+"Construction and building trades not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Construction and building trades not elsewhere classified"
+},
+{
+"code": "5321",
+"examples": [
+"Dry liners",
+"Plasterers (wall and decorative)"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+34200,
+17.54
+],
+"title": "Plasterers"
+},
+{
+"code": "5322",
+"examples": [
+"Carpet and linoleum fitters",
+"Floor layers",
+"Tilers",
+"Floorers and wall tilers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Floorers and wall tilers"
+},
+{
+"code": "5323",
+"examples": [
+"Painters and decorators"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Painters and decorators"
+},
+{
+"code": "5330",
+"examples": [
+"Carpenter and joinery supervisors",
+"Demolition supervisors",
+"Painting supervisors",
+"Plumbing supervisors",
+"Road construction supervisors",
+"Roofing supervisors",
+"Scaffolding supervisors",
+"Construction and building trade supervisors not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+41800,
+21.44
+],
+"title": "Construction and building trades supervisors"
+},
+{
+"code": "5411",
+"examples": [
+"Curtain makers",
+"Trimmers and upholsterers",
+"Upholsterers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Upholsterers"
+},
+{
+"code": "5412",
+"examples": [
+"Footwear makers and repairers",
+"Leather workers (excludes leather dressing)",
+"Footwear and leather working trades not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Footwear and leather working trades"
+},
+{
+"code": "5413",
+"examples": [
+"Costume makers",
+"Dressmakers",
+"Fitters and alterations assistants",
+"Kilt makers",
+"Milliners (excludes wholesale, retail trade)",
+"Tailors",
+"Tailors and dressmakers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Tailors and dressmakers"
+},
+{
+"code": "5419",
+"examples": [
+"Embroiderers and sewers",
+"Knitters",
+"Sail makers",
+"Weavers (excludes basket, wig and wire goods mfr)",
+"Textiles, garments and related trades not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Textiles, garments and related trades not elsewhere classified"
+},
+{
+"code": "5421",
+"examples": [
+"Pre-press technicians"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Pre-press technicians"
+},
+{
+"code": "5422",
+"examples": [
+"Digital printers",
+"Flexographic printers",
+"Lithographic printers",
+"Screen printers",
+"Printers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Printers"
+},
+{
+"code": "5423",
+"examples": [
+"Print finishing and binding workers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Print finishing and binding workers"
+},
+{
+"code": "5431",
+"examples": [
+"Butchers",
+"Slaughterers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Butchers"
+},
+{
+"code": "5432",
+"examples": [
+"Bakers (excludes food process bakery workers and textile manufacturing)",
+"Cake decorators and designers",
+"Bakers and flour confectioners not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Bakers and flour confectioners"
+},
+{
+"code": "5433",
+"examples": [
+"Fishmongers",
+"Poultry dressers",
+"Fishmongers and poultry dressers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Fishmongers and poultry dressers"
+},
+{
+"code": "5434",
+"examples": [
+"Chefs"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Chefs"
+},
+{
+"code": "5436",
+"examples": [
+"Catering and bar managers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Catering and bar managers"
+},
+{
+"code": "5441",
+"examples": [
+"Ceramic makers, decorators and finishers",
+"Ceramic potters",
+"Glass blowers",
+"Glass makers, decorators and finishers",
+"Optical glass makers",
+"Glass and ceramics makers, decorators and finishers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Glass and ceramics makers, decorators and finishers"
+},
+{
+"code": "5442",
+"examples": [
+"Cabinet makers (excludes metal)",
+"Furniture makers and fitters",
+"Furniture restorers",
+"Furniture sprayers and finishers",
+"Picture framers",
+"Shed makers",
+"Furniture makers and other craft woodworkers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Furniture makers and other craft woodworkers"
+},
+{
+"code": "5443",
+"examples": [
+"Florists"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Florists"
+},
+{
+"code": "5449",
+"examples": [
+"Basket makers (excludes wire goods mfr)",
+"Candle makers",
+"Goldsmiths, silversmiths, jewellers and precious stone workers",
+"Hairpiece and wig makers",
+"Metal engravers",
+"Craft model makers",
+"Musical instrument repairers, makers and tuners",
+"Sign makers and writers",
+"Toy makers and repairers",
+"Other skilled trades not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Other skilled trades not elsewhere classified"
+},
+{
+"code": "6111",
+"examples": [
+"Early education and childcare assistants"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Early education and childcare assistants"
+},
+{
+"code": "6114",
+"examples": [
+"Childminders"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Childminders"
+},
+{
+"code": "6117",
+"examples": [
+"Playworkers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Playworkers"
+},
+{
+"code": "6129",
+"examples": [
+"Animal boarding assistants",
+"Animal breeders",
+"Animal groomers",
+"Animal trainers (excludes performing animals)",
+"Animal walkers",
+"Animal welfare workers",
+"Stable workers",
+"Veterinary assistants",
+"Zookeepers",
+"Animal care services occupations not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Animal care services occupations not elsewhere classified"
+},
+{
+"code": "6134",
+"examples": [
+"Foster carers",
+"Residential childcare practitioners",
+"School matrons and houseparents",
+"Residential housing wardens",
+"Houseparents and residential wardens not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Houseparents and residential wardens"
+},
+{
+"code": "6135",
+"examples": [
+"Community support workers",
+"Home care workers",
+"Residential care workers",
+"Care workers and home carers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Care workers and home carers – Jobs with a working location in England are only eligible in this SOC 2020 occupation code where the sponsor holds registration with the Care Quality Commission and is currently carrying on a regulated activity. Eligibility for Skilled Worker applicants to be sponsored in this SOC 2020 occupation code is restricted, as set out in SW 6.1B of Appendix Skilled Worker. Note: private households or individuals (other than sole traders sponsoring someone to work for their business) cannot sponsor Skilled Worker applicants."
+},
+{
+"code": "6136",
+"examples": [
+"Senior community support workers",
+"Senior home care workers",
+"Senior residential care workers",
+"Senior care workers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Senior care workers – Jobs with a working location in England are only eligible in this SOC 2020 occupation code where the sponsor holds registration with the Care Quality Commission and is currently carrying on a regulated activity. Eligibility for Skilled Worker applicants to be sponsored in this SOC 2020 occupation code is restricted, as set out in SW 6.1B of Appendix Skilled Worker."
+},
+{
+"code": "6213",
+"examples": [
+"Flight attendants",
+"Passenger services assistants",
+"Air travel assistants not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Air travel assistants"
+},
+{
+"code": "6214",
+"examples": [
+"Railway station assistants",
+"Revenue protection officers",
+"Train conductors and guards",
+"Rail travel assistants not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+41300,
+21.18
+],
+"title": "Rail travel assistants"
+},
+{
+"code": "6311",
+"examples": [
+"Police community support officers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Police community support officers"
+},
+{
+"code": "7124",
+"examples": [
+"Market and street traders and assistants"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Market and street traders and assistants"
+},
+{
+"code": "7131",
+"examples": [
+"Antique dealers",
+"Art dealers",
+"Car traders",
+"Newsagents",
+"Retail jewellers",
+"Wholesalers",
+"Wine merchants",
+"Shopkeepers and owners - retail and wholesale not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33700,
+17.28
+],
+"title": "Shopkeepers and owners - retail and wholesale"
+},
+{
+"code": "7132",
+"examples": [
+"Sales supervisors - retail and wholesale"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Sales supervisors - retail and wholesale"
+},
+{
+"code": "7214",
+"examples": [
+"Field and telephone interviewers",
+"Mystery shoppers",
+"Political canvassers",
+"Traffic enumerators"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Market research interviewers"
+},
+{
+"code": "7220",
+"examples": [
+"Customer service supervisors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+34200,
+17.54
+],
+"title": "Customer service supervisors"
+},
+{
+"code": "8113",
+"examples": [
+"Chemical and related process operatives"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Chemical and related process operatives"
+},
+{
+"code": "8133",
+"examples": [
+"Boiler operatives",
+"Compressor operatives",
+"Nuclear decommissioning operatives",
+"Energy plant operatives not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+41500,
+21.28
+],
+"title": "Energy plant operatives"
+},
+{
+"code": "8134",
+"examples": [
+"Water and sewerage distribution operatives",
+"Water treatment operatives",
+"Water and sewerage plant operatives not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+38000,
+19.49
+],
+"title": "Water and sewerage plant operatives"
+},
+{
+"code": "8143",
+"examples": [
+"Routine inspectors and testers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Routine inspectors and testers"
+},
+{
+"code": "8215",
+"examples": [
+"Cycling instructors",
+"Forklift instructors",
+"Heavy and large vehicle driving instructors",
+"Motorcycle instructors",
+"Passenger carrying vehicle (PCV) and car driving instructors",
+"Driving instructors not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+39500,
+20.26
+],
+"title": "Driving instructors"
+},
+{
+"code": "8232",
+"examples": [
+"Marine and waterways transport operatives"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+38300,
+19.64
+],
+"title": "Marine and waterways transport operatives"
+},
+{
+"code": "9119",
+"examples": [
+"Vent chick sexer",
+"Deckhand on large fishing vessel (9 metres and above)"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Fishing and other elementary agriculture occupations not elsewhere classified - ONLY the listed job titles are eligible in this SOC 2020 occupation code and ONLY where the job requires the worker to have at least 3 years’ full-time experience in using their skills. This experience must not have been gained through working illegally."
+},
+{
+"code": "9249",
+"examples": [
+"Retail order pickers",
+"Trolley collectors",
+"Elementary sales occupations not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+33400,
+17.13
+],
+"title": "Elementary sales occupations not elsewhere classified"
+}
+],
+"rqf6": [
+{
+"code": "1111",
+"examples": [
+"Chairpersons",
+"Chief executives",
+"Diplomats and foreign office officials",
+"Senior public service officials",
+"Chief executives and senior officials not elsewhere classified"
+],
+"p70": [
+61600,
+31.59
+],
+"p80": [
+70400,
+36.1
+],
+"p90": [
+79300,
+40.67
+],
+"phd": true,
+"rate": [
+88100,
+45.18
+],
+"title": "Chief executives and senior officials"
+},
+{
+"code": "1121",
+"examples": [
+"Production managers and directors in manufacturing"
+],
+"p70": [
+38500,
+19.74
+],
+"p80": [
+44000,
+22.56
+],
+"p90": [
+49500,
+25.38
+],
+"phd": true,
+"rate": [
+55000,
+28.21
+],
+"title": "Production managers and directors in manufacturing"
+},
+{
+"code": "1122",
+"examples": [
+"Production managers and directors in construction"
+],
+"p70": [
+37400,
+19.18
+],
+"p80": [
+42700,
+21.9
+],
+"p90": [
+48100,
+24.67
+],
+"phd": true,
+"rate": [
+53400,
+27.38
+],
+"title": "Production managers and directors in construction"
+},
+{
+"code": "1123",
+"examples": [
+"Managers and directors in the extraction of fossil fuels",
+"Managers and directors in the production of energy",
+"Production managers and directors in mining and energy not elsewhere classified"
+],
+"p70": [
+37800,
+19.38
+],
+"p80": [
+43200,
+22.15
+],
+"p90": [
+48600,
+24.92
+],
+"phd": true,
+"rate": [
+54000,
+27.69
+],
+"title": "Production managers and directors in mining and energy"
+},
+{
+"code": "1131",
+"examples": [
+"Bank, building society and post office managers",
+"Company secretaries and finance managers and directors",
+"Investment bankers and directors",
+"Financial managers and directors not elsewhere classified"
+],
+"p70": [
+52600,
+26.97
+],
+"p80": [
+60100,
+30.82
+],
+"p90": [
+67600,
+34.67
+],
+"phd": true,
+"rate": [
+75100,
+38.51
+],
+"title": "Financial managers and directors"
+},
+{
+"code": "1132",
+"examples": [
+"Advertising and marketing directors",
+"Sales directors",
+"Marketing, sales and advertising directors not elsewhere classified"
+],
+"p70": [
+61100,
+31.33
+],
+"p80": [
+69800,
+35.79
+],
+"p90": [
+78600,
+40.31
+],
+"phd": true,
+"rate": [
+87300,
+44.77
+],
+"title": "Marketing, sales and advertising directors"
+},
+{
+"code": "1133",
+"examples": [
+"Public relations and communications directors"
+],
+"p70": [
+54000,
+27.69
+],
+"p80": [
+61700,
+31.64
+],
+"p90": [
+69500,
+35.64
+],
+"phd": true,
+"rate": [
+77200,
+39.59
+],
+"title": "Public relations and communications directors"
+},
+{
+"code": "1134",
+"examples": [
+"Estimating managers and directors",
+"Procurement and purchasing managers and directors",
+"Purchasing managers and directors not elsewhere classified"
+],
+"p70": [
+38300,
+19.64
+],
+"p80": [
+43800,
+22.46
+],
+"p90": [
+49300,
+25.28
+],
+"phd": true,
+"rate": [
+54700,
+28.05
+],
+"title": "Purchasing managers and directors"
+},
+{
+"code": "1135",
+"examples": [
+"Charitable organisation managers and directors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+35500,
+18.21
+],
+"p90": [
+39900,
+20.46
+],
+"phd": true,
+"rate": [
+44300,
+22.72
+],
+"title": "Charitable organisation managers and directors"
+},
+{
+"code": "1136",
+"examples": [
+"Employee relations managers",
+"Equality, diversity and inclusion managers",
+"Learning and development managers and directors",
+"Recruitment managers and directors",
+"Human resources managers and directors not elsewhere classified"
+],
+"p70": [
+37100,
+19.03
+],
+"p80": [
+42300,
+21.69
+],
+"p90": [
+47600,
+24.41
+],
+"phd": true,
+"rate": [
+52900,
+27.13
+],
+"title": "Human resource managers and directors"
+},
+{
+"code": "1137",
+"examples": [
+"Information security directors",
+"Information technology operations directors",
+"Information technology programme managers and directors",
+"Information technology technical directors",
+"Information technology directors not elsewhere classified"
+],
+"p70": [
+60200,
+30.87
+],
+"p80": [
+68800,
+35.28
+],
+"p90": [
+77400,
+39.69
+],
+"phd": true,
+"rate": [
+86000,
+44.1
+],
+"title": "Information technology directors"
+},
+{
+"code": "1139",
+"examples": [
+"Accounts directors",
+"Administration directors",
+"Complaints and customer service directors",
+"Events directors",
+"Intellectual property managers and directors",
+"Municipal clerks",
+"Research and development (R&D) directors",
+"Functional managers and directors not elsewhere classified"
+],
+"p70": [
+52300,
+26.82
+],
+"p80": [
+59700,
+30.62
+],
+"p90": [
+67200,
+34.46
+],
+"phd": true,
+"rate": [
+74700,
+38.31
+],
+"title": "Functional managers and directors not elsewhere classified"
+},
+{
+"code": "1140",
+"examples": [
+"Supply chain directors",
+"Directors in logistics, warehousing and transport not elsewhere classified"
+],
+"p70": [
+57000,
+29.23
+],
+"p80": [
+65100,
+33.38
+],
+"p90": [
+73300,
+37.59
+],
+"phd": true,
+"rate": [
+81400,
+41.74
+],
+"title": "Directors in logistics, warehousing and transport"
+},
+{
+"code": "1162",
+"examples": [
+"Chief, deputy chief and assistant chief constables",
+"Chief inspectors",
+"Chief superintendents",
+"Senior police officers not elsewhere classified"
+],
+"p70": [
+44800,
+22.97
+],
+"p80": [
+51200,
+26.26
+],
+"p90": [
+57600,
+29.54
+],
+"phd": true,
+"rate": [
+64000,
+32.82
+],
+"title": "Senior police officers"
+},
+{
+"code": "1163",
+"examples": [
+"Senior officers in ambulance services",
+"Senior officers in fire services",
+"Senior officers in immigration services",
+"Senior officers in prison services",
+"Senior officers in revenue and customs"
+],
+"p70": [
+43100,
+22.1
+],
+"p80": [
+49200,
+25.23
+],
+"p90": [
+55400,
+28.41
+],
+"phd": true,
+"rate": [
+61600,
+31.59
+],
+"title": "Senior officers in fire, ambulance, prison and related services"
+},
+{
+"code": "1171",
+"examples": [
+"Clinical governance and information managers",
+"Healthcare service managers and directors",
+"Health services and public health managers and directors not elsewhere classified"
+],
+"p70": [
+35200,
+18.05
+],
+"p80": [
+40300,
+20.67
+],
+"p90": [
+45300,
+23.23
+],
+"phd": true,
+"rate": [
+50300,
+25.79
+],
+"title": "Health services and public health managers and directors"
+},
+{
+"code": "1172",
+"examples": [
+"Social services managers and directors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+34400,
+17.64
+],
+"p90": [
+38700,
+19.85
+],
+"phd": true,
+"rate": [
+43000,
+22.05
+],
+"title": "Social services managers and directors"
+},
+{
+"code": "1241",
+"examples": [
+"Airport managers",
+"Depot and fleet managers",
+"Dispatch and distribution managers",
+"Harbour and port managers",
+"Road traffic managers",
+"Managers in transport and distribution not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+44900,
+23.03
+],
+"title": "Managers in transport and distribution"
+},
+{
+"code": "1254",
+"examples": [
+"Landfill site managers",
+"Recycling managers",
+"Scrap yard managers",
+"Sewage works and water treatment managers",
+"Waste disposal and environmental services managers not elsewhere classified"
+],
+"p70": [
+33800,
+17.33
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+48300,
+24.77
+],
+"title": "Waste disposal and environmental services managers"
+},
+{
+"code": "1255",
+"examples": [
+"Art gallery managers and directors",
+"Film and television production managers",
+"Publishing managers and directors",
+"Radio production managers",
+"Sport and talent agents",
+"Theatre production managers",
+"Managers and directors in the creative industries not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+44900,
+23.03
+],
+"title": "Managers and directors in the creative industries"
+},
+{
+"code": "2111",
+"examples": [
+"Analytical chemists",
+"Industrial chemists",
+"Nuclear and radiochemists",
+"Research and development chemists",
+"Chemical scientists not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+35900,
+18.41
+],
+"phd": true,
+"rate": [
+39900,
+20.46
+],
+"title": "Chemical scientists"
+},
+{
+"code": "2112",
+"examples": [
+"Agricultural scientists",
+"Biologists",
+"Botanical and horticultural scientists",
+"Microbiologists and bacteriologists",
+"Pathologists",
+"Pharmacologists",
+"Zoological scientists",
+"Biological scientists not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+36300,
+18.62
+],
+"phd": true,
+"rate": [
+40300,
+20.67
+],
+"title": "Biological scientists"
+},
+{
+"code": "2113",
+"examples": [
+"Biochemists",
+"Biomedical scientists",
+"Biotechnologists",
+"Clinical scientists",
+"Biochemists and biomedical scientists not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+36700,
+18.82
+],
+"p90": [
+41300,
+21.18
+],
+"phd": true,
+"rate": [
+45900,
+23.54
+],
+"title": "Biochemists and biomedical scientists"
+},
+{
+"code": "2114",
+"examples": [
+"Geologists",
+"Geophysicists",
+"Hydrogeologists and hydrologists",
+"Meteorologists",
+"Physical scientists not elsewhere classified"
+],
+"p70": [
+38200,
+19.59
+],
+"p80": [
+43600,
+22.36
+],
+"p90": [
+49100,
+25.18
+],
+"phd": true,
+"rate": [
+54600,
+28.0
+],
+"title": "Physical scientists"
+},
+{
+"code": "2115",
+"examples": [
+"Anthropologists",
+"Archaeologists",
+"Behavioural scientists",
+"Epidemiologists",
+"Genealogists",
+"Geographic information systems (GIS) analysts",
+"Historians",
+"Political scientists",
+"Public health analysts",
+"Social and humanities scientists not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+36400,
+18.67
+],
+"phd": true,
+"rate": [
+40400,
+20.72
+],
+"title": "Social and humanities scientists"
+},
+{
+"code": "2119",
+"examples": [
+"Sports scientists",
+"Natural and social science professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+37300,
+19.13
+],
+"phd": true,
+"rate": [
+41500,
+21.28
+],
+"title": "Natural and social science professionals not elsewhere classified Note: For Skilled Worker purposes, SOC 2020 occupation code 2119 includes researchers in research organisations other than universities."
+},
+{
+"code": "2121",
+"examples": [
+"Building and building services engineers",
+"Geotechnical engineers",
+"Mining engineers",
+"Structural engineers",
+"Transportation engineers",
+"Water engineers (professional)",
+"Civil engineers not elsewhere classified"
+],
+"p70": [
+35200,
+18.05
+],
+"p80": [
+40300,
+20.67
+],
+"p90": [
+45300,
+23.23
+],
+"phd": true,
+"rate": [
+50400,
+25.85
+],
+"title": "Civil engineers"
+},
+{
+"code": "2122",
+"examples": [
+"Automotive engineers (professional)",
+"Marine engineers and naval architects",
+"Mechanical design engineers",
+"Mechanical engineers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+37400,
+19.18
+],
+"p90": [
+42100,
+21.59
+],
+"phd": true,
+"rate": [
+46800,
+24.0
+],
+"title": "Mechanical engineers"
+},
+{
+"code": "2123",
+"examples": [
+"Laser engineers",
+"Power systems engineers",
+"Railway signalling engineers",
+"Electrical engineers not elsewhere classified"
+],
+"p70": [
+41100,
+21.08
+],
+"p80": [
+47000,
+24.1
+],
+"p90": [
+52900,
+27.13
+],
+"phd": true,
+"rate": [
+58700,
+30.1
+],
+"title": "Electrical engineers"
+},
+{
+"code": "2124",
+"examples": [
+"Broadcast engineers (professional)",
+"Telecommunications engineers (professional)",
+"Electronics engineers not elsewhere classified"
+],
+"p70": [
+36400,
+18.67
+],
+"p80": [
+41600,
+21.33
+],
+"p90": [
+46800,
+24.0
+],
+"phd": true,
+"rate": [
+52000,
+26.67
+],
+"title": "Electronics engineers"
+},
+{
+"code": "2125",
+"examples": [
+"Chemical engineers",
+"Control and instrumentation engineers",
+"Industrial and production engineers",
+"Production and process engineers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+36000,
+18.46
+],
+"p90": [
+40500,
+20.77
+],
+"phd": true,
+"rate": [
+45000,
+23.08
+],
+"title": "Production and process engineers"
+},
+{
+"code": "2126",
+"examples": [
+"Aeronautical engineers (professional)",
+"Aircraft engineers (professional)",
+"Avionics engineers",
+"Aerospace engineers not elsewhere classified"
+],
+"p70": [
+36700,
+18.82
+],
+"p80": [
+41900,
+21.49
+],
+"p90": [
+47200,
+24.21
+],
+"phd": true,
+"rate": [
+52400,
+26.87
+],
+"title": "Aerospace engineers"
+},
+{
+"code": "2127",
+"examples": [
+"Engineering project managers and project engineers"
+],
+"p70": [
+36300,
+18.62
+],
+"p80": [
+41500,
+21.28
+],
+"p90": [
+46700,
+23.95
+],
+"phd": true,
+"rate": [
+51900,
+26.62
+],
+"title": "Engineering project managers and project engineers"
+},
+{
+"code": "2129",
+"examples": [
+"Acoustic engineers",
+"Biomedical engineers",
+"Brewers (qualified)",
+"Clinical Engineers",
+"Energy engineers",
+"Food technologists",
+"Gas engineers (professional)",
+"Heating and ventilating engineers (professional)",
+"Materials engineers",
+"Mechatronic engineers",
+"Nuclear engineers",
+"Patent engineers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+36900,
+18.92
+],
+"p90": [
+41500,
+21.28
+],
+"phd": true,
+"rate": [
+46100,
+23.64
+],
+"title": "Engineering professionals not elsewhere classified"
+},
+{
+"code": "2131",
+"examples": [
+"IT project managers"
+],
+"p70": [
+40700,
+20.87
+],
+"p80": [
+46600,
+23.9
+],
+"p90": [
+52400,
+26.87
+],
+"phd": true,
+"rate": [
+58200,
+29.85
+],
+"title": "IT project managers"
+},
+{
+"code": "2132",
+"examples": [
+"IT information managers",
+"IT product managers",
+"IT service delivery managers",
+"IT systems managers",
+"IT test managers",
+"Network managers",
+"Software development managers",
+"Technical support managers",
+"IT managers not elsewhere classified"
+],
+"p70": [
+38500,
+19.74
+],
+"p80": [
+44000,
+22.56
+],
+"p90": [
+49500,
+25.38
+],
+"phd": true,
+"rate": [
+55000,
+28.21
+],
+"title": "IT managers"
+},
+{
+"code": "2133",
+"examples": [
+"Computer analysts and scientists",
+"Data architects",
+"Data engineers",
+"IT systems architects",
+"IT business analysts",
+"IT solutions architects and designers",
+"IT business analysts, architects and systems designers not elsewhere classified"
+],
+"p70": [
+38400,
+19.69
+],
+"p80": [
+43900,
+22.51
+],
+"p90": [
+49400,
+25.33
+],
+"phd": true,
+"rate": [
+54900,
+28.15
+],
+"title": "IT business analysts, architects and systems designers"
+},
+{
+"code": "2134",
+"examples": [
+"Computer games designers",
+"Computer programmers",
+"Software developers",
+"Programmers and software development professionals not elsewhere classified"
+],
+"p70": [
+38300,
+19.64
+],
+"p80": [
+43700,
+22.41
+],
+"p90": [
+49200,
+25.23
+],
+"phd": true,
+"rate": [
+54700,
+28.05
+],
+"title": "Programmers and software development professionals"
+},
+{
+"code": "2135",
+"examples": [
+"Cyber operational defence specialists",
+"Cyber security management and governance specialists",
+"Forensic computer specialists",
+"Secure system development specialists",
+"Cyber security professionals not elsewhere classified"
+],
+"p70": [
+34000,
+17.44
+],
+"p80": [
+38800,
+19.9
+],
+"p90": [
+43700,
+22.41
+],
+"phd": true,
+"rate": [
+48500,
+24.87
+],
+"title": "Cyber security professionals"
+},
+{
+"code": "2136",
+"examples": [
+"IT quality and testing professionals"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+37100,
+19.03
+],
+"phd": true,
+"rate": [
+41200,
+21.13
+],
+"title": "IT quality and testing professionals"
+},
+{
+"code": "2137",
+"examples": [
+"IT network professionals"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+36500,
+18.72
+],
+"p90": [
+41100,
+21.08
+],
+"phd": true,
+"rate": [
+45600,
+23.38
+],
+"title": "IT network professionals"
+},
+{
+"code": "2139",
+"examples": [
+"DevOps engineers",
+"IT consultants",
+"Webmasters and website managers",
+"Information technology professionals not elsewhere classified"
+],
+"p70": [
+36600,
+18.77
+],
+"p80": [
+41800,
+21.44
+],
+"p90": [
+47100,
+24.15
+],
+"phd": true,
+"rate": [
+52300,
+26.82
+],
+"title": "Information technology professionals not elsewhere classified"
+},
+{
+"code": "2141",
+"examples": [
+"Application designers",
+"UI and UX designers and researchers",
+"Web designers",
+"Web design professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+35100,
+18.0
+],
+"p90": [
+39400,
+20.21
+],
+"phd": true,
+"rate": [
+43800,
+22.46
+],
+"title": "Web design professionals"
+},
+{
+"code": "2142",
+"examples": [
+"Multimedia animators",
+"Graphic and multimedia designers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+33400,
+17.13
+],
+"title": "Graphic and multimedia designers"
+},
+{
+"code": "2151",
+"examples": [
+"Conservationists",
+"Ecologists",
+"Heritage officers",
+"Conservation professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+36000,
+18.46
+],
+"title": "Conservation professionals"
+},
+{
+"code": "2152",
+"examples": [
+"Energy managers",
+"Environmental and geo-environmental engineers",
+"Environmental consultants",
+"Environmental scientists",
+"Sustainability officers",
+"Environmental professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33500,
+17.18
+],
+"phd": true,
+"rate": [
+37200,
+19.08
+],
+"title": "Environment professionals"
+},
+{
+"code": "2161",
+"examples": [
+"Laboratory managers",
+"Research and development (R&D) design managers",
+"Research and development (R&D) managers not elsewhere classified"
+],
+"p70": [
+38100,
+19.54
+],
+"p80": [
+43500,
+22.31
+],
+"p90": [
+48900,
+25.08
+],
+"phd": true,
+"rate": [
+54400,
+27.9
+],
+"title": "Research and development (R&D) managers"
+},
+{
+"code": "2162",
+"examples": [
+"Other researchers, unspecified discipline"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+34900,
+17.9
+],
+"p90": [
+39200,
+20.1
+],
+"phd": true,
+"rate": [
+43600,
+22.36
+],
+"title": "Other researchers, unspecified discipline"
+},
+{
+"code": "2240",
+"examples": [
+"Veterinarians"
+],
+"p70": [
+34600,
+17.74
+],
+"p80": [
+39600,
+20.31
+],
+"p90": [
+44500,
+22.82
+],
+"phd": true,
+"rate": [
+49500,
+25.38
+],
+"title": "Veterinarians"
+},
+{
+"code": "2311",
+"examples": [
+"Higher education teaching professionals"
+],
+"p70": [
+36800,
+18.87
+],
+"p80": [
+42100,
+21.59
+],
+"p90": [
+47300,
+24.26
+],
+"phd": true,
+"rate": [
+52600,
+26.97
+],
+"title": "Higher education teaching professionals"
+},
+{
+"code": "2317",
+"examples": [
+"Teachers of English as a Foreign Language"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+36200,
+18.56
+],
+"title": "Teachers of English as a foreign language"
+},
+{
+"code": "2319",
+"examples": [
+"Adult education tutors",
+"Dance and drama school principals and owners",
+"Private music and singing teachers",
+"Private tutors",
+"Teaching professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+33400,
+17.13
+],
+"title": "Teaching professionals not elsewhere classified"
+},
+{
+"code": "2322",
+"examples": [
+"Education managers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+35100,
+18.0
+],
+"p90": [
+39500,
+20.26
+],
+"phd": true,
+"rate": [
+43900,
+22.51
+],
+"title": "Education managers"
+},
+{
+"code": "2323",
+"examples": [
+"Educational advisers",
+"School inspectors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33700,
+17.28
+],
+"p90": [
+37900,
+19.44
+],
+"phd": true,
+"rate": [
+42200,
+21.64
+],
+"title": "Education advisers and school inspectors"
+},
+{
+"code": "2329",
+"examples": [
+"Bursars",
+"Educational administrators",
+"Examiners and markers",
+"Other educational professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+36600,
+18.77
+],
+"phd": true,
+"rate": [
+40600,
+20.82
+],
+"title": "Other educational professionals not elsewhere classified"
+},
+{
+"code": "2411",
+"examples": [
+"Barristers and advocates",
+"Judges",
+"Barristers and judges not elsewhere classified"
+],
+"p70": [
+41600,
+21.33
+],
+"p80": [
+47500,
+24.36
+],
+"p90": [
+53500,
+27.44
+],
+"phd": true,
+"rate": [
+59400,
+30.46
+],
+"title": "Barristers and judges"
+},
+{
+"code": "2412",
+"examples": [
+"Commercial solicitors and lawyers",
+"Criminal solicitors and lawyers",
+"Family solicitors and lawyers",
+"Property solicitors and lawyers",
+"Solicitors and lawyers not elsewhere classified"
+],
+"p70": [
+36100,
+18.51
+],
+"p80": [
+41300,
+21.18
+],
+"p90": [
+46500,
+23.85
+],
+"phd": true,
+"rate": [
+51600,
+26.46
+],
+"title": "Solicitors and lawyers"
+},
+{
+"code": "2419",
+"examples": [
+"Conveyancers",
+"Litigation executives",
+"Paralegals",
+"Patent and trademark attorneys",
+"Legal professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+33400,
+17.13
+],
+"title": "Legal professionals not elsewhere classified"
+},
+{
+"code": "2421",
+"examples": [
+"Auditors (qualified accountant)",
+"Financial accountants (qualified)",
+"Forensic accountants",
+"Fund accountants",
+"Insolvency practitioners",
+"Chartered and certified accountants not elsewhere classified"
+],
+"p70": [
+34500,
+17.69
+],
+"p80": [
+39400,
+20.21
+],
+"p90": [
+44300,
+22.72
+],
+"phd": true,
+"rate": [
+49200,
+25.23
+],
+"title": "Chartered and certified accountants"
+},
+{
+"code": "2422",
+"examples": [
+"Credit analysts",
+"Financial advisers and planners",
+"Financial analysts",
+"Mortgage advisers",
+"Finance and investment analysts and advisers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+36700,
+18.82
+],
+"p90": [
+41200,
+21.13
+],
+"phd": true,
+"rate": [
+45800,
+23.49
+],
+"title": "Finance and investment analysts and advisers"
+},
+{
+"code": "2423",
+"examples": [
+"Taxation experts"
+],
+"p70": [
+34000,
+17.44
+],
+"p80": [
+38800,
+19.9
+],
+"p90": [
+43700,
+22.41
+],
+"phd": true,
+"rate": [
+48500,
+24.87
+],
+"title": "Taxation experts"
+},
+{
+"code": "2431",
+"examples": [
+"Business analysts and consultants",
+"Management advisers and consultants",
+"Risk analysts",
+"Management consultants and business analysts not elsewhere classified"
+],
+"p70": [
+35100,
+18.0
+],
+"p80": [
+40200,
+20.62
+],
+"p90": [
+45200,
+23.18
+],
+"phd": true,
+"rate": [
+50200,
+25.74
+],
+"title": "Management consultants and business analysts"
+},
+{
+"code": "2432",
+"examples": [
+"Commercial managers",
+"Marketing managers",
+"Marketing and commercial managers not elsewhere classified"
+],
+"p70": [
+35000,
+17.95
+],
+"p80": [
+40000,
+20.51
+],
+"p90": [
+45100,
+23.13
+],
+"phd": true,
+"rate": [
+50100,
+25.69
+],
+"title": "Marketing and commercial managers"
+},
+{
+"code": "2433",
+"examples": [
+"Actuaries and actuarial analysts",
+"Economists",
+"Mathematicians",
+"Statistical data scientists",
+"Statisticians",
+"Actuaries, economists and statisticians not elsewhere classified"
+],
+"p70": [
+38600,
+19.79
+],
+"p80": [
+44100,
+22.62
+],
+"p90": [
+49600,
+25.44
+],
+"phd": true,
+"rate": [
+55100,
+28.26
+],
+"title": "Actuaries, economists and statisticians"
+},
+{
+"code": "2434",
+"examples": [
+"Intelligence analysts",
+"Researchers in media and entertainment",
+"Business and related research professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+35000,
+17.95
+],
+"phd": true,
+"rate": [
+38800,
+19.9
+],
+"title": "Business and related research professionals"
+},
+{
+"code": "2435",
+"examples": [
+"Professional/chartered company secretaries"
+],
+"p70": [
+40700,
+20.87
+],
+"p80": [
+46500,
+23.85
+],
+"p90": [
+52300,
+26.82
+],
+"phd": true,
+"rate": [
+58200,
+29.85
+],
+"title": "Professional/chartered company secretaries"
+},
+{
+"code": "2439",
+"examples": [
+"Policy officers",
+"Business, research and administrative professionals not elsewhere classified"
+],
+"p70": [
+39600,
+20.31
+],
+"p80": [
+45300,
+23.23
+],
+"p90": [
+50900,
+26.1
+],
+"phd": true,
+"rate": [
+56600,
+29.03
+],
+"title": "Business, research and administrative professionals not elsewhere classified"
+},
+{
+"code": "2440",
+"examples": [
+"Business change managers",
+"Clinical trials coordinators",
+"Risk managers",
+"Business and financial project management professionals not elsewhere classified"
+],
+"p70": [
+39500,
+20.26
+],
+"p80": [
+45200,
+23.18
+],
+"p90": [
+50800,
+26.05
+],
+"phd": true,
+"rate": [
+56500,
+28.97
+],
+"title": "Business and financial project management professionals"
+},
+{
+"code": "2451",
+"examples": [
+"Architects",
+"Landscape architects and designers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+38100,
+19.54
+],
+"p90": [
+42800,
+21.95
+],
+"phd": true,
+"rate": [
+47600,
+24.41
+],
+"title": "Architects"
+},
+{
+"code": "2452",
+"examples": [
+"Chartered architectural technologists",
+"Town planning officers",
+"Urban designers",
+"Chartered architectural technologists, planning officers and consultants not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+35800,
+18.36
+],
+"title": "Chartered architectural technologists, planning officers and consultants"
+},
+{
+"code": "2453",
+"examples": [
+"Quantity surveyors"
+],
+"p70": [
+34100,
+17.49
+],
+"p80": [
+38900,
+19.95
+],
+"p90": [
+43800,
+22.46
+],
+"phd": true,
+"rate": [
+48600,
+24.92
+],
+"title": "Quantity surveyors"
+},
+{
+"code": "2454",
+"examples": [
+"Building control surveyors",
+"Hydrographic surveyors",
+"Land surveyors",
+"Property surveyors",
+"Chartered surveyors not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+35000,
+17.95
+],
+"p90": [
+39400,
+20.21
+],
+"phd": true,
+"rate": [
+43800,
+22.46
+],
+"title": "Chartered surveyors"
+},
+{
+"code": "2455",
+"examples": [
+"Construction project and contract managers",
+"Transport planners",
+"Construction project managers and related professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+35400,
+18.15
+],
+"p90": [
+39900,
+20.46
+],
+"phd": true,
+"rate": [
+44300,
+22.72
+],
+"title": "Construction project managers and related professionals"
+},
+{
+"code": "2462",
+"examples": [
+"Probation officers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+35700,
+18.31
+],
+"title": "Probation officers"
+},
+{
+"code": "2464",
+"examples": [
+"Youth work professionals"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+34200,
+17.54
+],
+"phd": true,
+"rate": [
+38000,
+19.49
+],
+"title": "Youth work professionals"
+},
+{
+"code": "2469",
+"examples": [
+"Adoption officers",
+"Children and family services professionals",
+"Mediators and restorative practice professionals",
+"Welfare professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+35700,
+18.31
+],
+"phd": true,
+"rate": [
+39700,
+20.36
+],
+"title": "Welfare professionals not elsewhere classified"
+},
+{
+"code": "2471",
+"examples": [
+"Librarians"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+34800,
+17.85
+],
+"title": "Librarians"
+},
+{
+"code": "2472",
+"examples": [
+"Archivists",
+"Collection managers and curators",
+"Conservators",
+"Museum education officers",
+"Archivists and curators not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+33400,
+17.13
+],
+"title": "Archivists, conservators and curators"
+},
+{
+"code": "2481",
+"examples": [
+"Garment technologists",
+"Planning engineers",
+"Quality control engineers",
+"Quality control and planning engineers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+37100,
+19.03
+],
+"phd": true,
+"rate": [
+41300,
+21.18
+],
+"title": "Quality control and planning engineers"
+},
+{
+"code": "2482",
+"examples": [
+"Compliance and regulatory professionals",
+"Quality assurance professionals"
+],
+"p70": [
+33800,
+17.33
+],
+"p80": [
+38600,
+19.79
+],
+"p90": [
+43400,
+22.26
+],
+"phd": true,
+"rate": [
+48200,
+24.72
+],
+"title": "Quality assurance and regulatory professionals"
+},
+{
+"code": "2483",
+"examples": [
+"Environmental health professionals"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+36800,
+18.87
+],
+"phd": true,
+"rate": [
+40900,
+20.97
+],
+"title": "Environmental health professionals"
+},
+{
+"code": "2491",
+"examples": [
+"Newspaper, periodical and broadcast editors"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+35600,
+18.26
+],
+"phd": true,
+"rate": [
+39600,
+20.31
+],
+"title": "Newspaper, periodical and broadcast editors"
+},
+{
+"code": "2492",
+"examples": [
+"Broadcast journalists",
+"Newspaper journalists and reporters",
+"Newspaper and periodical journalists and reporters not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+34000,
+17.44
+],
+"title": "Newspaper and periodical broadcast journalists and reporters"
+},
+{
+"code": "2493",
+"examples": [
+"Press officers",
+"Public relations officers",
+"Social media managers",
+"Public relations professionals not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+33400,
+17.13
+],
+"p90": [
+33400,
+17.13
+],
+"phd": true,
+"rate": [
+37000,
+18.97
+],
+"title": "Public relations professionals"
+},
+{
+"code": "2494",
+"examples": [
+"Advertising account managers",
+"Creative directors",
+"Fundraising managers"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": [
+36800,
+18.87
+],
+"p90": [
+41400,
+21.23
+],
+"phd": true,
+"rate": [
+46000,
+23.59
+],
+"title": "Advertising accounts managers and creative directors"
+},
+{
+"code": "3415",
+"examples": [
+"Composers and musical arrangers",
+"Music conductors",
+"Instrumentalists",
+"Musicians not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+37500,
+19.23
+],
+"title": "Musicians"
+},
+{
+"code": "3416",
+"examples": [
+"Art consultants",
+"Broadcasting and entertainment directors",
+"Broadcasting and entertainment editors",
+"Broadcasting and entertainment producers",
+"Studio and stage managers",
+"Arts officers, producers and directors not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+38100,
+19.54
+],
+"title": "Arts officers, producers and directors"
+},
+{
+"code": "3511",
+"examples": [
+"Airline pilots",
+"Air traffic controllers",
+"Flying instructors",
+"Helicopter pilots",
+"Aircraft pilots and air traffic controllers not elsewhere classified"
+],
+"p70": [
+56300,
+28.87
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+80400,
+41.23
+],
+"title": "Aircraft pilots and air traffic controllers"
+},
+{
+"code": "3531",
+"examples": [
+"Commodity brokers and traders",
+"Insurance and mortgage brokers",
+"Shipbrokers",
+"Stockbrokers",
+"Brokers not elsewhere classified"
+],
+"p70": [
+36700,
+18.82
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+52400,
+26.87
+],
+"title": "Brokers"
+},
+{
+"code": "3534",
+"examples": [
+"Claims managers",
+"Credit managers",
+"Investment managers",
+"Relationship managers",
+"Financial accounts managers not elsewhere classified"
+],
+"p70": [
+33400,
+17.13
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+44700,
+22.92
+],
+"title": "Financial accounts managers"
+},
+{
+"code": "3556",
+"examples": [
+"Brand managers",
+"Business development managers",
+"Sales account managers",
+"Sales accounts and business development managers not elsewhere classified"
+],
+"p70": [
+38600,
+19.79
+],
+"p80": null,
+"p90": null,
+"phd": false,
+"rate": [
+55200,
+28.31
+],
+"title": "Sales accounts and business development managers"
+}
+],
+"source": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-occupations",
+"table1": "Table 1: Eligible SOC 2020 occupation codes and related going rates based on median Annual Survey of Hours and Earnings (ASHE) data",
+"table1a": "Table 1a: Additional eligible SOC 2020 occupation codes and related going rates for Skilled Worker applicants granted permission under the rules in place before 22 July 2025",
+"updated": "2025-11-11"
+}
