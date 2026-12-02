@@ -57,13 +57,21 @@ def human(d):
 
 
 PAGED = re.compile(r"/(page/)?\d+/$")  # page 2+ of long lists: crawled for links, kept out of the index
+THIN = set()  # list pages kept for visitors but out of the index (filled by modules before page() is called)
+
+
+def noindex(path):
+    if PAGED.search(path):
+        return True
+    m = re.match(r"(/uk/sponsor-register/town/[^/]+/)", path)
+    return bool(m and m.group(1) in THIN)
 
 
 def page(path, title, desc, body, current=""):
     nav = [("/us/visa-bulletin/", "Visa Bulletin", "vb"), ("/us/uscis/monthly/", "USCIS backlog", "us"), ("/canada/express-entry/draws/", "Express Entry", "ee"), ("/canada/express-entry/crs-calculator/", "CRS calculator", "crs"), ("/uk/sponsor-register/", "UK sponsor register", "uk"), ("/uk/skilled-worker-salary-calculator/", "UK salary check", "sal"),
            ("/guides/", "Guides", "guides"), ("/about/", "About the data", "about")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{t}</a>' for h, t, k in nav)
-    robots = ("" if not PAGED.search(path) else '<meta name="robots" content="noindex, follow">\n') if INDEX else '<meta name="robots" content="noindex">\n'
+    robots = ("" if not noindex(path) else '<meta name="robots" content="noindex, follow">\n') if INDEX else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -372,7 +380,7 @@ def uk_pages(pages):
     (DIST / "uk" / "sponsor-register").mkdir(parents=True, exist_ok=True)
     (DIST / "uk" / "sponsor-register" / "changes.xml").write_text(rss, encoding="utf-8")
 
-    ux = uk_sponsors.build(pages, page, intro, fmt, human, DATA, DIST, cur["version"])
+    ux = uk_sponsors.build(pages, page, intro, fmt, human, DATA, DIST, cur["version"], THIN)
     routes = sorted(cur["routes"].items(), key=lambda kv: -kv[1])
     mx = routes[0][1]
     route_bars = '<div class="bars">' + "".join(
@@ -669,7 +677,7 @@ def build():
         out = DIST / "404.html" if path == "/404.html" else DIST / path.strip("/") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(content, encoding="utf-8")
-    urls = [p for p in pages if p != "/404.html" and not PAGED.search(p)]
+    urls = [p for p in pages if p != "/404.html" and not noindex(p)]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                       "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DIST / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if INDEX else "Disallow:\n") + f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")

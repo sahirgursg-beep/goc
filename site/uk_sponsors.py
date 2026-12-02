@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 
 e = html.escape
 MIN_TOWN = 25          # organisations needed for a town page
+INDEX_TOWN = 300       # smaller town pages are plain lists: kept for visitors, noindex
 PER_PAGE = 100         # rows per list page
 BASE = "/uk/sponsor-register"
 STOP = {"ltd", "limited", "the", "and", "of", "plc", "llp", "uk", "co", "ta", "a", "an", "for"}
@@ -149,7 +150,7 @@ var p=new URLSearchParams(location.search).get('q');if(p){i.value=p;run(p);}})()
 </script>"""
 
 
-def build(pages, page, intro, fmt, human, data_dir, dist, version):
+def build(pages, page, intro, fmt, human, data_dir, dist, version, thin=None):
     orgs, towns = load(data_dir)
     vtxt = human(version)
     by_town = defaultdict(list)
@@ -158,14 +159,37 @@ def build(pages, page, intro, fmt, human, data_dir, dist, version):
     big = sorted(((len(v), k) for k, v in by_town.items() if len(v) >= MIN_TOWN and k != "other"), reverse=True)
     town_url = {k: f"{BASE}/town/{k}/" for _, k in big}
     crumbs = [("/", "VisaTide"), (BASE + "/", "UK sponsor register")]
+    route_tot = defaultdict(int)
+    for o in orgs:
+        for r in o["routes"]:
+            route_tot[r] += 1
+    nat_b = sum(1 for o in orgs if "B" in o["ratings"])
 
     for n, k in big:
         name, lst = towns[k], by_town[k]
         sw = sum(1 for o in lst if "Skilled Worker" in o["routes"])
         b = sum(1 for o in lst if "B" in o["ratings"])
+        rank = next(i for i, (_, kk) in enumerate(big, 1) if kk == k)
+        if n < INDEX_TOWN and thin is not None:
+            thin.add(town_url[k])
+        extra = ""
+        if n >= INDEX_TOWN:
+            rc = defaultdict(int)
+            for o in lst:
+                for r in o["routes"]:
+                    rc[r] += 1
+            rrows = "".join(f'<tr><td>{e(r)}</td><td class="num">{fmt(c)}</td><td class="num">{c / n * 100:.0f}%</td><td class="num">{c / route_tot[r] * 100:.1f}%</td></tr>'
+                            for r, c in sorted(rc.items(), key=lambda x: -x[1]))
+            one = sum(1 for o in lst if len(o["routes"]) == 1)
+            extra = (f'<div class="wrap" style="margin-bottom:28px"><h2>{e(name)} at a glance</h2>'
+                     f'<p>{e(name)} ranks <b>#{rank}</b> of {len(big)} UK towns and cities by number of licensed sponsors, with {n / len(orgs) * 100:.1f}% of all organisations on the register. '
+                     f'{one / n * 100:.0f}% of its sponsors are licensed for a single route; the rest can sponsor on two or more. '
+                     f'{"None of them is" if b == 0 else f"{fmt(b)} ({b / n * 100:.1f}%) are"} B-rated, compared with {nat_b / len(orgs) * 100:.1f}% nationally.</p>'
+                     f'<h3>Sponsors by visa route</h3><div class="tablewrap" style="max-width:760px"><table><thead><tr><th>Route</th><th class="num">Sponsors</th><th class="num">Share here</th><th class="num">Share of UK total</th></tr></thead>'
+                     f'<tbody>{rrows}</tbody></table></div><p class="note">An organisation can hold more than one route, so shares add up to more than 100%.</p></div>')
         cards = (f'<div class="wrap grid" style="margin-bottom:28px"><div class="card"><div class="k">Licensed organisations</div><div class="v">{fmt(n)}</div><div class="n">in {e(name)}</div></div>'
                  f'<div class="card"><div class="k">Licensed for Skilled Worker</div><div class="v">{fmt(sw)}</div><div class="n">{sw / n * 100:.0f}% of them</div></div>'
-                 f'<div class="card"><div class="k">B-rated</div><div class="v">{fmt(b)}</div><div class="n">cannot assign new certificates until compliant</div></div></div>')
+                 f'<div class="card"><div class="k">B-rated</div><div class="v">{fmt(b)}</div><div class="n">cannot assign new certificates until compliant</div></div></div>') + extra
         list_pages(pages, page, intro, town_url[k], f"Visa sponsors in {name}: {fmt(n)} licensed organisations",
                    f"All {fmt(n)} Home Office licensed visa sponsors in {name}, with routes and ratings. Updated {vtxt}.",
                    f"Every organisation in {e(name)} on the Home Office register of licensed sponsors, version {vtxt}.", crumbs, lst, False, head_html=cards)
