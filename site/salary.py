@@ -1,0 +1,141 @@
+"""UK Skilled Worker salary calculator and going-rate pages.
+
+Data: data/uk-going-rates/latest.json, parsed weekly from Immigration Rules Appendix Skilled Occupations.
+Rules (GOV.UK "Skilled Worker visa: your job" and "when you can be paid less", checked 2026-12-02):
+  standard: higher of £41,700 or the going rate
+  70% of going rate, at least £33,400: under 26, student, Graduate visa, professional training, postdoc
+  80% (STEM PhD), at least £33,400; 90% (non-STEM PhD), at least £37,500
+  immigration salary list: at least £33,400 and the full going rate
+Going rates assume a 37.5-hour week and are pro-rated for other hours; floors are not.
+"""
+import json
+from html import escape as e
+
+URL = "/uk/skilled-worker-salary-calculator/"
+IDX = "/uk/going-rates/"
+CHECKED = "2026-12-02"
+GENERAL, FLOOR, PHD_OTHER = 41700, 33400, 37500
+RULES = [("https://www.gov.uk/skilled-worker-visa/your-job", "GOV.UK: Skilled Worker visa, your job"),
+         ("https://www.gov.uk/skilled-worker-visa/when-you-can-be-paid-less", "GOV.UK: when you can be paid less")]
+
+OPTIONS = [
+    ("std", "Standard (most applicants)"),
+    ("new", "Under 26, Student or Graduate visa, professional training, or postdoc"),
+    ("stem", "Relevant PhD in a STEM subject"),
+    ("phd", "Relevant PhD in a non-STEM subject"),
+    ("isl", "Job on the immigration salary list"),
+]
+
+
+def gbp(n):
+    return f"£{n:,.0f}"
+
+
+def form(rows, code=None):
+    opts = "".join(f'<option value="{r["code"]}"{" selected" if r["code"] == code else ""}>{r["code"]} {e(r["title"])}</option>' for r in rows)
+    sit = "".join(f'<option value="{k}">{e(t)}</option>' for k, t in OPTIONS)
+    return f"""<div class="card"><form id="sal" class="calcform" novalidate>
+<label>Occupation code<select name="occ">{opts}</select></label>
+<div class="four three"><label>Annual salary (£)<input name="pay" inputmode="decimal" autocomplete="off" placeholder="e.g. 45000"></label>
+<label>Hours a week<input name="hrs" inputmode="decimal" autocomplete="off" value="37.5"></label>
+<label>Your situation<select name="sit">{sit}</select></label></div>
+<p class="note">Guaranteed basic gross pay only. Allowances, overtime, bonuses and expenses do not count.</p>
+</form>
+<div id="salout" aria-live="polite"></div></div>"""
+
+
+def script(rows):
+    d = {r["code"]: [r["title"], r["rate"][0], r["p90"][0] if r["p90"] else 0, r["p80"][0] if r["p80"] else 0, r["p70"][0] if r["p70"] else 0, r["phd"]] for r in rows}
+    return """<script>
+(function(){var D=%s,G=%d,F=%d,P=%d,f=document.getElementById('sal'),o=document.getElementById('salout');
+function n(x){x=String(x||'').replace(/[,£\\s]/g,'');if(x==='')return null;var v=parseFloat(x);return isFinite(v)&&v>0?v:NaN;}
+function gbp(v){return '£'+Math.round(v).toLocaleString('en-GB');}
+function go(){var r=D[f.elements.occ.value],pay=n(f.elements.pay.value),h=n(f.elements.hrs.value),s=f.elements.sit.value;
+if(pay===null){o.innerHTML='<p class="note">Enter the annual salary to check it.</p>';return;}
+if(isNaN(pay)||h===null||isNaN(h)||h>80){o.innerHTML='<p class="note">Check the salary and hours: numbers only, up to 80 hours a week.</p>';return;}
+var pct={std:1,isl:1,'new':.7,stem:.8,phd:.9}[s],col={std:1,isl:1,'new':4,stem:3,phd:2}[s],fl={std:G,isl:F,'new':F,stem:F,phd:P}[s];
+if((s==='stem'||s==='phd')&&!r[5]){o.innerHTML='<p><b>This occupation code is not eligible for the PhD discount.</b> Choose another situation.</p>';return;}
+var base=r[col]>fl?r[col]:Math.round(r[1]*pct),cnt=Math.min(h,48),gr=base*cnt/37.5,need=Math.max(fl,gr),counted=h>48?pay*48/h:pay,ok=counted>=need;
+var why=need===fl?'the '+gbp(fl)+' salary threshold':(pct<1?Math.round(pct*100)+'%% of the going rate':'the going rate')+(cnt!==37.5?' for '+cnt+' hours a week':'');
+var cards='<div class="grid" style="margin-top:14px"><div class="card"><div class="k">Minimum for this job</div><div class="v">'+gbp(need)+'</div></div>'+
+'<div class="card"><div class="k">'+(ok?'Above the minimum by':'Short by')+'</div><div class="v">'+gbp(Math.abs(counted-need))+'</div></div></div>';
+var msg='<p><b>'+(ok?'This salary meets the minimum.':'This salary is below the minimum.')+'</b> The higher requirement here is '+why+'. Going rate for '+e(r[0])+': '+gbp(r[1])+' a year for 37.5 hours.'+
+(h>48?' Only pay for the first 48 hours a week counts, so '+gbp(counted)+' of the salary is counted.':'')+'</p>';
+if(s==='new')msg+='<p class="note">This rate is limited to a total stay of 4 years on the Skilled Worker and Graduate routes.</p>';
+if(s==='isl')msg+='<p class="note">Check that the occupation code is on the current immigration salary list.</p>';
+o.innerHTML=cards+msg;}
+function e(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+f.addEventListener('input',go);f.addEventListener('change',go);go();})();
+</script>""" % (json.dumps(d, separators=(",", ":")), GENERAL, FLOOR, PHD_OTHER)
+
+
+def rate_table(rows, link=True):
+    def c(v):
+        return gbp(v[0]) if v else "–"
+    def code(r):
+        return f'<a href="{IDX}{r["code"]}/">{r["code"]}</a>' if link else r["code"]
+    body = "".join(f'<tr><td>{code(r)}</td><td>{e(r["title"])}</td><td class="num">{c(r["rate"])}</td>'
+                   f'<td class="num">{c(r["p70"])}</td><td>{"Yes" if r["phd"] else "No"}</td></tr>' for r in rows)
+    return ('<div class="tablewrap"><table><thead><tr><th>Code</th><th>Occupation</th><th class="num">Going rate</th><th class="num">70% rate</th><th>PhD discount</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div>')
+
+
+def build(pages, page, intro, human, DATA):
+    p = DATA / "uk-going-rates" / "latest.json"
+    if not p.exists():
+        return
+    d = json.loads(p.read_text())
+    rows = sorted(d["rqf6"], key=lambda r: r["code"])
+    src = (f'<p class="note">Going rates from <a href="{d["source"]}" rel="noopener">Immigration Rules Appendix Skilled Occupations</a>, '
+           f'last updated by the Home Office on {human(d["updated"])} and checked weekly. Salary rules from '
+           + ", ".join(f'<a href="{u}" rel="noopener">{t}</a>' for u, t in RULES) + f", checked {human(CHECKED)}. "
+           "This is an estimate, not legal advice: your sponsor assigns the occupation code and the Home Office decides.</p>")
+    crumbs = [("/", "VisaTide"), ("/uk/sponsor-register/", "UK"), (URL, "Salary calculator")]
+    guide = f"""<h2>How the salary rules work</h2>
+<p>For most Skilled Worker applications the job must pay at least <b>{gbp(GENERAL)} a year or the going rate for its occupation code, whichever is higher</b>. The going rate is set for each code in the Immigration Rules, based on a 37.5-hour week.</p>
+<h3>When you can be paid less</h3>
+<div class="tablewrap"><table><thead><tr><th>Situation</th><th class="num">Share of going rate</th><th class="num">At least</th></tr></thead><tbody>
+<tr><td>Standard</td><td class="num">100%</td><td class="num">{gbp(GENERAL)}</td></tr>
+<tr><td>Under 26, on a Student or Graduate visa (or held one in the last 2 years), working towards a regulated qualification or chartered status, or a postdoc in codes 2111–2119, 2162 or 2311</td><td class="num">70%</td><td class="num">{gbp(FLOOR)}</td></tr>
+<tr><td>Relevant PhD in a STEM subject</td><td class="num">80%</td><td class="num">{gbp(FLOOR)}</td></tr>
+<tr><td>Relevant PhD in another subject</td><td class="num">90%</td><td class="num">{gbp(PHD_OTHER)}</td></tr>
+<tr><td>Job on the immigration salary list</td><td class="num">100%</td><td class="num">{gbp(FLOOR)}</td></tr>
+</tbody></table></div>
+<p>The 70% rate can be used only while your total stay on the Skilled Worker and Graduate routes is 4 years or less. The PhD discounts apply only to occupation codes marked as eligible, and the PhD must be relevant to the job.</p>
+<h3>Hours, and what counts as salary</h3>
+<p>The going rate is pro-rated for the hours you work: a 40-hour job needs 40/37.5 of the going rate. The {gbp(GENERAL)} and {gbp(FLOOR)} thresholds are not pro-rated, and only pay for up to 48 hours a week counts. Salary means guaranteed basic gross pay; allowances, overtime and bonuses are left out.</p>
+<h3>Who these rates are for</h3>
+<p>The calculator uses the going rates for the {len(rows)} graduate-level (RQF 6 and above) occupation codes that new applicants can be sponsored for since 22 July 2025. Different rules apply to health and education jobs on national pay scales, and to workers whose first certificate of sponsorship was issued before 22 July 2025 or before 4 April 2024. Check those on GOV.UK.</p>"""
+    body = intro("UK Skilled Worker visa salary calculator",
+                 "Check whether a job offer meets the Skilled Worker salary rules: the going rate for its occupation code, the discounts you may qualify for, and the hours you work.", crumbs[:2])
+    body += f"""<section><div class="wrap">{form(rows, "2134")}</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="prose">{guide}</div>
+<h2>Going rates by occupation code</h2><p class="sub">Annual going rate for a 37.5-hour week, and the 70% rate. Select a code for its page.</p>
+{rate_table(rows)}{src}
+<p>Need a sponsor? <a href="/uk/sponsor-register/">Search the register of licensed sponsors</a>.</p></div></section>{script(rows)}"""
+    pages[URL] = page(URL, "Skilled Worker Visa Salary Calculator 2026: going rates by occupation code | VisaTide",
+                      f"Check a UK Skilled Worker salary against the {gbp(GENERAL)} threshold and the going rate for your occupation code, with the under-26, graduate and PhD discounts.", body, "sal")
+
+    idx = intro("Skilled Worker going rates by occupation code",
+                f"The going rate for each of the {len(rows)} occupation codes open to new Skilled Worker applicants, from the Immigration Rules.", crumbs[:2] + [(IDX, "Going rates")])
+    idx += f"""<section><div class="wrap"><p><a class="btnlink" href="{URL}">Check a salary</a></p>{rate_table(rows)}{src}</div></section>"""
+    pages[IDX] = page(IDX, "Skilled Worker going rates 2026: every occupation code | VisaTide",
+                      "Annual going rates, 70% rates and PhD eligibility for every Skilled Worker occupation code open to new applicants.", idx, "sal")
+
+    for r in rows:
+        u = f"{IDX}{r['code']}/"
+        ex = ", ".join(e(x) for x in r["examples"][:8])
+        lines = [("Going rate (37.5 hours a week)", f'{gbp(r["rate"][0])} a year (£{r["rate"][1]:.2f} an hour)'),
+                 ("Minimum for most applicants", gbp(max(GENERAL, r["rate"][0]))),
+                 ("70% rate (under 26, graduates, training)", gbp(r["p70"][0]) if r["p70"] else "Not available"),
+                 ("STEM PhD rate (80%)", gbp(r["p80"][0]) if r["p80"] else "Not available"),
+                 ("Non-STEM PhD rate (90%)", gbp(r["p90"][0]) if r["p90"] else "Not available")]
+        dl = "".join(f"<tr><td>{a}</td><td class=\"num\"><b>{b}</b></td></tr>" for a, b in lines)
+        body = intro(f"Going rate for {r['code']} {r['title']}",
+                     f"Skilled Worker salary requirements for occupation code {r['code']}. Example job titles: {ex}.", crumbs[:2] + [(IDX, "Going rates"), (u, r["code"])])
+        body += f"""<section><div class="wrap"><div class="tablewrap"><table><tbody>{dl}</tbody></table></div>
+<h2>Check a salary for {r['code']}</h2>{form(rows, r['code'])}
+<p class="note">The standard minimum is the higher of {gbp(GENERAL)} and the going rate. Going rates are pro-rated for hours other than 37.5 a week. <a href="{URL}">How the salary rules work</a></p>
+{src}<p><a href="{IDX}">All occupation codes</a></p></div></section>{script(rows)}"""
+        pages[u] = page(u, f"{r['code']} {r['title']}: Skilled Worker going rate {gbp(r['rate'][0])} | VisaTide",
+                        f"Skilled Worker visa going rate for occupation code {r['code']} ({r['title']}): {gbp(r['rate'][0])} a year, with the discounted rates and a salary checker.", body, "sal")

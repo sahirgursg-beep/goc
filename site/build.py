@@ -5,7 +5,7 @@ Usage: python3 site/build.py   (from the repo root)
 """
 import csv, html, json, re, shutil, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-import uk_sponsors, crs, clb, visa_bulletin, guides
+import uk_sponsors, crs, clb, visa_bulletin, guides, salary
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -60,7 +60,7 @@ PAGED = re.compile(r"/(page/)?\d+/$")  # page 2+ of long lists: crawled for link
 
 
 def page(path, title, desc, body, current=""):
-    nav = [("/us/visa-bulletin/", "Visa Bulletin", "vb"), ("/us/uscis/monthly/", "USCIS backlog", "us"), ("/canada/express-entry/draws/", "Express Entry", "ee"), ("/canada/express-entry/crs-calculator/", "CRS calculator", "crs"), ("/uk/sponsor-register/", "UK sponsor register", "uk"),
+    nav = [("/us/visa-bulletin/", "Visa Bulletin", "vb"), ("/us/uscis/monthly/", "USCIS backlog", "us"), ("/canada/express-entry/draws/", "Express Entry", "ee"), ("/canada/express-entry/crs-calculator/", "CRS calculator", "crs"), ("/uk/sponsor-register/", "UK sponsor register", "uk"), ("/uk/skilled-worker-salary-calculator/", "UK salary check", "sal"),
            ("/guides/", "Guides", "guides"), ("/about/", "About the data", "about")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{t}</a>' for h, t, k in nav)
     robots = ("" if not PAGED.search(path) else '<meta name="robots" content="noindex, follow">\n') if INDEX else '<meta name="robots" content="noindex">\n'
@@ -93,7 +93,7 @@ def page(path, title, desc, body, current=""):
 </main>
 <footer class="foot"><div class="wrap">
 <div><b>VisaTide</b>Public government immigration data, kept with its history. Not legal advice and not affiliated with any government.</div>
-<div><b>Data</b><ul><li><a href="/canada/express-entry/draws/">Express Entry draws</a></li><li><a href="/canada/express-entry/crs-calculator/">CRS calculator</a></li><li><a href="/canada/express-entry/clb-converter/">IELTS to CLB converter</a></li><li><a href="/uk/sponsor-register/">UK sponsor register</a></li><li><a href="/us/visa-bulletin/">Visa Bulletin</a></li><li><a href="/us/uscis/monthly/">USCIS backlog</a></li></ul></div>
+<div><b>Data</b><ul><li><a href="/canada/express-entry/draws/">Express Entry draws</a></li><li><a href="/canada/express-entry/crs-calculator/">CRS calculator</a></li><li><a href="/canada/express-entry/clb-converter/">IELTS to CLB converter</a></li><li><a href="/uk/sponsor-register/">UK sponsor register</a></li><li><a href="/uk/skilled-worker-salary-calculator/">Skilled Worker salary calculator</a></li><li><a href="/us/visa-bulletin/">Visa Bulletin</a></li><li><a href="/us/uscis/monthly/">USCIS backlog</a></li></ul></div>
 <div><b>About</b><ul><li><a href="/about/">About the data</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 </div></footer>
 </body>
@@ -577,6 +577,7 @@ def build():
     us = us_pages(pages)
     vb = visa_bulletin.build(pages, page, intro, human, DATA)
     guides.build(pages, page, intro)
+    salary.build(pages, page, intro, human, DATA)
     latest_change = changes[-1] if changes else None
     uk_line = (f'{len(latest_change["added"])} added, {len(latest_change["removed"])} removed and {len(latest_change["rating_changes"])} rating changes in the {human(latest_change["version"])} update.'
                if latest_change else f'Tracking started with the {human(cur["version"])} register; daily changes appear from the next update.')
@@ -596,7 +597,8 @@ def build():
 <section style="padding-top:0"><div class="wrap">
 <div class="panel feature">
 <div><h2>Is this company a licensed UK sponsor?</h2><p class="sub" style="margin-bottom:14px">Search {fmt(cur["organisations"])} organisations on the Home Office register.</p>
-<form class="sbox" action="/uk/sponsor-register/search/" role="search"><label for="hq" class="sr">Company name</label><input id="hq" name="q" type="search" placeholder="Company name, e.g. care home"><button type="submit">Search</button></form></div>
+<form class="sbox" action="/uk/sponsor-register/search/" role="search"><label for="hq" class="sr">Company name</label><input id="hq" name="q" type="search" placeholder="Company name, e.g. care home"><button type="submit">Search</button></form>
+<p class="note" style="margin-top:10px">Got an offer? <a href="/uk/skilled-worker-salary-calculator/">Check the salary against the Skilled Worker rules</a>.</p></div>
 <div><h2>What is your CRS score?</h2><p class="sub" style="margin-bottom:14px">Express Entry points with the rules IRCC introduced on 3 November 2026.</p>
 <a class="btnlink" href="/canada/express-entry/crs-calculator/">Open the CRS calculator</a> <a class="btnlink" href="/canada/express-entry/clb-converter/" style="margin-left:6px">Convert IELTS or CELPIP to CLB</a></div>
 </div></div></section>
