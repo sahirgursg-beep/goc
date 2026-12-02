@@ -1,7 +1,7 @@
 """Explainer guides: /guides/ and /guides/<slug>/."""
 from html import escape as e
 
-REVIEWED = "2026-11-27"
+REVIEWED = "2026-12-02"
 
 GUIDES = [
     {
@@ -60,6 +60,75 @@ GUIDES = [
 """,
         "sources": [("GOV.UK: Register of licensed sponsors: workers", "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"),
                     ("GOV.UK: Workers and temporary workers: guidance for sponsors", "https://www.gov.uk/government/collections/sponsorship-information-for-employers-and-educators")],
+    },
+    {
+        "slug": "find-a-uk-visa-sponsor",
+        "title": "How to find a UK visa sponsor and check a job offer",
+        "short": "Finding a UK visa sponsor",
+        "desc": "A step-by-step way to find employers that can sponsor a Skilled Worker visa, check that an offer meets the salary and job rules, and spot sponsorship scams.",
+        "tool": ("/uk/skilled-worker-salary-calculator/", "Check a salary against the Skilled Worker rules"),
+        "body": """
+<p>Most overseas workers need a Skilled Worker visa to take a job in the UK, and that visa starts with an employer. You must work for a UK employer that the Home Office has approved as a sponsor, in an eligible job, at or above a minimum salary. This guide shows how to check each of those before you spend money on an application.</p>
+<h2>1. Make a list of employers that hold a licence</h2>
+<p>Every licensed sponsor appears on the Home Office register of licensed sponsors. <a href="/uk/sponsor-register/search/">Search the register</a> by company name, or <a href="/uk/sponsor-register/">browse it by town and route</a> to find employers in your field and area.</p>
+<ul><li>Search both the brand name and the legal company name; they are often different.</li>
+<li>Check that the entry lists the <b>Skilled Worker</b> route. Some employers are licensed only for other routes.</li>
+<li>Note the rating. A B-rated sponsor is working through an action plan and usually cannot assign new certificates of sponsorship.</li></ul>
+<p>A licence means an employer <i>can</i> sponsor, not that it will. Apply for roles as you normally would, and say early that you need sponsorship.</p>
+<h2>2. Check the job is eligible</h2>
+<p>Your employer gives your job an occupation code. For new applicants the job must usually be at graduate level (RQF level 6 or above). Ask the employer which code they plan to use; it decides the going rate for your salary. You can look the code up in our <a href="/uk/going-rates/">list of going rates by occupation code</a>.</p>
+<h2>3. Check the salary</h2>
+<p>For most applicants the job must pay at least £41,700 a year or the going rate for its occupation code, whichever is higher. Lower rates apply if you are under 26, recently studied in the UK, hold a relevant PhD, or are in professional training. Only guaranteed basic pay counts: allowances, overtime and bonuses do not. <a href="/uk/skilled-worker-salary-calculator/">Check your offer with the salary calculator</a>.</p>
+<h2>4. Check the English requirement</h2>
+<p>First-time Skilled Worker applications made on or after 8 January 2026 need English at level B2 in reading, writing, speaking and listening. You can usually prove it with an approved test or a qualification taught in English; nationals of majority English-speaking countries do not need to prove it.</p>
+<h2>5. The certificate of sponsorship and your application</h2>
+<p>Once you accept the offer, the employer assigns you a certificate of sponsorship (CoS): an electronic record with a reference number and the details of the job. You can apply for the visa up to 3 months before the start date on the certificate. GOV.UK says a decision usually takes about 3 weeks from outside the UK and 8 weeks from inside the UK, after you have proved your identity and sent your documents.</p>
+<h2>Costs: who pays what</h2>
+<p>You normally pay your own visa application fee and the Immigration Health Surcharge for each year of the visa, for yourself and any family members. The employer must pay for its sponsor licence, the certificate of sponsorship and the Immigration Skills Charge. Home Office guidance says a sponsor will normally lose its licence if it tries to recover the certificate fee or the Immigration Skills Charge from a Skilled Worker.</p>
+<h2>Warning signs of a scam</h2>
+<ul><li>Someone asks you to pay for a job offer or a certificate of sponsorship.</li>
+<li>The “employer” is not on the register, or the name on the offer does not match the register entry.</li>
+<li>The salary in the offer is below the minimum for the job, or the role does not match your skills.</li>
+<li>You are pushed to pay quickly, in cash or cryptocurrency, or through an agent you cannot verify.</li></ul>
+<p>If in doubt, contact the employer through the details on its own website, and check the rules on GOV.UK before you pay anything.</p>
+""",
+        "sources": [("GOV.UK: Skilled Worker visa", "https://www.gov.uk/skilled-worker-visa"),
+                    ("GOV.UK: Skilled Worker visa, your job", "https://www.gov.uk/skilled-worker-visa/your-job"),
+                    ("GOV.UK: English language requirement levels for immigration applications", "https://www.gov.uk/government/publications/english-language-requirement-levels-for-immigration-applications/english-language-requirement-levels-for-immigration-applications"),
+                    ("GOV.UK: Sponsor a worker, sponsor guidance part 2", "https://www.gov.uk/government/publications/workers-and-temporary-workers-guidance-for-sponsors-part-2-sponsor-a-worker"),
+                    ("GOV.UK: Register of licensed sponsors: workers", "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers")],
+    },
+    {
+        "slug": "uscis-processing-times-explained",
+        "title": "USCIS processing times explained: what the numbers mean and when to ask about your case",
+        "short": "USCIS processing times explained",
+        "desc": "How USCIS measures processing times, why its website and its monthly data show different numbers, how the case inquiry date works, and how to read the backlog.",
+        "tool": ("/us/uscis/monthly/", "See USCIS processing times and backlog by form"),
+        "body": """
+<p>USCIS publishes two kinds of timing data, and they answer different questions. The processing times page tells you how long most recent cases took. The monthly application data shows how many cases came in, how many were decided, how many are still waiting, and the average time to a decision. Used together they tell you where your case stands and whether the line is getting longer.</p>
+<h2>The processing times page: the 80% figure</h2>
+<p>For most forms, the USCIS processing times page shows how long it took to complete 80% of the cases it decided over the last six months. Each case is measured from the day USCIS received it to the day it was approved or denied. If 800 of 1,000 citizenship applications were finished within two months, the page shows two months.</p>
+<p>Three things follow from that:</p>
+<ul><li>One case in five takes longer than the figure shown, so passing it is not unusual on its own.</li>
+<li>The figure looks back over six months, so it reacts slowly when an office speeds up or slows down.</li>
+<li>Times are given by form, category and office or service center, so always look up your own combination.</li></ul>
+<p>Two petitions, Form I-129 and Form I-129CW, still use an older “cycle time” method that estimates how many months of pending cases are waiting.</p>
+<h2>When you can ask about your case</h2>
+<p>The processing times page also gives a <b>case inquiry date</b>: the earliest date you can contact USCIS about a case that has not been decided. USCIS bases it on the time it took to complete 93% of cases, not 80%. Enter your form, office and receipt date on the page to get your date. Before that date USCIS treats the case as within normal processing times.</p>
+<h2>The monthly data: averages and backlog</h2>
+<p>USCIS also reports monthly figures for its main forms: applications received, approvals, denials, cases pending at the end of the month, and the average processing time in months. VisaTide collects these every month and keeps the history.</p>
+<ul><li><b>Pending</b> is the backlog. If receipts are higher than decisions month after month, the backlog grows and waits usually get longer later.</li>
+<li><b>Pending over 6 months</b> shows how much of the line is already old.</li>
+<li><b>Average processing time</b> is an average, not the 80% figure, and covers a different period, so it will not match the number on the processing times page. Compare it with earlier months of the same data instead.</li></ul>
+<h2>How to use both</h2>
+<ol><li>Find your form on the processing times page and note the 80% time and your case inquiry date.</li>
+<li>Check the monthly trend for your form: is the average time rising or falling, and is the pending count growing?</li>
+<li>If your case passes the inquiry date, use the USCIS case inquiry tool. Keep your receipt notice (Form I-797C) and receipt number to hand.</li></ol>
+<p>Neither number can tell you when your own case will be decided. Requests for evidence, interviews, background checks and transfers between offices all add time to individual cases.</p>
+""",
+        "sources": [("USCIS: Check case processing times", "https://egov.uscis.gov/processing-times/"),
+                    ("USCIS: More information about processing times", "https://egov.uscis.gov/processing-times/more-info"),
+                    ("USCIS: Immigration and citizenship data", "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data")],
     },
 ]
 
