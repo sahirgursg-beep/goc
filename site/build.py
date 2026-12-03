@@ -5,7 +5,7 @@ Usage: python3 site/build.py   (from the repo root)
 """
 import csv, html, json, re, shutil, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-import uk_sponsors, crs, clb, visa_bulletin, guides, salary
+import uk_sponsors, crs, clb, visa_bulletin, guides, salary, ee_year
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -584,6 +584,9 @@ def build():
     cur, changes = uk_pages(pages)
     us = us_pages(pages)
     vb = visa_bulletin.build(pages, page, intro, human, DATA)
+    g = ee_year.guide(json.loads((DATA / "ca-express-entry" / "draws.json").read_text(encoding="utf-8")), CAT, fmt, human)
+    if g and all(x['slug'] != g['slug'] for x in guides.GUIDES):
+        guides.GUIDES.insert(0, g)
     guides.build(pages, page, intro)
     salary.build(pages, page, intro, human, DATA)
     latest_change = changes[-1] if changes else None
