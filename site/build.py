@@ -103,7 +103,9 @@ def page(path, title, desc, body, current=""):
 <div><b>VisaTide</b>Public government immigration data, kept with its history. Not legal advice and not affiliated with any government.</div>
 <div><b>Data</b><ul><li><a href="/canada/express-entry/draws/">Express Entry draws</a></li><li><a href="/canada/express-entry/crs-calculator/">CRS calculator</a></li><li><a href="/canada/express-entry/clb-converter/">IELTS to CLB converter</a></li><li><a href="/uk/sponsor-register/">UK sponsor register</a></li><li><a href="/uk/skilled-worker-salary-calculator/">Skilled Worker salary calculator</a></li><li><a href="/us/visa-bulletin/">Visa Bulletin</a></li><li><a href="/us/uscis/monthly/">USCIS backlog</a></li></ul></div>
 <div><b>About</b><ul><li><a href="/about/">About the data</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/contact/">Contact</a></li></ul></div>
-</div></footer>
+</div>
+<div class="wrap" style="margin-top:18px;font-size:13px;opacity:.8">VisaTide is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom.</div>
+</footer>
 </body>
 </html>
 """
@@ -642,6 +644,8 @@ def build():
 
     privacy = intro("Privacy", "What VisaTide collects about visitors.")
     privacy += """<section><div class="wrap"><div class="prose">
+<h2>Who we are</h2>
+<p>VisaTide is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom. We are the controller of the personal data described on this page.</p>
 <p>VisaTide has no accounts and no forms. Our hosting provider keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
 <h2>Analytics</h2>
 <p>We use Google Tag Manager to load Google Analytics, which tells us which pages are read and how visitors find the site. Google may set cookies and process your IP address and device information to do this. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
@@ -656,10 +660,12 @@ def build():
     # ---- trust pages
     contact = intro("Contact", "How to reach the people behind VisaTide.", [("/", "VisaTide"), ("/contact/", "Contact")])
     contact += """<section><div class="wrap prose">
-<p>VisaTide is an independent site published by Sahir Gür (<a href="https://sahirgur.com/">sahirgur.com</a>). It is not affiliated with any government agency.</p>
+<p>VisaTide is an independent site published by ZAL Enterprise Ltd (Zync AI Labs) and edited by Sahir Gür (<a href="https://sahirgur.com/">sahirgur.com</a>). It is not affiliated with any government agency.</p>
 <h2>Email</h2><p><a href="mailto:info@sahirgur.com">info@sahirgur.com</a>. We read every message and usually reply within two working days.</p>
 <h2>Corrections</h2><p>If a number, rule or link on the site is wrong or out of date, please tell us the page address and what you found, with a link to the official source if you have one. We check every report against the source and fix confirmed errors, usually the same week.</p>
 <h2>What we cannot help with</h2><p>We cannot give advice on individual cases, file applications or contact agencies on your behalf. For that, please speak to a qualified professional.</p>
+<h2>Company details</h2>
+<p>VisaTide is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom.</p>
 </div></section>"""
     pages["/contact/"] = page("/contact/", "Contact | VisaTide", "How to contact VisaTide and report a correction.", contact)
     ed = intro("Editorial policy", "How VisaTide collects, checks and updates the information it publishes.", [("/", "VisaTide"), ("/editorial-policy/", "Editorial policy")])
