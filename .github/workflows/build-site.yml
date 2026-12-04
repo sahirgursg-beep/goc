@@ -31,6 +31,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Previous build (for IndexNow)
+        continue-on-error: true
+        run: git clone -q --depth 1 -b site "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/prev || mkdir -p /tmp/prev
       - name: Build
         run: python site/build.py
       - name: Publish to the site branch (Hostinger deploys it)
@@ -42,3 +45,6 @@ jobs:
           git add -A
           git commit -qm "Site build from ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+      - name: Notify IndexNow of changed pages
+        continue-on-error: true
+        run: sleep 90 && python tools/indexnow.py dist /tmp/prev https://visatide.com 1f5f8d967ef6a526e23db974be6a43ca
