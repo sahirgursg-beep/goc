@@ -275,9 +275,14 @@ m.addEventListener('click',function(){{lim+=100;go();}});go();}})();
 <h2>All {e(label)} draws</h2>
 <div class="tablewrap"><table><thead><tr><th class="num">#</th><th>Date</th><th>Round name</th><th class="num">Invitations</th><th class="num">CRS cut-off</th></tr></thead><tbody>{drows}</tbody></table></div>
 <p class="note">Source: Immigration, Refugees and Citizenship Canada, Express Entry rounds of invitations. Past cut-offs do not predict future ones.</p>
+<h2>Other Express Entry programs</h2><!--OTHERCATS-->
+<p><a href="/canada/express-entry/crs-calculator/">Calculate your CRS score</a> · <a href="/canada/express-entry/clb-converter/">Convert IELTS, CELPIP or TEF scores to CLB</a> · <a href="/guides/express-entry-{year}-draws-analysis/">Express Entry {year}: what the draws show</a></p>
 </div></section>"""
         pages[url] = page(url, f"Express Entry {label} draws: latest CRS {lastc['crs_cutoff']} | VisaTide",
                           f"All {len(ds)} Express Entry {label} draws with CRS cut-offs and invitations. Latest: #{lastc['id']} on {human(lastc['date'])}, CRS {lastc['crs_cutoff']}.", body, "ee")
+    for u in [u for u in pages if u.startswith("/canada/express-entry/draws/") and u != "/canada/express-entry/draws/"]:
+        others = " · ".join(l for l in cat_links if f'href="{u}"' not in l)
+        pages[u] = pages[u].replace("<!--OTHERCATS-->", f"<p>{others}</p>")
     crs.build(pages, page, intro, draws, human)
     clb.build(pages, page, intro, human)
     body = body_main.replace("<!--CATS-->", '<p class="note">Draw history by program: ' + " · ".join(cat_links) + "</p>")
@@ -547,10 +552,15 @@ def us_pages(pages):
 <tbody>{"".join(trs)}</tbody></table></div>
 <p class="note">Source: USCIS, Application Processing Data reported monthly to Congress under the Consolidated Appropriations Act, 2022. USCIS notes that pending counts can’t be derived from earlier months because of transfers and administrative closures, and that its averages can differ from the processing times shown elsewhere on uscis.gov.</p>
 </div></section>"""
+    overview = body
+    form_links = [(form_slug(x["form"], x["description"]), x["form"], short(x["description"])) for x in cur]
     for r in cur:
         hist = by[key(r)]
         ms = sorted(hist)
         sl = form_slug(r["form"], r["description"])
+        other = " · ".join(f'<a href="/us/uscis/{fs}/">{e(f)}{" (" + e(d) + ")" if d and d != f else ""}</a>' for fs, f, d in form_links if fs != sl)
+        rel = ('<p>Waiting on a green card? <a href="/us/visa-bulletin/">Check this month’s Visa Bulletin</a> to see whether your priority date is current.</p>'
+               if r["form"] in ("I-485", "I-130", "I-360") else "")
         sub = short(r["description"])
         name = f'{r["form"]} ({sub})' if sub != r["description"] else r["form"]
         rows_h = "".join(
@@ -580,12 +590,14 @@ def us_pages(pages):
 <h2>Every month we hold</h2>
 <div class="tablewrap"><table><thead><tr><th>Month</th><th class="num">Received</th><th class="num">Approved</th><th class="num">Denied</th><th class="num">Pending</th><th class="num">Avg. months</th></tr></thead><tbody>{rows_h}</tbody></table></div>
 <p class="note">Source: USCIS, Application Processing Data reported monthly to Congress. These are averages for cases decided in each month, not a prediction for any single case; individual cases can take much longer or shorter. Some months were never published at a findable address and are missing.</p>
+<h2>Other USCIS forms</h2><p>{other}</p>
+{rel}<p><a href="/guides/uscis-processing-times-explained/">How to read USCIS processing times</a> · <a href="/us/uscis/monthly/">All forms, month by month</a></p>
 </div></section>"""
         pages[f"/us/uscis/{sl}/"] = page(f"/us/uscis/{sl}/", f"{name} processing time: {r['avg_months']} months ({month_name(latest)}) | VisaTide",
             f"How long USCIS takes to decide {name}: {r['avg_months']} months on average in {month_name(latest)}, {fmt(r['pending'])} pending. Monthly history since {month_name(ms[0])}.", body, "us")
 
     pages["/us/uscis/monthly/"] = page("/us/uscis/monthly/", f"USCIS backlog and processing times by month ({month_name(latest)}) | VisaTide",
-        f"Monthly USCIS data for I-130, I-485, I-765, N-400 and more: received, approved, denied, pending and average processing time. Latest: {month_name(latest)}.", body, "us")
+        f"Monthly USCIS data for I-130, I-485, I-765, N-400 and more: received, approved, denied, pending and average processing time. Latest: {month_name(latest)}.", overview, "us")
     return {"latest": latest, "cur": cur}
 
 
