@@ -422,7 +422,21 @@ def uk_pages(pages):
 <section style="padding-top:0"><div class="wrap"><h2>Licences by route</h2>
 <p class="sub">An organisation can hold licences for several routes. Routes with fewer than 50 licences are left out.</p>{route_bars}
 <h3 style="margin-top:24px">Sponsors by route</h3><ul>{ux["routes_links"]}</ul>
-<p class="note">Source: Home Office, Register of licensed sponsors: workers (GOV.UK), published under the Open Government Licence v3.0.</p></div></section>{ux["search_js"]}"""
+<p class="note">Source: Home Office, Register of licensed sponsors: workers (GOV.UK), published under the Open Government Licence v3.0.</p></div></section>
+<section style="padding-top:0"><div class="wrap prose"><h2>About the UK visa sponsor list</h2>
+<h3>What is the UK sponsor list?</h3>
+<p>Its official name is the <b>register of licensed sponsors: workers</b>. The Home Office publishes it on GOV.UK and it lists every organisation licensed to sponsor people on the UK’s work routes, with its town, county, rating and the routes it can sponsor. VisaTide copies each new version, currently {cur['organisations']:,} organisations, and keeps the history so you can see who joins and leaves.</p>
+<h3>Is Tier 2 the same as the Skilled Worker visa?</h3>
+<p>Yes, in practice. The Skilled Worker visa replaced Tier 2 (General) in December 2020, and the register still lists some older licences under the Tier 2 names. To find companies that can sponsor the main work visa, look for the <a href="/uk/sponsor-register/route/skilled-worker/">Skilled Worker route</a>.</p>
+<h3>Does a company on the list have to sponsor me?</h3>
+<p>No. A licence means the employer <i>can</i> sponsor a worker, not that it will, and most licensed employers do not advertise it. The job also has to be eligible and pay at least the minimum salary: check an offer with the <a href="/uk/skilled-worker-salary-calculator/">Skilled Worker salary calculator</a>, and read <a href="/guides/find-a-uk-visa-sponsor/">how to find a UK visa sponsor and check a job offer</a>.</p>
+<h3>What do the A and B ratings mean?</h3>
+<p>Most sponsors are A-rated. A sponsor is downgraded to B when the Home Office finds compliance problems; it then works through an action plan and usually cannot assign new certificates of sponsorship until it is A-rated again. See the current <a href="/uk/sponsor-register/b-rated/">list of B-rated sponsors</a>.</p>
+<h3>Is there a list of Scale-up visa sponsors?</h3>
+<p>Yes. Companies that can sponsor the Scale-up visa appear on the same register under the Scale-up route: see <a href="/uk/sponsor-register/route/scale-up/">Scale-up visa sponsors</a>.</p>
+<h3>Where can I get the official file?</h3>
+<p>The Home Office publishes the register as a CSV file on <a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers" rel="noopener">GOV.UK</a>. It is a single large table with no search, which is why this page exists: search by name above, or browse <a href="/uk/sponsor-register/towns/">sponsors by town</a>.</p>
+</div></section>{ux["search_js"]}"""
     pages["/uk/sponsor-register/"] = page("/uk/sponsor-register/", f"UK Visa Sponsor List: search {cur['organisations']:,} licensed sponsors (Skilled Worker, Tier 2) | VisaTide",
         f"Search the UK visa sponsor list: {cur['organisations']:,} companies licensed to sponsor Skilled Worker (Tier 2) and other work visas, updated daily from the Home Office register, with sponsors by town and route.", body, "uk")
     return cur, changes
