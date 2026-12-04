@@ -5,7 +5,7 @@ Usage: python3 site/build.py   (from the repo root)
 """
 import csv, html, json, re, shutil, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-import uk_sponsors, crs, clb, visa_bulletin, guides, salary, ee_year
+import uk_sponsors, crs, clb, visa_bulletin, guides, salary, ee_year, seo
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -57,6 +57,7 @@ def human(d):
 
 
 PAGED = re.compile(r"/(page/)?\d+/$")  # page 2+ of long lists: crawled for links, kept out of the index
+DATASETS = {}  # path -> schema.org Dataset fields (filled in build())
 THIN = set()  # list pages kept for visitors but out of the index (filled by modules before page() is called)
 
 
@@ -86,7 +87,7 @@ def page(path, title, desc, body, current=""):
 <meta property="og:url" content="{SITE}{path}">
 <meta name="theme-color" content="#0B2545">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-<style>{CSS}</style>
+{seo.script(seo.graph(path, body, SITE, "VisaTide", "Public immigration data for the US, UK and Canada, kept with its history: Express Entry draws, the UK sponsor register, UK going rates, the Visa Bulletin and USCIS backlogs.", guides.GUIDES, guides.REVIEWED, DATASETS))}<style>{CSS}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1543873596510156" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -588,6 +589,53 @@ def us_pages(pages):
     return {"latest": latest, "cur": cur}
 
 
+def datasets():
+    """schema.org Dataset descriptions for the main data pages, dated from the data files themselves."""
+    def load(*p):
+        f = DATA.joinpath(*p)
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    draws = load("ca-express-entry", "draws.json") or []
+    dates = sorted(d["date"] for d in draws if d.get("date"))
+    spons = load("uk-sponsors", "state.json")
+    rates = load("uk-going-rates", "latest.json")
+    uscis = load("us-uscis-monthly", "state.json")
+    vb = sorted(f.stem for f in (DATA / "us-visa-bulletin").glob("*.json"))
+    DATASETS.update({
+        "/canada/express-entry/draws/": {
+            "name": "Express Entry rounds of invitations (all draws since 2015)",
+            "description": "Every Express Entry round of invitations published by Immigration, Refugees and Citizenship Canada: draw date, program or category, number of invitations, minimum CRS score, tie-breaking rule and the CRS score distribution of the pool.",
+            "sources": ["https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html"],
+            "license": seo.OGL_CA, "spatialCoverage": "Canada", "keywords": ["Express Entry", "CRS cut-off", "Canada immigration", "IRCC"],
+            "temporalCoverage": f"{dates[0]}/{dates[-1]}" if dates else "", "dateModified": dates[-1] if dates else "",
+            "variableMeasured": ["Invitations to apply", "Minimum CRS score"]},
+        "/uk/sponsor-register/": {
+            "name": "UK register of licensed sponsors: workers and temporary workers",
+            "description": "The Home Office register of organisations licensed to sponsor workers and temporary workers in the UK, with each sponsor's town, county, rating and visa routes, updated whenever the Home Office publishes a new list and kept with a history of additions and removals.",
+            "sources": ["https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"] + ([spons["source"]] if spons.get("source") else []),
+            "license": seo.OGL_UK, "spatialCoverage": "United Kingdom", "keywords": ["UK visa sponsors", "Skilled Worker", "licensed sponsors", "Home Office"],
+            "dateModified": spons.get("version", "")},
+        "/uk/going-rates/": {
+            "name": "UK Skilled Worker going rates by occupation code",
+            "description": "Going rates for Skilled Worker visa occupations from Appendix Skilled Occupations of the UK Immigration Rules (Table 1 and Table 1a), by SOC 2020 occupation code, with the general salary threshold used by the VisaTide salary calculator.",
+            "sources": [rates.get("source") or "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-occupations"],
+            "license": seo.OGL_UK, "spatialCoverage": "United Kingdom", "keywords": ["going rates", "Skilled Worker salary", "SOC 2020", "UK immigration"],
+            "dateModified": rates.get("updated", ""), "variableMeasured": ["Going rate (GBP per year)"]},
+        "/us/visa-bulletin/": {
+            "name": "U.S. Visa Bulletin final action and filing dates",
+            "description": "Monthly final action dates and dates for filing from the U.S. Department of State Visa Bulletin for family- and employment-based green card categories, by chargeability country, kept month by month.",
+            "sources": ["https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"],
+            "spatialCoverage": "United States", "keywords": ["Visa Bulletin", "priority date", "green card", "final action date"],
+            "dateModified": (vb[-1] + "-01") if vb else ""},
+        "/us/uscis/monthly/": {
+            "name": "USCIS monthly pending, received and completed cases by form",
+            "description": "USCIS monthly statistics on applications and petitions received, completed and pending, by form type, collected from the USCIS immigration and citizenship data releases.",
+            "sources": ["https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data"],
+            "spatialCoverage": "United States", "keywords": ["USCIS backlog", "pending cases", "I-485", "I-130"],
+            "temporalCoverage": (uscis["months"][0] + "/" + uscis["latest"]) if uscis.get("months") else "",
+            "dateModified": (uscis["latest"] + "-01") if uscis.get("latest") else ""},
+    })
+
+
 def build():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -595,6 +643,7 @@ def build():
     shutil.copytree(SRC / "assets", DIST / "assets")
     for f in (SRC / "static").glob("*"):
         shutil.copy(f, DIST / f.name)
+    datasets()
     pages = {}
     last, inv_year, year = ee_pages(pages)
     cur, changes = uk_pages(pages)
