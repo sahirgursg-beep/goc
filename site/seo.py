@@ -75,6 +75,8 @@ def graph(path, body, site, site_name, site_desc, guides=None, reviewed=None, da
                 ds[k] = d[k]
         if d.get("sources"):
             ds["isBasedOn"] = d["sources"]
+        if d.get("download"):
+            ds["distribution"] = [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": site + d["download"]}]
         nodes.append(ds)
     return nodes
 

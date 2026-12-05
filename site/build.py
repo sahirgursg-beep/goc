@@ -5,7 +5,7 @@ Usage: python3 site/build.py   (from the repo root)
 """
 import csv, html, json, re, shutil, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-import uk_sponsors, crs, clb, visa_bulletin, guides, salary, ee_year, seo
+import uk_sponsors, crs, clb, visa_bulletin, guides, salary, ee_year, seo, opendata
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -103,7 +103,7 @@ def page(path, title, desc, body, current=""):
 <footer class="foot"><div class="wrap">
 <div><b>VisaTide</b>Public government immigration data, kept with its history. Not legal advice and not affiliated with any government.</div>
 <div><b>Data</b><ul><li><a href="/canada/express-entry/draws/">Express Entry draws</a></li><li><a href="/canada/express-entry/crs-calculator/">CRS calculator</a></li><li><a href="/canada/express-entry/clb-converter/">IELTS to CLB converter</a></li><li><a href="/uk/sponsor-register/">UK sponsor register</a></li><li><a href="/uk/skilled-worker-salary-calculator/">Skilled Worker salary calculator</a></li><li><a href="/us/visa-bulletin/">Visa Bulletin</a></li><li><a href="/us/uscis/monthly/">USCIS backlog</a></li></ul></div>
-<div><b>About</b><ul><li><a href="/about/">About the data</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><b>About</b><ul><li><a href="/about/">About the data</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/open-data/">Open data</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 </div>
 <div class="wrap" style="margin-top:18px;font-size:13px;opacity:.8">VisaTide is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom.</div>
 </footer>
@@ -656,6 +656,10 @@ def build():
     for f in (SRC / "static").glob("*"):
         shutil.copy(f, DIST / f.name)
     datasets()
+    _counts = opendata.write(DIST, json.loads((DATA / "ca-express-entry" / "draws.json").read_text(encoding="utf-8")),
+                             json.loads((DATA / "uk-going-rates" / "latest.json").read_text(encoding="utf-8")))
+    DATASETS["/canada/express-entry/draws/"]["download"] = "/data/express-entry-draws.csv"
+    DATASETS["/uk/going-rates/"]["download"] = "/data/uk-going-rates.csv"
     pages = {}
     last, inv_year, year = ee_pages(pages)
     cur, changes = uk_pages(pages)
@@ -715,6 +719,9 @@ def build():
 <h2>Corrections</h2>
 <p>If you spot an error, email <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
 </div></div></section>"""
+    pages["/open-data/"] = page("/open-data/", "Open data: Express Entry draws and UK going rates as CSV | VisaTide",
+                                "Download every Express Entry draw since 2015 and the UK Skilled Worker going rates table as free CSV files, with sources and licences.",
+                                opendata.page_body(intro, _counts, e), "about")
     pages["/about/"] = page("/about/", "About the data | VisaTide", "Sources, collection method and limits of VisaTide's immigration data.", about, "about")
 
     privacy = intro("Privacy", "What VisaTide collects about visitors.")
