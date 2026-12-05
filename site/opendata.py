@@ -69,6 +69,8 @@ def page_body(intro, counts, e):
     body = intro("Open data", "VisaTide's immigration datasets as plain CSV files, free to download and reuse with attribution to the official source.",
                  [("/", "VisaTide"), ("/open-data/", "Open data")])
     body += f"""<section><div class="wrap prose">{cards}
+<h2>On GitHub</h2>
+<p>The same files, with column types in a Frictionless <code>datapackage.json</code> and a daily commit history that records every change: <a href="https://github.com/sahirgursg-beep/visatide-open-data">github.com/sahirgursg-beep/visatide-open-data</a>.</p>
 <h2>How to cite</h2>
 <p>Please credit the official source named above. If VisaTide's compilation saved you time, a link to <a href="https://visatide.com/">visatide.com</a> is appreciated.</p>
 <p class="note">The files are rebuilt automatically from the official publications. Check the original source before relying on a figure for an application.</p>
