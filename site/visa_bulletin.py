@@ -51,6 +51,9 @@ def chart(cur, prev, part, kind, human):
     return f'<div class="tablewrap"><table><thead>{head}</thead><tbody>{body}</tbody></table></div>'
 
 
+GUIDE_LINKS = {"F3": ' · <a href="/guides/f3-visa-married-children-of-us-citizens/">F-3 visa explained</a>'}
+
+
 def build(pages, page, intro, human, data_dir):
     files = sorted((data_dir / "us-visa-bulletin").glob("*.json"))
     if not files:
@@ -172,7 +175,7 @@ f.addEventListener('input',go);f.addEventListener('change',go);go();}})();</scri
         b = intro(f"{SHORT[k]} Visa Bulletin: {mname}", f"{e(NAMES[k])}. Final action dates and dates for filing by country.",
                   [("/", "VisaTide"), (BASE + "/", "Visa Bulletin"), (kurl, SHORT[k])])
         b += f"""<section><div class="wrap"><div class="tablewrap"><table><thead><tr><th>Country of chargeability</th><th class="num">Final action</th><th class="num">Dates for filing</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="sub" style="margin-top:12px">Choose a country for its history and what the dates mean. <a href="/guides/how-to-read-the-visa-bulletin/">How to read the Visa Bulletin</a></p>
+<p class="sub" style="margin-top:12px">Choose a country for its history and what the dates mean. <a href="/guides/how-to-read-the-visa-bulletin/">How to read the Visa Bulletin</a>{GUIDE_LINKS.get(k, "")}</p>
 <p class="note">Source: U.S. Department of State, <a href="{SOURCE}" rel="noopener">Visa Bulletin</a>, {mname}.</p></div></section>"""
         pages[kurl] = page(kurl, f"{SHORT[k]} Visa Bulletin {mname}: final action and filing dates by country | VisaTide",
                            f"{SHORT[k]} ({NAMES[k].split(': ', 1)[-1]}) in the {mname} Visa Bulletin: final action dates and dates for filing for India, China, Mexico, the Philippines and all other countries.", b, "vb")

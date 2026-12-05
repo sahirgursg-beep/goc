@@ -34,6 +34,41 @@ GUIDES = [
                     ("USCIS: Adjustment of Status Filing Charts", "https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin")],
     },
     {
+        "slug": "f3-visa-married-children-of-us-citizens",
+        "title": "F-3 visa: green cards for married sons and daughters of U.S. citizens",
+        "short": "The F-3 visa",
+        "desc": "Who qualifies for the F-3 family preference category, how many visas exist each year, why the wait is so long, what happens on marriage or divorce, and how to track your priority date.",
+        "tool": ("/us/visa-bulletin/f3/", "See this month’s F-3 dates"),
+        "body": """
+<p>F-3 is the family preference category for a <b>married son or daughter of a U.S. citizen</b>. The citizen parent files a petition, and the married child can bring a spouse and unmarried children under 21 along on the same case. It leads to a green card, not a temporary visa, but the wait is measured in years because the number of visas is capped.</p>
+<h2>Who qualifies</h2>
+<ul><li><b>The petitioner</b> is a U.S. citizen parent. A green card holder cannot use this category: lawful permanent residents can only petition for unmarried children.</li>
+<li><b>The beneficiary</b> is that parent’s son or daughter who is married. Stepchildren and adopted children qualify only if the relationship meets the immigration law’s definition of “child”.</li>
+<li><b>Family members:</b> the beneficiary’s spouse and unmarried children under 21 get the same status and place in line as derivatives. They do not need petitions of their own.</li></ul>
+<h2>How many visas there are</h2>
+<p>The law sets aside 23,400 F-3 visas a year, plus any numbers not used by the F-1 and F-2 categories. That cap covers principals and their family members together. On top of it, no single country may receive more than 7% of all family and employment preference visas in a year. That is why applicants born in Mexico and the Philippines have much older cut-off dates than everyone else.</p>
+<h2>The steps</h2>
+<ol><li><b>Form I-130.</b> The citizen parent files it with USCIS. The date USCIS receives it becomes the <b>priority date</b>, your place in line.</li>
+<li><b>Wait for the priority date to become current.</b> Each month the Visa Bulletin publishes an F-3 cut-off date for each chargeability country. Your case moves forward only when your priority date is earlier than that date.</li>
+<li><b>National Visa Center and consulate.</b> Most F-3 applicants live abroad. The case moves to the National Visa Center, which collects fees, the DS-260 application and civil documents, then schedules an interview at a U.S. embassy or consulate.</li>
+<li><b>Affidavit of support.</b> The parent files Form I-864 promising to support the family. If the parent’s income is too low, a joint sponsor can add one.</li>
+<li><b>Adjustment of status.</b> A beneficiary already living in the U.S. in lawful status may be able to file Form I-485 instead, once the date is current under the chart USCIS allows that month.</li></ol>
+<h2>When the category changes</h2>
+<ul><li><b>An F-1 beneficiary who marries</b> moves automatically to F-3 and keeps the original priority date.</li>
+<li><b>An F-3 beneficiary whose marriage legally ends</b> moves back to F-1 if over 21, again keeping the priority date. F-1 dates are usually several years more advanced, so this can shorten the wait.</li>
+<li><b>If the parent was a green card holder</b> when the child married, the F-2B petition does not convert: a permanent resident cannot sponsor a married child. A parent who later naturalizes must file a new petition.</li></ul>
+<h2>Children who turn 21</h2>
+<p>A derivative child must still be under 21 when the family immigrates. The Child Status Protection Act can freeze a child’s age for the time the petition was pending, but in a category with a decade-long wait many children age out. Ask an immigration attorney early if a child is close to 21.</p>
+<h2>How to track your place in line</h2>
+<p>Find your priority date on the I-130 receipt notice, then compare it with the F-3 date for your country of birth in the current Visa Bulletin. Our <a href="/us/visa-bulletin/f3/">F-3 page</a> shows this month’s final action and filing dates for every chargeability area and keeps the monthly history, so you can see how fast the line moves.</p>
+""",
+        "sources": [("U.S. Department of State: Visa Bulletin for July 2026 (statutory numbers)", "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-july-2026.html"),
+                    ("Foreign Affairs Manual 9 FAM 503.4: family-sponsored preferences", "https://fam.state.gov/fam/09FAM/09FAM050304.html"),
+                    ("8 CFR 204.2(i): automatic conversion of preference classification", "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-204/subpart-A/section-204.2"),
+                    ("USCIS: Form I-130, Petition for Alien Relative", "https://www.uscis.gov/i-130"),
+                    ("USCIS: Form I-864, Affidavit of Support", "https://www.uscis.gov/i-864")],
+    },
+    {
         "slug": "uk-sponsor-register-explained",
         "title": "The UK register of licensed sponsors explained: ratings, routes and removals",
         "short": "UK sponsor register explained",
