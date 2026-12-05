@@ -23,6 +23,7 @@ ORG = {
 EDITOR = {"@type": "Person", "@id": "https://sahirgur.com/#person", "name": "Sahir Gür", "url": "https://sahirgur.com/"}
 OGL_UK = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 OGL_CA = "https://open.canada.ca/en/open-government-licence-canada"
+PD_US = "https://www.usa.gov/government-copyright"  # U.S. federal government works are in the public domain
 
 CRUMBS = re.compile(r'<div class="crumbs">(.*?)</div>', re.S)
 LINK = re.compile(r'<a href="([^"]+)">(.*?)</a>', re.S)
