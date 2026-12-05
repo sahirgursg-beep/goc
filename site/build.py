@@ -636,13 +636,13 @@ def datasets():
             "name": "U.S. Visa Bulletin final action and filing dates",
             "description": "Monthly final action dates and dates for filing from the U.S. Department of State Visa Bulletin for family- and employment-based green card categories, by chargeability country, kept month by month.",
             "sources": ["https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"],
-            "spatialCoverage": "United States", "keywords": ["Visa Bulletin", "priority date", "green card", "final action date"],
+            "license": seo.PD_US, "spatialCoverage": "United States", "keywords": ["Visa Bulletin", "priority date", "green card", "final action date"],
             "dateModified": (vb[-1] + "-01") if vb else ""},
         "/us/uscis/monthly/": {
             "name": "USCIS monthly pending, received and completed cases by form",
             "description": "USCIS monthly statistics on applications and petitions received, completed and pending, by form type, collected from the USCIS immigration and citizenship data releases.",
             "sources": ["https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data"],
-            "spatialCoverage": "United States", "keywords": ["USCIS backlog", "pending cases", "I-485", "I-130"],
+            "license": seo.PD_US, "spatialCoverage": "United States", "keywords": ["USCIS backlog", "pending cases", "I-485", "I-130"],
             "temporalCoverage": (uscis["months"][0] + "/" + uscis["latest"]) if uscis.get("months") else "",
             "dateModified": (uscis["latest"] + "-01") if uscis.get("latest") else ""},
     })
