@@ -18,3 +18,7 @@ RewriteRule ^(.*[^/])$ /$1/ [L,R=301]
   ExpiresByType application/json "access plus 1 hour"
   ExpiresByType image/svg+xml "access plus 30 days"
 </IfModule>
+
+# Open data downloads
+AddType text/csv .csv
+AddCharset utf-8 .csv
