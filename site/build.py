@@ -205,6 +205,7 @@ def ee_pages(pages):
 <div class="card"><div class="k">Invitations in {year} so far</div><div class="v">{fmt(inv_year)}</div><div class="n">across {len(this_year)} draws</div></div>
 </div>
 <p style="margin:20px 0 0"><a class="btnlink" href="/canada/express-entry/crs-calculator/">Calculate your CRS score with the November 2026 rules</a></p>
+<p style="margin:10px 0 0"><a href="/guides/express-entry-category-based-draws/">How category-based draws work, and the 2026 categories</a></p>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
 <h2>Cut-off scores over the last two years</h2>

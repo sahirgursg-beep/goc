@@ -51,7 +51,10 @@ def chart(cur, prev, part, kind, human):
     return f'<div class="tablewrap"><table><thead>{head}</thead><tbody>{body}</tbody></table></div>'
 
 
-GUIDE_LINKS = {"F3": ' · <a href="/guides/f3-visa-married-children-of-us-citizens/">F-3 visa explained</a>'}
+GUIDE_LINKS = {"F3": ' · <a href="/guides/f3-visa-married-children-of-us-citizens/">F-3 visa explained</a>',
+               "F4": ' · <a href="/guides/f4-visa-siblings-of-us-citizens/">F-4 visa explained</a>',
+               "EB2": ' · <a href="/guides/eb2-eb3-india-china-backlog/">EB-2 and EB-3 backlogs explained</a>',
+               "EB3": ' · <a href="/guides/eb2-eb3-india-china-backlog/">EB-2 and EB-3 backlogs explained</a>'}
 
 
 def build(pages, page, intro, human, data_dir):

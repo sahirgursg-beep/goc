@@ -1,7 +1,85 @@
-"""Explainer guides: /guides/ and /guides/<slug>/."""
-from html import escape as e
+"""Explainer guides: /guides/ and /guides/<slug>/.
 
-REVIEWED = "2026-12-02"
+A guide body may hold placeholders filled from the site's own data at build time, so the numbers in
+a guide always match the data pages:
+  <!--VB:F4-->        current Visa Bulletin dates (final action and filing) for the listed categories
+  <!--VB:EB2,EB3-->
+  <!--EE:2026-->      Express Entry draws of that year, by category
+"""
+import csv
+import json
+import re
+import statistics
+from datetime import datetime
+from html import escape as e
+from pathlib import Path
+
+REVIEWED = "2026-12-07"
+DATA = Path(__file__).resolve().parent.parent / "data"
+CNAMES = [("all", "All chargeability areas"), ("china", "China (mainland born)"), ("india", "India"),
+          ("mexico", "Mexico"), ("philippines", "Philippines")]
+EE_NAMES = {"general": "All programs", "cec": "Canadian Experience Class", "pnp": "Provincial Nominee Program",
+            "french": "French proficiency", "healthcare": "Healthcare and social services", "trades": "Trades",
+            "stem": "STEM", "transport": "Transport", "senior-managers": "Senior managers",
+            "physicians": "Physicians with Canadian experience", "military": "Military recruits",
+            "researchers": "Researchers", "education": "Education", "agriculture": "Agriculture", "fsw": "Federal Skilled Worker"}
+
+
+def _d(v):
+    if v in ("C", "U") or not v:
+        return {"C": "Current", "U": "Unavailable"}.get(v, "–")
+    try:
+        return datetime.strptime(v, "%Y-%m-%d").strftime("%-d %b %Y")
+    except ValueError:
+        return e(v)
+
+
+def _vb_table(cats):
+    files = sorted((DATA / "us-visa-bulletin").glob("*.json"))
+    if not files:
+        return ""
+    doc = json.loads(files[-1].read_text())
+    month = datetime.strptime(doc["month"], "%Y-%m").strftime("%B %Y")
+    head = "".join(f"<th>{e(c)}</th>" for c in cats)
+    out = []
+    for chart, label in (("final_action", "Final action dates"), ("filing", "Dates for filing")):
+        rows = ""
+        for key, name in CNAMES:
+            cells = ""
+            for c in cats:
+                grp = "family" if c.startswith("F") else "employment"
+                cells += f'<td class="num">{_d(doc[chart][grp].get(c, {}).get(key))}</td>'
+            rows += f"<tr><td>{e(name)}</td>{cells}</tr>"
+        out.append(f'<h3>{label}, {month} Visa Bulletin</h3><div class="tablewrap"><table><thead><tr><th>Chargeability</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+    return "".join(out) + '<p class="note">Updated automatically from the latest Visa Bulletin on VisaTide.</p>'
+
+
+def _ee_table(year):
+    path = DATA / "ca-express-entry" / "draws.csv"
+    if not path.exists():
+        return ""
+    rows = [r for r in csv.DictReader(path.open()) if r["date"].startswith(year) and r["crs_cutoff"]]
+    by = {}
+    for r in rows:
+        by.setdefault(r["category"], []).append(r)
+    order = sorted(by.items(), key=lambda kv: -sum(int(x["invitations"] or 0) for x in kv[1]))
+    body = ""
+    for cat, rs in order:
+        crs = [int(x["crs_cutoff"]) for x in rs]
+        inv = sum(int(x["invitations"] or 0) for x in rs)
+        last = max(x["date"] for x in rs)
+        body += (f'<tr><td>{e(EE_NAMES.get(cat, cat))}</td><td class="num">{len(rs)}</td><td class="num">{inv:,}</td>'
+                 f'<td class="num">{min(crs)}</td><td class="num">{int(statistics.median(crs))}</td><td class="num">{max(crs)}</td><td class="num">{_d(last)}</td></tr>')
+    total = sum(int(x["invitations"] or 0) for x in rows)
+    return (f'<div class="tablewrap"><table><thead><tr><th>Draw type</th><th>Draws</th><th>Invitations</th><th>Lowest CRS</th>'
+            f'<th>Median CRS</th><th>Highest CRS</th><th>Latest draw</th></tr></thead><tbody>{body}</tbody></table></div>'
+            f'<p class="note">{len(rows)} draws and {total:,} invitations in {year} up to {_d(max(r["date"] for r in rows))}, '
+            f'from IRCC’s rounds of invitations. Updated automatically.</p>')
+
+
+def fill(body):
+    body = re.sub(r"<!--VB:([A-Z0-9,]+)-->", lambda m: _vb_table(m.group(1).split(",")), body)
+    return re.sub(r"<!--EE:(\d{4})-->", lambda m: _ee_table(m.group(1)), body)
 
 GUIDES = [
     {
@@ -165,6 +243,184 @@ GUIDES = [
                     ("USCIS: More information about processing times", "https://egov.uscis.gov/processing-times/more-info"),
                     ("USCIS: Immigration and citizenship data", "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data")],
     },
+    {
+        "slug": "f4-visa-siblings-of-us-citizens",
+        "title": "F-4 visa: green cards for brothers and sisters of U.S. citizens",
+        "short": "The F-4 visa",
+        "desc": "Who can sponsor a brother or sister, how the F-4 annual limit and per-country cap work, current F-4 cut-off dates by country, the steps from I-130 to interview, and what happens to spouses and children.",
+        "tool": ("/us/visa-bulletin/f4/", "See this month’s F-4 dates"),
+        "body": """
+<p>F-4 is the family preference category for <b>brothers and sisters of adult U.S. citizens</b>. It leads to a green card, and the sibling’s spouse and unmarried children under 21 can come on the same case. It is also the slowest family category: for most countries the line is well over a decade long, and for some it is more than twenty years.</p>
+<h2>Who can sponsor and who qualifies</h2>
+<ul><li><b>The petitioner</b> must be a U.S. citizen aged 21 or older. Green card holders cannot sponsor siblings at all.</li>
+<li><b>The beneficiary</b> must be the citizen’s brother or sister, which in immigration law means you both qualified as the “child” of at least one common parent. Full siblings qualify; half-siblings qualify through the shared parent; step-siblings qualify only if the step-relationship was created before each of you turned 18. Adoption has its own rules, and siblings related only through adoption may not qualify.</li>
+<li><b>Derivatives:</b> the beneficiary’s spouse and unmarried children under 21 share the same priority date and do not need their own petitions.</li></ul>
+<h2>How many visas there are</h2>
+<p>The law allows 65,000 F-4 visas a year, plus any numbers left unused by the higher family categories (F-1 to F-3). Spouses and children count against the same total. No single country may receive more than 7% of all family and employment preference visas in a year, so countries with heavy demand get their own, older cut-off dates. In recent years India, Mexico and the Philippines have had separate F-4 dates.</p>
+<h2>Where the line stands now</h2>
+<p>A case can be approved when the beneficiary’s priority date is earlier than the final action date for their country of chargeability (normally the country of birth). The dates for filing let you start the National Visa Center paperwork, or an I-485 if USCIS accepts that chart this month.</p>
+<!--VB:F4-->
+<p>Read the dates as “now serving”: someone whose I-130 was filed on the cut-off date has been waiting since then. For applicants charged to Mexico, that is more than two decades.</p>
+<h2>The steps</h2>
+<ol><li><b>Form I-130.</b> The citizen files it with USCIS with proof of citizenship and of the shared parent, usually both birth certificates. The date USCIS receives it is the priority date.</li>
+<li><b>Approval and wait.</b> USCIS approval does not move the case forward by itself. It waits at the National Visa Center until the priority date is close to current.</li>
+<li><b>National Visa Center.</b> When the dates for filing reach the priority date, NVC invites the family to pay fees and submit the DS-260 for each person and the civil documents.</li>
+<li><b>Affidavit of support.</b> The citizen sibling files Form I-864. If their income is below 125% of the poverty guidelines for the household size, a joint sponsor can add one.</li>
+<li><b>Interview.</b> When the final action date is reached, the embassy or consulate schedules the interview. Beneficiaries living in the U.S. in lawful status may instead be able to file Form I-485.</li></ol>
+<h2>Common questions</h2>
+<p><b>What if the sibling gets married or divorced?</b> F-4 does not depend on marital status, so marriage or divorce does not change the category. A new spouse can be added as a derivative if the marriage takes place before the beneficiary immigrates.</p>
+<p><b>What happens to children who turn 21?</b> Derivative children must be under 21 when they immigrate. The Child Status Protection Act lets a child subtract the time the I-130 was pending at USCIS, but with a wait this long most children who are teenagers at filing will age out. In 2014 the Supreme Court held (Scialabba v. Cuellar de Osorio) that an aged-out F-4 derivative generally cannot carry the original priority date into a new category, so plan for this early.</p>
+<p><b>What if the citizen sibling dies?</b> An approved petition is normally revoked when the petitioner dies, but the beneficiary can ask for humanitarian reinstatement, or may be protected under section 204(l) if they were living in the U.S. at the time. Speak to an immigration attorney if this happens.</p>
+<p><b>Can the wait be shortened?</b> Not inside F-4. Some families find a faster route through another category, for example employment-based immigration, or a U.S. citizen child over 21 filing for the parent as an immediate relative.</p>
+<h2>How to track the case</h2>
+<p>Keep the I-797 notices, check the priority date against the F-4 row for the country of chargeability each month, and watch the monthly history on our <a href="/us/visa-bulletin/f4/">F-4 page</a> to see how fast the date moves. Keep the mailing address with USCIS and NVC current: missed NVC letters are a common reason for delays.</p>
+""",
+        "sources": [("U.S. Department of State: Visa Bulletin", "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"),
+                    ("USCIS: Bringing siblings to live in the United States as permanent residents", "https://www.uscis.gov/family/family-of-us-citizens/bringing-siblings-to-live-in-the-united-states-as-permanent-residents"),
+                    ("Foreign Affairs Manual 9 FAM 502.1-1: definition of sibling", "https://fam.state.gov/fam/09FAM/09FAM050201.html"),
+                    ("USCIS: Form I-130, Petition for Alien Relative", "https://www.uscis.gov/i-130"),
+                    ("USCIS: Child Status Protection Act", "https://www.uscis.gov/green-card/green-card-processes-and-procedures/child-status-protection-act-cspa")],
+    },
+    {
+        "slug": "eb2-eb3-india-china-backlog",
+        "title": "EB-2 and EB-3 backlogs for India and China explained",
+        "short": "EB-2 and EB-3 backlogs",
+        "desc": "Why employment-based green cards for people born in India and China take so long, how the 7% per-country cap and annual limits work, the current EB-2 and EB-3 cut-off dates, and the rules that protect you while you wait.",
+        "tool": ("/us/visa-bulletin/eb2/", "See this month’s EB-2 dates"),
+        "body": """
+<p>EB-2 (advanced degree or exceptional ability) and EB-3 (skilled workers, professionals and other workers) are the two largest employment-based green card categories. For most of the world the wait is a few years. For people born in India it is more than a decade, and for people born in China it is several years longer than for everyone else. The reason is not processing speed but arithmetic: a fixed number of visas, a per-country cap, and very high demand.</p>
+<h2>The numbers behind the line</h2>
+<ul><li>Employment-based immigration is capped at about <b>140,000 visas a year</b>, plus any unused family numbers from the year before.</li>
+<li><b>EB-2 and EB-3 each get 28.6%</b> of that total, roughly 40,000 visas each. Within EB-3, at most 10,000 go to “other workers” (jobs needing less than two years of training).</li>
+<li>Spouses and children use visas from the same total, so one principal applicant often uses two to four visas.</li>
+<li>No country may receive more than <b>7% of all family and employment preference visas</b> in a year. Because India and China account for a large share of employment demand, they hit that cap and get their own, older dates.</li></ul>
+<h2>Where the line stands now</h2>
+<!--VB:EB2,EB3-->
+<p>Compare your priority date (usually the date the PERM labor certification was filed) with the final action date in the row for your country of birth. Your citizenship does not matter; your birthplace does, with a few exceptions such as cross-chargeability to a spouse’s country of birth.</p>
+<h2>Why the dates can move backwards</h2>
+<p>The State Department sets the dates so that the year’s visas are used but not exceeded. When more applicants than expected become current, the date retrogresses, sometimes by years. This happens most often near the end of the fiscal year (July to September). Numbers left unused by EB-1 can fall down to EB-2, and unused EB-2 numbers to EB-3, which is why the dates sometimes jump forward in the autumn.</p>
+<h2>Rules that protect you while you wait</h2>
+<ul><li><b>Keeping your priority date.</b> Once an I-140 is approved, the priority date generally stays with you even if you change employers, unless the approval is revoked for fraud or error. A new employer files a new PERM and I-140 but you keep the earlier date.</li>
+<li><b>Moving between EB-2 and EB-3.</b> When EB-3 dates are ahead of EB-2 for your country, an employer can file a second I-140 in EB-3 (often called a “downgrade”), and when your job qualifies for EB-2 later, an “upgrade” works the other way. You keep the earliest priority date.</li>
+<li><b>H-1B beyond six years.</b> Under AC21, an H-1B worker with an approved I-140 who cannot file for adjustment because of the per-country cap can extend H-1B status in three-year steps until the green card is decided.</li>
+<li><b>Job portability after I-485.</b> If your I-485 has been pending for 180 days or more, you can usually move to a same or similar job and keep the case, using Form I-485 Supplement J.</li>
+<li><b>Children.</b> The Child Status Protection Act can reduce a child’s age by the time the I-140 was pending, but in a long backlog children can still age out. Check this early with an attorney.</li></ul>
+<h2>Filing early with the dates for filing chart</h2>
+<p>If you are in the United States, USCIS sometimes lets you file Form I-485 when your priority date is earlier than the date for filing, even though it cannot be approved until the final action date is reached. Filing gives you a work permit and travel document and starts the 180-day clock for job portability. USCIS announces each month which chart it accepts.</p>
+<h2>How to plan around the backlog</h2>
+<p>Track the final action date for your country and category each month on our <a href="/us/visa-bulletin/eb2/">EB-2</a> and <a href="/us/visa-bulletin/eb3/">EB-3</a> pages, and look at the history to see how many months the date moves in a typical year. If you qualify for EB-1 (extraordinary ability, outstanding researchers, multinational managers), that category usually moves much faster for India and China and is worth discussing with an attorney.</p>
+""",
+        "sources": [("U.S. Department of State: Visa Bulletin", "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"),
+                    ("INA section 203(b): employment-based preference allocation (8 U.S.C. 1153)", "https://www.law.cornell.edu/uscode/text/8/1153"),
+                    ("INA section 202(a)(2): per-country limit (8 U.S.C. 1152)", "https://www.law.cornell.edu/uscode/text/8/1152"),
+                    ("USCIS: Adjustment of Status Filing Charts", "https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin"),
+                    ("USCIS Policy Manual: job portability (Supplement J)", "https://www.uscis.gov/policy-manual/volume-7-part-e-chapter-5")],
+    },
+    {
+        "slug": "h1b-weighted-selection-lottery",
+        "title": "H-1B weighted selection: how the wage-based lottery works",
+        "short": "H-1B weighted selection",
+        "desc": "How the H-1B cap registration works since the 2025 final rule: entries by wage level, the 85,000 cap and master’s round, registration dates and fees, the $100,000 fee for some petitions, and what to prepare for the next season.",
+        "tool": ("/us/uscis/monthly/", "See USCIS processing data"),
+        "body": """
+<p>Every year more people are registered for an H-1B than the law allows. Until 2026 USCIS picked registrations at random. A Department of Homeland Security final rule published on 29 December 2025 replaced the pure lottery with a <b>weighted selection</b>: everyone still has a chance, but jobs at higher wage levels are entered more times.</p>
+<h2>The cap</h2>
+<p>The H-1B cap is <b>65,000 visas a year</b>, plus <b>20,000</b> more for people with a U.S. master’s degree or higher. USCIS first selects for the regular cap from everyone, then runs a second round for the advanced degree exemption among master’s holders not already picked. Employers that are exempt from the cap, such as universities, their affiliated nonprofits and nonprofit or government research organisations, do not take part.</p>
+<h2>How the weighting works</h2>
+<p>The employer states in the registration which Department of Labor wage level the offered salary reaches for the occupation and work location. The level decides how many times the person is entered into the selection pool:</p>
+<div class="tablewrap"><table><thead><tr><th>Wage level of the offered salary</th><th class="num">Entries in the pool</th><th>Typical role</th></tr></thead><tbody>
+<tr><td>Level IV</td><td class="num">4</td><td>Fully competent, senior or specialist role</td></tr>
+<tr><td>Level III</td><td class="num">3</td><td>Experienced role</td></tr>
+<tr><td>Level II</td><td class="num">2</td><td>Qualified, some experience</td></tr>
+<tr><td>Level I</td><td class="num">1</td><td>Entry level</td></tr></tbody></table></div>
+<p>So a Level IV registration is four times as likely to be picked as a Level I registration. Selection is still by <b>unique beneficiary</b>: several employers registering the same person do not multiply that person’s chances, and when the person is picked all of their registrations are selected together. Where the registrations show different wage levels, the rule weights the person at the lowest of them.</p>
+<h2>The season in practice</h2>
+<p>For the FY 2027 cap the registration period ran from 4 to 19 March 2026, with a <b>$215 registration fee</b> per beneficiary, and USCIS notified selected registrants by 31 March. Petitions could be filed from 1 April for jobs starting on 1 October. USCIS usually announces the next season’s dates in January or February; until it does, plan around a registration window in early to mid-March 2027 for FY 2028.</p>
+<p>The wage level in the registration must match the petition that follows. If the later Labor Condition Application or petition shows a lower wage level than the registration, USCIS can deny or revoke the petition.</p>
+<h2>The $100,000 payment</h2>
+<p>A presidential proclamation of 19 September 2025 requires an additional <b>$100,000 payment</b> for certain new H-1B petitions. USCIS guidance applies it mainly to petitions for workers who are outside the United States and will get the visa at a consulate. People already in the U.S. who change status, for example from F-1 student status, extensions and most amendments generally do not trigger it. Check the current USCIS guidance before filing, because exceptions and litigation can change who pays.</p>
+<h2>What employers and candidates can prepare</h2>
+<ol><li>Find the correct SOC occupation code and work location, then check the offered salary against the Department of Labor’s OFLC wage levels for that area.</li>
+<li>Decide whether the role genuinely sits at a higher level; an inflated level that the petition cannot support is a risk.</li>
+<li>For F-1 students, confirm that a change of status will be possible and that cap-gap protection applies.</li>
+<li>Keep the role, location and salary consistent from registration to petition.</li></ol>
+<h2>What it means for your chances</h2>
+<p>Exact odds depend on how many registrations come in at each level, which USCIS publishes only after the season. In general, Level I registrations now have lower odds than under the old lottery and Level III and IV registrations higher odds, while master’s holders still get the extra chance in the second round.</p>
+""",
+        "sources": [("Federal Register, 29 Dec 2025: Weighted Selection Process for Registrants and Petitioners Seeking To File Cap-Subject H-1B Petitions (final rule)", "https://www.federalregister.gov/d/2025-23853"),
+                    ("USCIS: H-1B electronic registration process", "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/h-1b-electronic-registration-process"),
+                    ("USCIS: FY 2027 H-1B cap initial registration period announcement (30 Jan 2026)", "https://content.govdelivery.com/accounts/USDHSCIS/bulletins/406da02"),
+                    ("Department of Labor: OFLC wage search", "https://flag.dol.gov/wage-data/wage-search"),
+                    ("USCIS: H-1B specialty occupations", "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations")],
+    },
+    {
+        "slug": "uk-skilled-worker-salary-threshold",
+        "title": "UK Skilled Worker visa salary threshold: £41,700 and the going rate",
+        "short": "Skilled Worker salary rules",
+        "desc": "How the Skilled Worker salary test works since 22 July 2025: the £41,700 general threshold, occupation going rates, the £33,400 reduced options, the RQF 6 skill level, the B2 English rule from January 2026 and what applies to extensions.",
+        "tool": ("/uk/skilled-worker-salary-calculator/", "Check a salary against the rules"),
+        "body": """
+<p>To sponsor a Skilled Worker, a UK employer must offer a salary that passes <b>two tests at once</b>: a general annual threshold, and the “going rate” for the job’s occupation code. Both rose on 22 July 2025, when the government also raised the skill level for new sponsorship to degree level.</p>
+<h2>The general rule</h2>
+<p>For most new applicants the salary must be at least <b>£41,700 a year</b> or the <b>going rate</b> for the occupation, whichever is higher. A £42,000 offer fails if the going rate for that occupation code is £45,000. Only guaranteed basic pay counts: allowances, bonuses and overtime are not included. For part-time work, the going rate is pro-rated to the hours but the £41,700 floor is not.</p>
+<h2>Going rates</h2>
+<p>Each eligible occupation has its own going rate, listed by SOC 2020 code in the Immigration Rules (Appendix Skilled Occupations). Rates are set from UK earnings data and assume a 37.5-hour week. Our <a href="/uk/going-rates/">going rates table</a> lists every code with its annual and hourly rate, and the <a href="/uk/skilled-worker-salary-calculator/">salary calculator</a> runs both tests for a given job and salary.</p>
+<h2>Lower salary options</h2>
+<p>Some applicants can be paid less, down to <b>£33,400 a year</b>, and a reduced percentage of the going rate, if one of the following applies:</p>
+<ul><li><b>New entrant:</b> under 26, a recent UK graduate or Graduate visa holder switching, or working towards a recognised professional qualification.</li>
+<li><b>PhD relevant to the job:</b> a lower percentage of the going rate applies, with a bigger reduction for a STEM PhD.</li>
+<li><b>Immigration Salary List:</b> some shortage occupations allowed a discount; the government has said the list will be phased out, with entries marked for removal at the end of 2026.</li></ul>
+<p>Health and education jobs on national pay scales follow those scales instead of the standard going rates.</p>
+<h2>Skill level: degree-level jobs only</h2>
+<p>Since 22 July 2025, new Skilled Worker sponsorship is limited to “higher skilled” occupations at RQF level 6 (degree level). Jobs at RQF levels 3 to 5 can only be sponsored if they are on the Immigration Salary List or the Temporary Shortage List. People who were already sponsored in a medium-skilled job before 22 July 2025 can usually extend, change employer or switch within that job under transitional rules.</p>
+<h2>English: B2 from 8 January 2026</h2>
+<p>First-time Skilled Worker applications made on or after 8 January 2026 must show English at CEFR level <b>B2</b> (upper-intermediate) in reading, writing, speaking and listening, up from B1. People whose earlier Skilled Worker permission required B1 can rely on B1 when they extend. Nationals of majority English-speaking countries and holders of degrees taught in English can meet the requirement in other ways.</p>
+<h2>Extensions and older visas</h2>
+<p>Workers whose first certificate of sponsorship was issued before 4 April 2024 have lower thresholds when they extend or change employer (£31,300 general threshold since 22 July 2025). Their settlement application also uses those lower figures. Check which table applies before relying on a lower rate.</p>
+<h2>Checklist for employers</h2>
+<ol><li>Pick the SOC 2020 code that matches the duties, not the job title.</li>
+<li>Check the code is eligible at RQF 6, or on the Temporary Shortage List.</li>
+<li>Compare the guaranteed basic salary with both £41,700 and the going rate for the hours worked.</li>
+<li>Confirm the worker’s English evidence meets B2 for a first application.</li>
+<li>Assign the certificate of sponsorship; the worker must apply within three months.</li></ol>
+""",
+        "sources": [("GOV.UK: Skilled Worker visa, your job (salary requirements)", "https://www.gov.uk/skilled-worker-visa/your-job"),
+                    ("GOV.UK: Skilled Worker visa going rates (Appendix Skilled Occupations)", "https://www.gov.uk/government/publications/skilled-worker-visa-going-rates-for-eligible-occupations"),
+                    ("GOV.UK: English language requirement levels for immigration applications (8 Jan 2026)", "https://www.gov.uk/government/publications/english-language-requirement-levels-for-immigration-applications/english-language-requirement-levels-for-immigration-applications"),
+                    ("GOV.UK: Statement of changes to the Immigration Rules HC 997 (1 July 2025)", "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-997-1-july-2025"),
+                    ("Migration Advisory Committee: review of salary requirements (Jan 2026)", "https://www.gov.uk/government/publications/review-of-salary-requirements")],
+    },
+    {
+        "slug": "express-entry-category-based-draws",
+        "title": "Express Entry category-based draws in 2026: categories, cut-offs and who gets invited",
+        "short": "Express Entry categories 2026",
+        "desc": "The 2026 Express Entry categories announced by IRCC, how category-based rounds work, the CRS cut-offs and invitation numbers for each draw type this year, and how to tell whether a category can help you.",
+        "tool": ("/canada/express-entry/draws/", "See every Express Entry draw"),
+        "body": """
+<p>Express Entry ranks candidates by their Comprehensive Ranking System (CRS) score. In a <b>category-based</b> round, IRCC invites only candidates who meet a category’s conditions, such as French ability or work experience in a listed occupation, so the cut-off score can be far lower than in a general round. In 2026 these rounds, together with Canadian Experience Class and provincial nominee rounds, made up nearly all invitations.</p>
+<h2>The 2026 categories</h2>
+<p>On 18 February 2026 the immigration minister announced the categories for the year. They continue the existing categories that IRCC says are working and add new ones focused on people with Canadian experience:</p>
+<ul><li><b>Continued:</b> strong French-language skills; health care and social services; trades.</li>
+<li><b>New for 2026:</b> physicians with Canadian work experience (announced in December 2025, first round in February 2026); researchers and senior managers with Canadian work experience; transport occupations such as pilots, aircraft mechanics and inspectors; and highly skilled military recruits to the Canadian Armed Forces.</li></ul>
+<p>Occupational categories are defined by NOC 2021 codes. You need the required amount of continuous work experience in an eligible occupation in the last three years, and you must still be eligible for one of the Express Entry programs (Canadian Experience Class, Federal Skilled Worker or Federal Skilled Trades).</p>
+<h2>What 2026 looked like</h2>
+<p>In the rounds held so far this year, French-language rounds invited the most people, at cut-offs far below every other draw type. Canadian Experience Class rounds were frequent and large, with cut-offs in the 500s. Provincial nominee rounds show the highest cut-offs only because a nomination adds 600 points; the score without it is much lower. The new categories for physicians and senior managers have so far run small rounds with low cut-offs. Our <a href="/guides/express-entry-2026-draws-analysis/">Express Entry 2026 analysis</a> breaks every round down by category, month and score, and updates after each draw.</p>
+<h2>How a category round works</h2>
+<ol><li>IRCC chooses the category, the number of invitations and the date, usually announced the same day.</li>
+<li>All candidates who meet the category’s conditions are ranked by CRS score, and the top ones are invited down to the cut-off.</li>
+<li>If several candidates share the cut-off score, the tie-breaking rule invites those who submitted their profile earliest.</li>
+<li>An invited candidate has 60 days to submit the full permanent residence application, with proof of the work experience that put them in the category.</li></ol>
+<h2>Does a category help you?</h2>
+<ul><li><b>French:</b> NCLC 7 or higher in all four French abilities qualifies. This is the single strongest lever for most candidates, and French also adds CRS points.</li>
+<li><b>Occupation categories:</b> check that your main duties match the NOC code, not just your title. Experience claimed for a category must be documented with reference letters listing duties and hours.</li>
+<li><b>Canadian experience:</b> the new 2026 categories for physicians, researchers and senior managers require experience gained in Canada, so they mostly help people already working here.</li></ul>
+<p>Use our <a href="/canada/express-entry/crs-calculator/">CRS calculator</a> to see your score, and compare it with the cut-offs above and on the <a href="/canada/express-entry/draws/">draws page</a>, which lists every round since 2015.</p>
+""",
+        "sources": [("IRCC news release, 18 Feb 2026: Canada prioritizes top talent in 2026 Express Entry categories", "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/02/canada-prioritizes-top-talent-in-2026-immigration-express-entry-categories.html"),
+                    ("IRCC: Express Entry rounds of invitations, category-based selection", "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/submit-profile/rounds-invitations/category-based-selection.html"),
+                    ("IRCC: Express Entry rounds of invitations", "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html"),
+                    ("IRCC: Comprehensive Ranking System criteria", "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html")],
+    },
 ]
 
 
@@ -181,7 +437,7 @@ def build(pages, page, intro):
         src = "".join(f'<li><a href="{s}" rel="noopener">{e(t)}</a></li>' for t, s in g["sources"])
         more = "".join(f'<li><a href="{idx}{x["slug"]}/">{e(x["title"])}</a></li>' for x in GUIDES if x is not g)
         body = intro(g["title"], e(g["desc"]), crumbs + [(u, g["short"])])
-        body += f"""<section><div class="wrap prose">{g["body"]}
+        body += f"""<section><div class="wrap prose">{fill(g["body"])}
 <p><a class="btn" href="{g["tool"][0]}">{e(g["tool"][1])}</a></p>
 <h2>Sources</h2><ul>{src}</ul>
 <p class="note">Written and reviewed by <a href="https://sahirgur.com/" rel="author">Sahir Gür</a>, editor (<a href="/editorial-policy/">editorial policy</a>). Last reviewed {REVIEWED}. General information, not legal advice. For your own case, speak to a licensed immigration lawyer or regulated adviser.</p>

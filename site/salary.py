@@ -112,7 +112,7 @@ def build(pages, page, intro, human, DATA):
 <section style="padding-top:0"><div class="wrap"><div class="prose">{guide}</div>
 <h2>Going rates by occupation code</h2><p class="sub">Annual going rate for a 37.5-hour week, and the 70% rate. Select a code for its page.</p>
 {rate_table(rows)}{src}
-<p>Need a sponsor? <a href="/uk/sponsor-register/">Search the register of licensed sponsors</a>.</p></div></section>{script(rows)}"""
+<p>Need a sponsor? <a href="/uk/sponsor-register/">Search the register of licensed sponsors</a>. New to the rules? Read <a href="/guides/uk-skilled-worker-salary-threshold/">the Skilled Worker salary threshold explained</a>.</p></div></section>{script(rows)}"""
     pages[URL] = page(URL, "Skilled Worker Visa Salary Calculator 2026: going rates by occupation code | VisaTide",
                       f"Check a UK Skilled Worker salary against the {gbp(GENERAL)} threshold and the going rate for your occupation code, with the under-26, graduate and PhD discounts.", body, "sal")
 
