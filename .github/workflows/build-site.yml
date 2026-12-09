@@ -11,6 +11,11 @@ on:
     workflows: ["UK sponsor register", "Canada Express Entry draws", "USCIS monthly processing data"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: Send every indexable page to IndexNow, not only changed ones
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -47,4 +52,4 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
       - name: Notify IndexNow of changed pages
         continue-on-error: true
-        run: sleep 90 && python tools/indexnow.py dist /tmp/prev https://visatide.com 1f5f8d967ef6a526e23db974be6a43ca
+        run: sleep 90 && python tools/indexnow.py dist ${{ inputs.indexnow_all && '/tmp/none' || '/tmp/prev' }} https://visatide.com 1f5f8d967ef6a526e23db974be6a43ca
