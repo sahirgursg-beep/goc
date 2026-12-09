@@ -8,6 +8,7 @@ sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import uk_sponsors, crs, clb, visa_bulletin, guides, salary, ee_year, seo, opendata
 from datetime import date, datetime, timedelta
 from pathlib import Path
+import seo_len
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, SRC, DIST = ROOT / "data", ROOT / "site", ROOT / "dist"
@@ -69,6 +70,7 @@ def noindex(path):
 
 
 def page(path, title, desc, body, current=""):
+    title, desc = seo_len.short_title(title), seo_len.short_desc(desc)
     nav = [("/us/visa-bulletin/", "Visa Bulletin", "vb"), ("/us/uscis/monthly/", "USCIS backlog", "us"), ("/canada/express-entry/draws/", "Express Entry", "ee"), ("/canada/express-entry/crs-calculator/", "CRS calculator", "crs"), ("/uk/sponsor-register/", "UK sponsor register", "uk"), ("/uk/skilled-worker-salary-calculator/", "UK salary check", "sal"),
            ("/guides/", "Guides", "guides"), ("/about/", "About the data", "about")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{t}</a>' for h, t, k in nav)
