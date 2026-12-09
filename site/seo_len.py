@@ -13,6 +13,11 @@ def short_title(t):
         return base
     for sep in (" (", ": ", " – ", " — ", ", ", " - "):         # then cut at the last natural break that fits
         i = base.rfind(sep, 0, TITLE_MAX + 1)
+        if sep == ", ":                                           # a cut list says there is more
+            i = base.rfind(sep, 0, TITLE_MAX + 1 - len(" and more"))
+            if i >= 30:
+                return base[:i].rstrip(" ,:–—-") + " and more"
+            continue
         if i >= 30:
             return base[:i].rstrip(" ,:–—-")
     words = base[:TITLE_MAX].rsplit(" ", 1)[0].rstrip(" ,:–—-").split(" ")
