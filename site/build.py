@@ -705,7 +705,7 @@ def build():
 {f'<a class="card" href="/us/visa-bulletin/"><h3>US: Visa Bulletin</h3><p class="note" style="margin:0">The {vb["month"]} charts for every family and employment category, with a priority date checker. EB-2 India final action date: {"current" if vb["eb2_india"] == "C" else human(vb["eb2_india"])}.</p><span class="go">See the bulletin</span></a>' if vb else ""}
 <a class="card" href="/us/uscis/monthly/"><h3>US: USCIS backlog</h3><p class="note" style="margin:0">{f"Citizenship applications took {n4['avg_months']} months on average in {month_name(us['latest'])}, with {fmt(n4['pending'])} still pending." if n4 else ""} Monthly figures for 11 forms.</p><span class="go">See processing times</span></a>
 </div></div></section>"""
-    pages["/"] = page("/", "VisaTide: immigration data for the US, UK and Canada, with history",
+    pages["/"] = page("/", "VisaTide: US, UK and Canada immigration data, with history",
                       "Express Entry draws, UK sponsor register changes and more, collected from official sources and tracked over time.", home)
 
     about = intro("About the data", "Where every number on VisaTide comes from, how it is collected and what it can’t tell you.")
