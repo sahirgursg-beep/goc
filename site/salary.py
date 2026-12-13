@@ -137,5 +137,5 @@ def build(pages, page, intro, human, DATA):
 <h2>Check a salary for {r['code']}</h2>{form(rows, r['code'])}
 <p class="note">The standard minimum is the higher of {gbp(GENERAL)} and the going rate. Going rates are pro-rated for hours other than 37.5 a week. <a href="{URL}">How the salary rules work</a></p>
 {src}<p><a href="{IDX}">All occupation codes</a></p></div></section>{script(rows)}"""
-        pages[u] = page(u, f"{r['code']} {r['title']}: Skilled Worker going rate {gbp(r['rate'][0])} | VisaTide",
+        pages[u] = page(u, f"SOC {r['code']} {r['title']}: going rate {gbp(r['rate'][0])} | VisaTide",
                         f"Skilled Worker visa going rate for occupation code {r['code']} ({r['title']}): {gbp(r['rate'][0])} a year, with the discounted rates and a salary checker.", body, "sal")

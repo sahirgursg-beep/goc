@@ -20,7 +20,11 @@ def guide(draws, CAT, fmt, human):
         stats.append((inv, k, len(v), min(crs) if crs else None, max(crs) if crs else None, max(d["date"] for d in v)))
     stats.sort(reverse=True)
     name = lambda k: CAT.get(k, (k,))[0]
-    trs = "".join(f'<tr><td><a href="/canada/express-entry/draws/{k}/">{e(name(k))}</a></td><td class="num">{n}</td><td class="num">{fmt(inv)}</td>'
+    total = defaultdict(int)  # a category gets its own page only from 3 draws on (see build.py)
+    for d in draws:
+        total[d["category"]] += 1
+    cell = lambda k: f'<a href="/canada/express-entry/draws/{k}/">{e(name(k))}</a>' if total[k] >= 3 else e(name(k))
+    trs = "".join(f'<tr><td>{cell(k)}</td><td class="num">{n}</td><td class="num">{fmt(inv)}</td>'
                   f'<td class="num">{inv / tot * 100:.0f}%</td><td class="num">{lo}–{hi}</td><td>{human(last)}</td></tr>'
                   for inv, k, n, lo, hi, last in stats)
     top, second = stats[0], stats[1]

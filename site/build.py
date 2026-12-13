@@ -63,7 +63,7 @@ THIN = set()  # list pages kept for visitors but out of the index (filled by mod
 
 
 def noindex(path):
-    if PAGED.search(path):
+    if PAGED.search(path) and not path.startswith("/uk/going-rates/"):  # 4-digit occupation codes are pages, not page numbers
         return True
     m = re.match(r"(/uk/sponsor-register/town/[^/]+/)", path)
     return bool(m and m.group(1) in THIN)
