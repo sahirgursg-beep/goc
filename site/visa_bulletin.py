@@ -18,6 +18,25 @@ SHORT = {"F1": "F1", "F2A": "F2A", "F2B": "F2B", "F3": "F3", "F4": "F4", "EB1": 
          "EB5_INFRASTRUCTURE": "EB-5 infrastructure"}
 
 
+WHO = {  # who each preference category covers (Immigration and Nationality Act, section 203)
+    "F1": "Unmarried sons and daughters of US citizens who are 21 or older.",
+    "F2A": "Spouses of green card holders, and their unmarried children under 21.",
+    "F2B": "Unmarried sons and daughters, 21 or older, of green card holders.",
+    "F3": "Married sons and daughters of US citizens, with their spouses and children.",
+    "F4": "Brothers and sisters of US citizens, where the citizen is at least 21.",
+    "EB1": "People of extraordinary ability, outstanding professors and researchers, and multinational managers and executives.",
+    "EB2": "Professionals with an advanced degree and people of exceptional ability, including National Interest Waiver cases.",
+    "EB3": "Skilled workers in jobs that need at least two years of training or experience, and professionals with a bachelor’s degree.",
+    "EW": "Workers in positions that need less than two years of training or experience. They share the EB-3 allocation, with a lower annual cap.",
+    "EB4": "Special immigrants as the statute defines them, a group that includes ministers of religion and special immigrant juveniles.",
+    "SR": "Religious workers who are not ministers. This part of EB-4 depends on Congress extending the program.",
+    "EB5_UNRESERVED": "Investors whose projects are outside the reserved set-asides.",
+    "EB5_RURAL": "Investors in projects in rural areas, which have 20% of EB-5 visas set aside.",
+    "EB5_HIGH_UNEMPLOYMENT": "Investors in projects in high-unemployment areas, which have 10% of EB-5 visas set aside.",
+    "EB5_INFRASTRUCTURE": "Investors in infrastructure projects, which have 2% of EB-5 visas set aside.",
+}
+
+
 def show(v, human):
     return "Current" if v == "C" else "Unavailable" if v == "U" else human(v)
 
@@ -171,13 +190,44 @@ f.addEventListener('input',go);f.addEventListener('change',go);go();}})();</scri
         pt = part_of[k]
         kurl = f"{BASE}/{slug(k)}/"
         rows = ""
+        waits, moved = [], []
         for c, cn in COUNTRIES:
             fa, df = cur["final_action"][pt][k][c], cur["filing"][pt][k][c]
             pfa = prev["final_action"][pt].get(k, {}).get(c) if prev else None
-            rows += f'<tr><td><a href="{kurl}{cslug[c]}/">{e(cn)}</a></td><td class="num"><b>{show(fa, human)}</b>{"<br>" + move(fa, pfa) if prev else ""}</td><td class="num">{show(df, human)}</td></tr>'
+            yrs = None if fa in ("C", "U") else (first - date.fromisoformat(fa)).days / 365.25
+            if yrs is not None:
+                waits.append((yrs, cn.split(" (")[0] if c != "all" else "all other countries"))
+            if pfa and fa not in ("C", "U") and pfa not in ("C", "U") and fa != pfa:
+                moved.append((months_between(pfa, fa), cn.split(" (")[0] if c != "all" else "all other countries"))
+            wait = "None" if fa == "C" else "–" if fa == "U" else f"{yrs:.1f} years" if yrs >= 1 else "Under 1 year"
+            rows += (f'<tr><td><a href="{kurl}{cslug[c]}/">{e(cn)}</a></td><td class="num"><b>{show(fa, human)}</b>{"<br>" + move(fa, pfa) if prev else ""}</td>'
+                     f'<td class="num">{show(df, human)}</td><td class="num">{wait}</td></tr>')
+        ncur = sum(1 for c, _ in COUNTRIES if cur["final_action"][pt][k][c] == "C")
+        if ncur == len(COUNTRIES):
+            state = f"{SHORT[k]} is current for every country in the {mname} bulletin: a visa number is available whatever the priority date."
+        elif not waits:
+            state = f"No {SHORT[k]} visas can be issued under the {mname} bulletin."
+        else:
+            hi, lo = max(waits), min(waits)
+            yr = lambda y: f"{y:.1f} years" if y >= 1 else "less than a year"
+            state = (f"In the {mname} bulletin the longest {SHORT[k]} queue is for {hi[1]}: its final action date is {yr(hi[0])} behind the bulletin."
+                     + (f" The shortest dated queue is for {lo[1]}, at {yr(lo[0])}." if lo[1] != hi[1] and yr(lo[0]) != yr(hi[0]) else "")
+                     + (f" {ncur} of the {len(COUNTRIES)} columns {'is' if ncur == 1 else 'are'} current." if ncur else ""))
+        if prev:
+            fwd = [f"{n} by {m} month{'s' if m != 1 else ''}" for m, n in moved if m > 0]
+            back = [f"{n} by {-m} month{'s' if m != -1 else ''}" for m, n in moved if m < 0]
+            if len(moved) == len(COUNTRIES) and len({m for m, _ in moved}) == 1 and moved[0][0] > 0:
+                fwd = [f"every country by {moved[0][0]} month{'s' if moved[0][0] != 1 else ''}"]
+            state += (" Since last month, final action dates moved forward for " + ", ".join(fwd) + "." if fwd else "") \
+                     + (" They moved back for " + ", ".join(back) + "." if back else "") \
+                     + (" No final action date changed since last month." if not moved else "")
         b = intro(f"{SHORT[k]} Visa Bulletin: {mname}", f"{e(NAMES[k])}. Final action dates and dates for filing by country.",
                   [("/", "VisaTide"), (BASE + "/", "Visa Bulletin"), (kurl, SHORT[k])])
-        b += f"""<section><div class="wrap"><div class="tablewrap"><table><thead><tr><th>Country of chargeability</th><th class="num">Final action</th><th class="num">Dates for filing</th></tr></thead><tbody>{rows}</tbody></table></div>
+        b += f"""<section><div class="wrap"><div class="tablewrap"><table><thead><tr><th>Country of chargeability</th><th class="num">Final action</th><th class="num">Dates for filing</th><th class="num">Final action date behind the bulletin</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="prose"><h2>{SHORT[k]} this month</h2><p>{state}</p>
+<h2>Who is in {SHORT[k]}</h2><p>{WHO[k]}</p>
+<h2>Reading the two dates</h2>
+<p>Your priority date is shown on your I-797 notice. When it is earlier than the <b>final action date</b> for your country, a visa number is available and the case can be approved. The <b>date for filing</b> is usually later: it shows who may already submit documents. “Current” means there is no queue. The last column shows how far the final action date lies behind the bulletin month; it describes today’s cutoff and is not a forecast of how long a new applicant will wait.</p></div>
 <p class="sub" style="margin-top:12px">Choose a country for its history and what the dates mean. <a href="/guides/how-to-read-the-visa-bulletin/">How to read the Visa Bulletin</a>{GUIDE_LINKS.get(k, "")}</p>
 <p class="note">Source: U.S. Department of State, <a href="{SOURCE}" rel="noopener">Visa Bulletin</a>, {mname}.</p></div></section>"""
         pages[kurl] = page(kurl, f"{SHORT[k]} Visa Bulletin {mname}: final action and filing dates by country | VisaTide",

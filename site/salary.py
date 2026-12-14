@@ -31,6 +31,10 @@ def gbp(n):
     return f"£{n:,.0f}"
 
 
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
 def form(rows, code=None):
     opts = "".join(f'<option value="{r["code"]}"{" selected" if r["code"] == code else ""}>{r["code"]} {e(r["title"])}</option>' for r in rows)
     sit = "".join(f'<option value="{k}">{e(t)}</option>' for k, t in OPTIONS)
@@ -122,20 +126,71 @@ def build(pages, page, intro, human, DATA):
     pages[IDX] = page(IDX, "Skilled Worker going rates 2026: every occupation code | VisaTide",
                       "Annual going rates, 70% rates and PhD eligibility for every Skilled Worker occupation code open to new applicants.", idx, "sal")
 
+    HOURS = (30, 35, 37.5, 40, 45, 48)
+    ranked = sorted(rows, key=lambda r: -r["rate"][0])
+    median = sorted(r["rate"][0] for r in rows)[len(rows) // 2]
+
+    def need(base, floor, h):
+        """Minimum annual pay for h hours a week: the going rate is pro-rated, the threshold is not."""
+        return max(floor, round(base * min(h, 48) / 37.5))
+
     for r in rows:
         u = f"{IDX}{r['code']}/"
+        rate, code, title = r["rate"][0], r["code"], r["title"]
         ex = ", ".join(e(x) for x in r["examples"][:8])
-        lines = [("Going rate (37.5 hours a week)", f'{gbp(r["rate"][0])} a year (£{r["rate"][1]:.2f} an hour)'),
-                 ("Minimum for most applicants", gbp(max(GENERAL, r["rate"][0]))),
+        std = max(GENERAL, rate)
+        lines = [("Going rate (37.5 hours a week)", f'{gbp(rate)} a year (£{r["rate"][1]:.2f} an hour)'),
+                 ("Minimum for most applicants", gbp(std)),
                  ("70% rate (under 26, graduates, training)", gbp(r["p70"][0]) if r["p70"] else "Not available"),
                  ("STEM PhD rate (80%)", gbp(r["p80"][0]) if r["p80"] else "Not available"),
                  ("Non-STEM PhD rate (90%)", gbp(r["p90"][0]) if r["p90"] else "Not available")]
         dl = "".join(f"<tr><td>{a}</td><td class=\"num\"><b>{b}</b></td></tr>" for a, b in lines)
-        body = intro(f"Going rate for {r['code']} {r['title']}",
-                     f"Skilled Worker salary requirements for occupation code {r['code']}. Example job titles: {ex}.", crumbs[:2] + [(IDX, "Going rates"), (u, r["code"])])
+
+        # the answer in words: which of the two tests decides for this code
+        if rate > GENERAL:
+            why = (f"The going rate for this code, {gbp(rate)}, is higher than the general {gbp(GENERAL)} threshold, so the going rate decides: "
+                   f"a full-time job of 37.5 hours a week must pay at least <b>{gbp(rate)} a year</b>, about {gbp(rate / 12)} a month before tax.")
+        elif rate == GENERAL:
+            why = f"The going rate for this code equals the general threshold, so a full-time job must pay at least <b>{gbp(GENERAL)} a year</b>."
+        else:
+            why = (f"The going rate for this code, {gbp(rate)}, is lower than the general {gbp(GENERAL)} threshold, so the threshold decides: "
+                   f"the job must pay at least <b>{gbp(GENERAL)} a year</b>, about {gbp(GENERAL / 12)} a month before tax, whatever the hours.")
+        low = ""
+        if r["p70"]:
+            n70 = max(FLOOR, r["p70"][0])
+            low = (f"<p>If you are under 26, on a Student or Graduate visa, or in one of the other groups that qualify for the 70% rate, the minimum falls to <b>{gbp(n70)}</b>"
+                   + (f": 70% of the going rate would be {gbp(r['p70'][0])}, but pay can never go below {gbp(FLOOR)}." if r["p70"][0] < FLOOR else ".") + "</p>")
+        phd = ("A relevant PhD lowers the minimum for this code: " + " and ".join(
+            x for x in (f"{gbp(max(FLOOR, r['p80'][0]))} with a STEM PhD" if r["p80"] else "", f"{gbp(max(PHD_OTHER, r['p90'][0]))} with a PhD in another subject" if r["p90"] else "") if x) + "."
+               ) if r["phd"] and (r["p80"] or r["p90"]) else "This code is not eligible for the PhD discounts."
+
+        hrs = "".join(
+            f'<tr><td>{h:g} hours</td><td class="num">{gbp(need(rate, GENERAL, h))}</td>'
+            + (f'<td class="num">{gbp(need(r["p70"][0], FLOOR, h))}</td>' if r["p70"] else '<td class="num">–</td>') + "</tr>" for h in HOURS)
+        titles = "".join(f"<li>{e(x)}</li>" for x in r["examples"])
+        pos = ranked.index(r) + 1
+        vs = "above" if rate > median else "below" if rate < median else "equal to"
+        group = [x for x in rows if x["code"][:2] == code[:2] and x is not r]
+        rel = "".join(f'<tr><td><a href="{IDX}{x["code"]}/">{x["code"]}</a></td><td>{e(x["title"])}</td><td class="num">{gbp(x["rate"][0])}</td></tr>' for x in group)
+        related = (f'<h2>Related occupation codes</h2><p class="sub">Other codes in group {code[:2]} open to new Skilled Worker applicants.</p>'
+                   f'<div class="tablewrap"><table><thead><tr><th>Code</th><th>Occupation</th><th class="num">Going rate</th></tr></thead><tbody>{rel}</tbody></table></div>') if group else ""
+
+        body = intro(f"SOC {code} {title}: Skilled Worker going rate",
+                     f"Skilled Worker salary requirements for occupation code {code}. Example job titles: {ex}.", crumbs[:2] + [(IDX, "Going rates"), (u, code)])
         body += f"""<section><div class="wrap"><div class="tablewrap"><table><tbody>{dl}</tbody></table></div>
-<h2>Check a salary for {r['code']}</h2>{form(rows, r['code'])}
-<p class="note">The standard minimum is the higher of {gbp(GENERAL)} and the going rate. Going rates are pro-rated for hours other than 37.5 a week. <a href="{URL}">How the salary rules work</a></p>
-{src}<p><a href="{IDX}">All occupation codes</a></p></div></section>{script(rows)}"""
-        pages[u] = page(u, f"SOC {r['code']} {r['title']}: going rate {gbp(r['rate'][0])} | VisaTide",
-                        f"Skilled Worker visa going rate for occupation code {r['code']} ({r['title']}): {gbp(r['rate'][0])} a year, with the discounted rates and a salary checker.", body, "sal")
+<div class="prose"><h2>What a job in SOC {code} must pay</h2>
+<p>{why}</p>{low}<p>{phd}</p>
+<h2>Minimum salary by weekly hours</h2>
+<p>The going rate is set for 37.5 hours a week and scales with the hours in the contract. The {gbp(GENERAL)} and {gbp(FLOOR)} thresholds do not scale, and pay for hours above 48 a week does not count.</p></div>
+<div class="tablewrap"><table><thead><tr><th>Contract hours a week</th><th class="num">Standard minimum</th><th class="num">With the 70% rate</th></tr></thead><tbody>{hrs}</tbody></table></div>
+<h2>Check a salary for {code}</h2>{form(rows, code)}
+<div class="prose"><h2>Job titles in SOC {code}</h2>
+<p>The Immigration Rules list these example job titles under code {code}. The sponsor chooses the code from what the job involves, not from its title, so a job with a different title can still belong here.</p>
+<ul>{titles}</ul>
+<h2>How {code} compares</h2>
+<p>At {gbp(rate)}, this is the {ordinal(pos)} highest going rate of the {len(rows)} occupation codes open to new applicants, {vs} the median of {gbp(median)}.</p></div>
+{related}
+<p class="note">The standard minimum is the higher of {gbp(GENERAL)} and the going rate. <a href="{URL}">How the salary rules work</a></p>
+{src}<p><a href="{IDX}">All occupation codes</a> · <a href="/uk/sponsor-register/">Find a licensed sponsor</a></p></div></section>{script(rows)}"""
+        pages[u] = page(u, f"SOC {code} {title}: going rate {gbp(rate)} | VisaTide",
+                        f"Skilled Worker visa going rate for occupation code {code} ({title}): {gbp(rate)} a year, with the discounted rates and a salary checker.", body, "sal")
