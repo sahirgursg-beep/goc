@@ -1,4 +1,5 @@
 id,number,date,category,name,invitations,crs_cutoff,programs,tie_break,pool_as_of
+461,461,2026-12-17,other,"Researchers with Canadian Work Experience, 2026-Version 2",500,518,"Federal Skilled Worker Program, Canadian Experience Class and Federal Skilled Trades Program","October 6, 2026 at 16:31:49 UTC","December 13, 2026"
 460,460,2026-12-16,french,French-Language proficiency 2026-Version 2,3000,424,"Federal Skilled Worker Program, Canadian Experience Class and Federal Skilled Trades Program","November 30, 2026 at 16:33:44 UTC","December 13, 2026"
 459,459,2026-12-14,military,"Skilled Military Recruits, 2026-Version 1",2,367,"Federal Skilled Worker Program, Canadian Experience Class and Federal Skilled Trades Program","August 08, 2026 at 17:04:31 UTC","December 13, 2026"
 458,458,2026-12-09,cec,Canadian Experience Class,6000,550,Canadian Experience Class,"November 30, 2026 at 07:58:29 UTC","December 6, 2026"
