@@ -1,0 +1,262 @@
+soc_code,title,table,going_rate_gbp_year,going_rate_gbp_hour,p70_gbp_year,p80_gbp_year,p90_gbp_year,phd_relevant
+1111,Chief executives and senior officials,Table 1,88100,45.18,61600,70400,79300,yes
+1121,Production managers and directors in manufacturing,Table 1,55000,28.21,38500,44000,49500,yes
+1122,Production managers and directors in construction,Table 1,53400,27.38,37400,42700,48100,yes
+1123,Production managers and directors in mining and energy,Table 1,54000,27.69,37800,43200,48600,yes
+1131,Financial managers and directors,Table 1,75100,38.51,52600,60100,67600,yes
+1132,"Marketing, sales and advertising directors",Table 1,87300,44.77,61100,69800,78600,yes
+1133,Public relations and communications directors,Table 1,77200,39.59,54000,61700,69500,yes
+1134,Purchasing managers and directors,Table 1,54700,28.05,38300,43800,49300,yes
+1135,Charitable organisation managers and directors,Table 1,44300,22.72,33400,35500,39900,yes
+1136,Human resource managers and directors,Table 1,52900,27.13,37100,42300,47600,yes
+1137,Information technology directors,Table 1,86000,44.1,60200,68800,77400,yes
+1139,Functional managers and directors not elsewhere classified,Table 1,74700,38.31,52300,59700,67200,yes
+1140,"Directors in logistics, warehousing and transport",Table 1,81400,41.74,57000,65100,73300,yes
+1162,Senior police officers,Table 1,64000,32.82,44800,51200,57600,yes
+1163,"Senior officers in fire, ambulance, prison and related services",Table 1,61600,31.59,43100,49200,55400,yes
+1171,Health services and public health managers and directors,Table 1,50300,25.79,35200,40300,45300,yes
+1172,Social services managers and directors,Table 1,43000,22.05,33400,34400,38700,yes
+1241,Managers in transport and distribution,Table 1,44900,23.03,33400,,,no
+1254,Waste disposal and environmental services managers,Table 1,48300,24.77,33800,,,no
+1255,Managers and directors in the creative industries,Table 1,44900,23.03,33400,,,no
+2111,Chemical scientists,Table 1,39900,20.46,33400,33400,35900,yes
+2112,Biological scientists,Table 1,40300,20.67,33400,33400,36300,yes
+2113,Biochemists and biomedical scientists,Table 1,45900,23.54,33400,36700,41300,yes
+2114,Physical scientists,Table 1,54600,28.0,38200,43600,49100,yes
+2115,Social and humanities scientists,Table 1,40400,20.72,33400,33400,36400,yes
+2119,"Natural and social science professionals not elsewhere classified Note: For Skilled Worker purposes, SOC 2020 occupation code 2119 includes researchers in research organisations other than universities.",Table 1,41500,21.28,33400,33400,37300,yes
+2121,Civil engineers,Table 1,50400,25.85,35200,40300,45300,yes
+2122,Mechanical engineers,Table 1,46800,24.0,33400,37400,42100,yes
+2123,Electrical engineers,Table 1,58700,30.1,41100,47000,52900,yes
+2124,Electronics engineers,Table 1,52000,26.67,36400,41600,46800,yes
+2125,Production and process engineers,Table 1,45000,23.08,33400,36000,40500,yes
+2126,Aerospace engineers,Table 1,52400,26.87,36700,41900,47200,yes
+2127,Engineering project managers and project engineers,Table 1,51900,26.62,36300,41500,46700,yes
+2129,Engineering professionals not elsewhere classified,Table 1,46100,23.64,33400,36900,41500,yes
+2131,IT project managers,Table 1,58200,29.85,40700,46600,52400,yes
+2132,IT managers,Table 1,55000,28.21,38500,44000,49500,yes
+2133,"IT business analysts, architects and systems designers",Table 1,54900,28.15,38400,43900,49400,yes
+2134,Programmers and software development professionals,Table 1,54700,28.05,38300,43700,49200,yes
+2135,Cyber security professionals,Table 1,48500,24.87,34000,38800,43700,yes
+2136,IT quality and testing professionals,Table 1,41200,21.13,33400,33400,37100,yes
+2137,IT network professionals,Table 1,45600,23.38,33400,36500,41100,yes
+2139,Information technology professionals not elsewhere classified,Table 1,52300,26.82,36600,41800,47100,yes
+2141,Web design professionals,Table 1,43800,22.46,33400,35100,39400,yes
+2142,Graphic and multimedia designers,Table 1,33400,17.13,33400,33400,33400,yes
+2151,Conservation professionals,Table 1,36000,18.46,33400,33400,33400,yes
+2152,Environment professionals,Table 1,37200,19.08,33400,33400,33500,yes
+2161,Research and development (R&D) managers,Table 1,54400,27.9,38100,43500,48900,yes
+2162,"Other researchers, unspecified discipline",Table 1,43600,22.36,33400,34900,39200,yes
+2240,Veterinarians,Table 1,49500,25.38,34600,39600,44500,yes
+2311,Higher education teaching professionals,Table 1,52600,26.97,36800,42100,47300,yes
+2317,Teachers of English as a foreign language,Table 1,36200,18.56,33400,33400,33400,yes
+2319,Teaching professionals not elsewhere classified,Table 1,33400,17.13,33400,33400,33400,yes
+2322,Education managers,Table 1,43900,22.51,33400,35100,39500,yes
+2323,Education advisers and school inspectors,Table 1,42200,21.64,33400,33700,37900,yes
+2329,Other educational professionals not elsewhere classified,Table 1,40600,20.82,33400,33400,36600,yes
+2411,Barristers and judges,Table 1,59400,30.46,41600,47500,53500,yes
+2412,Solicitors and lawyers,Table 1,51600,26.46,36100,41300,46500,yes
+2419,Legal professionals not elsewhere classified,Table 1,33400,17.13,33400,33400,33400,yes
+2421,Chartered and certified accountants,Table 1,49200,25.23,34500,39400,44300,yes
+2422,Finance and investment analysts and advisers,Table 1,45800,23.49,33400,36700,41200,yes
+2423,Taxation experts,Table 1,48500,24.87,34000,38800,43700,yes
+2431,Management consultants and business analysts,Table 1,50200,25.74,35100,40200,45200,yes
+2432,Marketing and commercial managers,Table 1,50100,25.69,35000,40000,45100,yes
+2433,"Actuaries, economists and statisticians",Table 1,55100,28.26,38600,44100,49600,yes
+2434,Business and related research professionals,Table 1,38800,19.9,33400,33400,35000,yes
+2435,Professional/chartered company secretaries,Table 1,58200,29.85,40700,46500,52300,yes
+2439,"Business, research and administrative professionals not elsewhere classified",Table 1,56600,29.03,39600,45300,50900,yes
+2440,Business and financial project management professionals,Table 1,56500,28.97,39500,45200,50800,yes
+2451,Architects,Table 1,47600,24.41,33400,38100,42800,yes
+2452,"Chartered architectural technologists, planning officers and consultants",Table 1,35800,18.36,33400,33400,33400,yes
+2453,Quantity surveyors,Table 1,48600,24.92,34100,38900,43800,yes
+2454,Chartered surveyors,Table 1,43800,22.46,33400,35000,39400,yes
+2455,Construction project managers and related professionals,Table 1,44300,22.72,33400,35400,39900,yes
+2462,Probation officers,Table 1,35700,18.31,33400,33400,33400,yes
+2464,Youth work professionals,Table 1,38000,19.49,33400,33400,34200,yes
+2469,Welfare professionals not elsewhere classified,Table 1,39700,20.36,33400,33400,35700,yes
+2471,Librarians,Table 1,34800,17.85,33400,33400,33400,yes
+2472,"Archivists, conservators and curators",Table 1,33400,17.13,33400,33400,33400,yes
+2481,Quality control and planning engineers,Table 1,41300,21.18,33400,33400,37100,yes
+2482,Quality assurance and regulatory professionals,Table 1,48200,24.72,33800,38600,43400,yes
+2483,Environmental health professionals,Table 1,40900,20.97,33400,33400,36800,yes
+2491,"Newspaper, periodical and broadcast editors",Table 1,39600,20.31,33400,33400,35600,yes
+2492,Newspaper and periodical broadcast journalists and reporters,Table 1,34000,17.44,33400,33400,33400,yes
+2493,Public relations professionals,Table 1,37000,18.97,33400,33400,33400,yes
+2494,Advertising accounts managers and creative directors,Table 1,46000,23.59,33400,36800,41400,yes
+3415,Musicians,Table 1,37500,19.23,33400,,,no
+3416,"Arts officers, producers and directors",Table 1,38100,19.54,33400,,,no
+3511,Aircraft pilots and air traffic controllers,Table 1,80400,41.23,56300,,,no
+3531,Brokers,Table 1,52400,26.87,36700,,,no
+3534,Financial accounts managers,Table 1,44700,22.92,33400,,,no
+3556,Sales accounts and business development managers,Table 1,55200,28.31,38600,,,no
+1150,Managers and directors in retail and wholesale,Table 1a,36400,18.67,33400,33400,33400,yes
+1211,Managers and proprietors in agriculture and horticulture,Table 1a,35900,18.41,33400,,,no
+1212,"Managers and proprietors in forestry, fishing and related services",Table 1a,33400,17.13,33400,,,no
+1221,Hotel and accommodation managers and proprietors,Table 1a,38300,19.64,33400,,,no
+1222,Restaurant and catering establishment managers and proprietors,Table 1a,33400,17.13,33400,,,no
+1223,Publicans and managers of licensed premises,Table 1a,36300,18.62,33400,,,no
+1224,Leisure and sports managers and proprietors,Table 1a,34100,17.49,33400,,,no
+1225,Travel agency managers and proprietors,Table 1a,36000,18.46,33400,,,no
+1231,Health care practice managers,Table 1a,40400,20.72,33400,,,no
+1232,"Residential, day and domiciliary care managers and proprietors",Table 1a,40400,20.72,33400,,,no
+1233,Early education and childcare services proprietors,Table 1a,33400,17.13,33400,,,no
+1242,Managers in storage and warehousing,Table 1a,35100,18.0,33400,,,no
+1243,Managers in logistics,Table 1a,44900,23.03,33400,,,no
+1251,"Property, housing and estate managers",Table 1a,42600,21.85,33400,,,no
+1252,Garage managers and proprietors,Table 1a,45600,23.38,33400,,,no
+1253,Hairdressing and beauty salon managers and proprietors,Table 1a,33400,17.13,33400,,,no
+1256,Betting shop and gambling establishment managers,Table 1a,33400,17.13,33400,,,no
+1257,Hire services managers and proprietors,Table 1a,33400,17.13,33400,,,no
+1258,Directors in consultancy services,Table 1a,70100,35.95,49100,,,no
+1259,Managers and proprietors in other services not elsewhere classified,Table 1a,41700,21.38,33400,,,no
+2324,Early education and childcare services managers,Table 1a,33400,17.13,33400,33400,33400,yes
+3111,Laboratory technicians,Table 1a,33400,17.13,33400,33400,33400,yes
+3112,Electrical and electronics technicians,Table 1a,39300,20.15,33400,33400,35400,yes
+3113,Engineering technicians,Table 1a,42500,21.79,33400,34000,38300,yes
+3114,Building and civil engineering technicians,Table 1a,33400,17.13,33400,33400,33400,yes
+3115,Quality assurance technicians,Table 1a,33400,17.13,33400,33400,33400,yes
+3116,"Planning, process and production technicians",Table 1a,34800,17.85,33400,33400,33400,yes
+3119,"Science, engineering and production technicians not elsewhere classified",Table 1a,34600,17.74,33400,33400,33400,yes
+3120,"CAD, drawing and architectural technicians",Table 1a,33800,17.33,33400,33400,33400,yes
+3131,IT operations technicians,Table 1a,35200,18.05,33400,33400,33400,yes
+3132,IT user support technicians,Table 1a,33400,17.13,33400,33400,33400,yes
+3133,Database administrators and web content technicians,Table 1a,34600,17.74,33400,33400,33400,yes
+3211,Dispensing opticians,Table 1a,33400,17.13,33400,,,no
+3212,Pharmaceutical technicians,Table 1a,33400,17.13,33400,,,no
+3221,Youth and community workers,Table 1a,33400,17.13,33400,,,no
+3222,Child and early years officers,Table 1a,33400,17.13,33400,,,no
+3223,Housing officers,Table 1a,33400,17.13,33400,,,no
+3224,Counsellors,Table 1a,33400,17.13,33400,,,no
+3229,Welfare and housing associate professionals not elsewhere classified,Table 1a,33400,17.13,33400,,,no
+3232,Early education and childcare practitioners,Table 1a,33400,17.13,33400,,,no
+3240,Veterinary nurses,Table 1a,33400,17.13,33400,,,no
+3312,Police officers (sergeant and below),Table 1a,46900,24.05,33400,,,no
+3313,Fire service officers (watch manager and below),Table 1a,42100,21.59,33400,,,no
+3314,Prison service officers (below principal officer),Table 1a,38800,19.9,33400,,,no
+3319,Protective service associate professionals not elsewhere classified,Table 1a,41100,21.08,33400,,,no
+3411,Artists,Table 1a,38200,19.59,33400,,,no
+3412,"Authors, writers and translators",Table 1a,36100,18.51,33400,,,no
+3413,"Actors, entertainers and presenters",Table 1a,33400,17.13,33400,,,no
+3414,Dancers and choreographers,Table 1a,33400,17.13,33400,,,no
+3417,"Photographers, audio-visual and broadcasting equipment operators",Table 1a,33400,17.13,33400,,,no
+3421,Interior designers,Table 1a,35200,18.05,33400,,,no
+3422,"Clothing, fashion and accessories designers",Table 1a,36500,18.72,33400,,,no
+3429,Design occupations not elsewhere classified,Table 1a,39300,20.15,33400,,,no
+3433,Fitness and wellbeing instructors,Table 1a,33400,17.13,33400,,,no
+3512,Ship and hovercraft officers,Table 1a,58300,29.9,40800,,,no
+3520,Legal associate professionals,Table 1a,33400,17.13,33400,,,no
+3532,Insurance underwriters,Table 1a,36500,18.72,33400,,,no
+3533,Financial and accounting technicians,Table 1a,48700,24.97,34100,,,no
+3541,"Estimators, valuers and assessors",Table 1a,35300,18.1,33400,,,no
+3542,Importers and exporters,Table 1a,35700,18.31,33400,,,no
+3543,Project support officers,Table 1a,33900,17.38,33400,,,no
+3544,Data analysts,Table 1a,34900,17.9,33400,,,no
+3549,Business associate professionals not elsewhere classified,Table 1a,33400,17.13,33400,,,no
+3551,Buyers and procurement officers,Table 1a,35500,18.21,33400,,,no
+3552,Business sales executives,Table 1a,36700,18.82,33400,,,no
+3553,Merchandisers,Table 1a,33400,17.13,33400,,,no
+3554,Advertising and marketing associate professionals,Table 1a,33400,17.13,33400,,,no
+3555,Estate agents and auctioneers,Table 1a,33400,17.13,33400,,,no
+3557,Events managers and organisers,Table 1a,33400,17.13,33400,,,no
+3560,Public services associate professionals,Table 1a,39500,20.26,33400,,,no
+3571,Human resources and industrial relations officers,Table 1a,33400,17.13,33400,,,no
+3572,Careers advisers and vocational guidance specialists,Table 1a,33400,17.13,33400,,,no
+3573,Information technology trainers,Table 1a,40000,20.51,33400,,,no
+3574,Other vocational and industrial trainers,Table 1a,34500,17.69,33400,,,no
+3581,Inspectors of standards and regulations,Table 1a,34400,17.64,33400,,,no
+3582,Health and safety managers and officers,Table 1a,42500,21.79,33400,,,no
+4111,National government administrative occupations,Table 1a,33400,17.13,33400,,,no
+4112,Local government administrative occupations,Table 1a,33400,17.13,33400,,,no
+4113,Officers of non-governmental organisations,Table 1a,33400,17.13,33400,,,no
+4121,Credit controllers,Table 1a,33400,17.13,33400,,,no
+4122,"Book-keepers, payroll managers and wages clerks",Table 1a,33400,17.13,33400,,,no
+4124,Finance officers,Table 1a,33400,17.13,33400,,,no
+4129,Financial administrative occupations not elsewhere classified,Table 1a,33400,17.13,33400,,,no
+4132,Pensions and insurance clerks and assistants,Table 1a,33400,17.13,33400,,,no
+4134,Transport and distribution clerks and assistants,Table 1a,33400,17.13,33400,,,no
+4141,Office managers,Table 1a,37400,19.18,33400,,,no
+4143,Customer service managers,Table 1a,35200,18.05,33400,,,no
+4151,Sales administrators,Table 1a,33400,17.13,33400,,,no
+4159,Other administrative occupations not elsewhere classified,Table 1a,33400,17.13,33400,,,no
+4214,Company secretaries and administrators,Table 1a,33400,17.13,33400,,,no
+4215,Personal assistants and other secretaries,Table 1a,33400,17.13,33400,,,no
+5111,Farmers,Table 1a,34100,17.49,33400,,,no
+5112,Horticultural trades,Table 1a,33400,17.13,33400,,,no
+5113,Gardeners and landscape gardeners,Table 1a,33400,17.13,33400,,,no
+5114,Groundsmen and greenkeepers,Table 1a,33400,17.13,33400,,,no
+5119,Agricultural and fishing trades not elsewhere classified,Table 1a,33400,17.13,33400,,,no
+5211,Sheet metal workers,Table 1a,33400,17.13,33400,,,no
+5212,"Metal plate workers, smiths, moulders and related occupations",Table 1a,36700,18.82,33400,,,no
+5213,Welding trades,Table 1a,34900,17.9,33400,,,no
+5214,Pipe fitters,Table 1a,46000,23.59,33400,,,no
+5221,Metal machining setters and setter-operators,Table 1a,34600,17.74,33400,,,no
+5222,"Tool makers, tool fitters and markers-out",Table 1a,38400,19.69,33400,,,no
+5223,Metal working production and maintenance fitters,Table 1a,39300,20.15,33400,,,no
+5224,Precision instrument makers and repairers,Table 1a,33400,17.13,33400,,,no
+5225,Air-conditioning and refrigeration installers and repairers,Table 1a,41100,21.08,33400,,,no
+5231,"Vehicle technicians, mechanics and electricians",Table 1a,35500,18.21,33400,,,no
+5232,Vehicle body builders and repairers,Table 1a,33400,17.13,33400,,,no
+5233,Vehicle paint technicians,Table 1a,33400,17.13,33400,,,no
+5234,Aircraft maintenance and related trades,Table 1a,45000,23.08,33400,,,no
+5235,Boat and ship builders and repairers,Table 1a,33700,17.28,33400,,,no
+5236,Rail and rolling stock builders and repairers,Table 1a,57000,29.23,39900,,,no
+5241,Electricians and electrical fitters,Table 1a,38800,19.9,33400,,,no
+5242,Telecoms and related network installers and repairers,Table 1a,36700,18.82,33400,,,no
+5243,"TV, video and audio servicers and repairers",Table 1a,33400,17.13,33400,,,no
+5244,Computer system and equipment installers and servicers,Table 1a,35100,18.0,33400,,,no
+5245,Security system installers and repairers,Table 1a,36300,18.62,33400,,,no
+5246,Electrical service and maintenance mechanics and repairers,Table 1a,39700,20.36,33400,,,no
+5249,Electrical and electronic trades not elsewhere classified,Table 1a,45800,23.49,33400,,,no
+5250,"Skilled metal, electrical and electronic trades supervisors",Table 1a,42400,21.74,33400,,,no
+5311,Steel erectors,Table 1a,35000,17.95,33400,,,no
+5312,Stonemasons and related trades,Table 1a,33400,17.13,33400,,,no
+5313,Bricklayers,Table 1a,33400,17.13,33400,,,no
+5314,"Roofers, roof tilers and slaters",Table 1a,33400,17.13,33400,,,no
+5315,Plumbers and heating and ventilating installers and repairers,Table 1a,38100,19.54,33400,,,no
+5316,Carpenters and joiners,Table 1a,33400,17.13,33400,,,no
+5317,"Glaziers, window fabricators and fitters",Table 1a,33400,17.13,33400,,,no
+5319,Construction and building trades not elsewhere classified,Table 1a,33400,17.13,33400,,,no
+5321,Plasterers,Table 1a,34200,17.54,33400,,,no
+5322,Floorers and wall tilers,Table 1a,33400,17.13,33400,,,no
+5323,Painters and decorators,Table 1a,33400,17.13,33400,,,no
+5330,Construction and building trades supervisors,Table 1a,41800,21.44,33400,,,no
+5411,Upholsterers,Table 1a,33400,17.13,33400,,,no
+5412,Footwear and leather working trades,Table 1a,33400,17.13,33400,,,no
+5413,Tailors and dressmakers,Table 1a,33400,17.13,33400,,,no
+5419,"Textiles, garments and related trades not elsewhere classified",Table 1a,33400,17.13,33400,,,no
+5421,Pre-press technicians,Table 1a,33400,17.13,33400,,,no
+5422,Printers,Table 1a,33400,17.13,33400,,,no
+5423,Print finishing and binding workers,Table 1a,33400,17.13,33400,,,no
+5431,Butchers,Table 1a,33400,17.13,33400,,,no
+5432,Bakers and flour confectioners,Table 1a,33400,17.13,33400,,,no
+5433,Fishmongers and poultry dressers,Table 1a,33400,17.13,33400,,,no
+5434,Chefs,Table 1a,33400,17.13,33400,,,no
+5436,Catering and bar managers,Table 1a,33400,17.13,33400,,,no
+5441,"Glass and ceramics makers, decorators and finishers",Table 1a,33400,17.13,33400,,,no
+5442,Furniture makers and other craft woodworkers,Table 1a,33400,17.13,33400,,,no
+5443,Florists,Table 1a,33400,17.13,33400,,,no
+5449,Other skilled trades not elsewhere classified,Table 1a,33400,17.13,33400,,,no
+6111,Early education and childcare assistants,Table 1a,33400,17.13,33400,,,no
+6114,Childminders,Table 1a,33400,17.13,33400,,,no
+6117,Playworkers,Table 1a,33400,17.13,33400,,,no
+6129,Animal care services occupations not elsewhere classified,Table 1a,33400,17.13,33400,,,no
+6134,Houseparents and residential wardens,Table 1a,33400,17.13,33400,,,no
+6135,"Care workers and home carers – Jobs with a working location in England are only eligible in this SOC 2020 occupation code where the sponsor holds registration with the Care Quality Commission and is currently carrying on a regulated activity. Eligibility for Skilled Worker applicants to be sponsored in this SOC 2020 occupation code is restricted, as set out in SW 6.1B of Appendix Skilled Worker. Note: private households or individuals (other than sole traders sponsoring someone to work for their business) cannot sponsor Skilled Worker applicants.",Table 1a,33400,17.13,33400,,,no
+6136,"Senior care workers – Jobs with a working location in England are only eligible in this SOC 2020 occupation code where the sponsor holds registration with the Care Quality Commission and is currently carrying on a regulated activity. Eligibility for Skilled Worker applicants to be sponsored in this SOC 2020 occupation code is restricted, as set out in SW 6.1B of Appendix Skilled Worker.",Table 1a,33400,17.13,33400,,,no
+6213,Air travel assistants,Table 1a,33400,17.13,33400,,,no
+6214,Rail travel assistants,Table 1a,41300,21.18,33400,,,no
+6311,Police community support officers,Table 1a,33400,17.13,33400,,,no
+7124,Market and street traders and assistants,Table 1a,33400,17.13,33400,,,no
+7131,Shopkeepers and owners - retail and wholesale,Table 1a,33700,17.28,33400,,,no
+7132,Sales supervisors - retail and wholesale,Table 1a,33400,17.13,33400,,,no
+7214,Market research interviewers,Table 1a,33400,17.13,33400,,,no
+7220,Customer service supervisors,Table 1a,34200,17.54,33400,,,no
+8113,Chemical and related process operatives,Table 1a,33400,17.13,33400,,,no
+8133,Energy plant operatives,Table 1a,41500,21.28,33400,,,no
+8134,Water and sewerage plant operatives,Table 1a,38000,19.49,33400,,,no
+8143,Routine inspectors and testers,Table 1a,33400,17.13,33400,,,no
+8215,Driving instructors,Table 1a,39500,20.26,33400,,,no
+8232,Marine and waterways transport operatives,Table 1a,38300,19.64,33400,,,no
+9119,Fishing and other elementary agriculture occupations not elsewhere classified - ONLY the listed job titles are eligible in this SOC 2020 occupation code and ONLY where the job requires the worker to have at least 3 years’ full-time experience in using their skills. This experience must not have been gained through working illegally.,Table 1a,33400,17.13,33400,,,no
+9249,Elementary sales occupations not elsewhere classified,Table 1a,33400,17.13,33400,,,no
