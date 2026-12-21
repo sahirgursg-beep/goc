@@ -516,3 +516,14 @@ month,form,description,received,approvals,denials,pending,pending_6m,avg_months
 2026-10,I-751,Petition to Remove Conditions on Residence,11657,2757,110,379117,294727,24.5
 2026-10,I-765,Application for Employment Authorization,138705,116723,27588,1889511,1331799,7.1
 2026-10,N-400,Application for Naturalization,46192,11006,4089,873390,573169,14.1
+2026-11,I-130,Petition for Alien Relative,44548,30065,3957,2543734,2243776,23.4
+2026-11,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",5216,2550,717,318753,281570,12
+2026-11,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),3451,569,78,149889,121973,29.1
+2026-11,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),725,445,193,355122,349776,23.7
+2026-11,I-485,Application to Register Permanent Residence or Adjust Status (Employment),50376,12833,1162,327236,201300,10
+2026-11,I-485,Application to Register Permanent Residence or Adjust Status (Family),21063,18782,4336,602841,460067,11.5
+2026-11,I-485,Application to Register Permanent Residence or Adjust Status (Other),2502,703,178,81713,62916,25.6
+2026-11,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),1282,44,23,162862,148426,43.5
+2026-11,I-751,Petition to Remove Conditions on Residence,11570,2308,44,388165,307434,23
+2026-11,I-765,Application for Employment Authorization,146516,138293,27239,1868998,1327321,7.2
+2026-11,N-400,Application for Naturalization,40901,11986,3605,898828,604578,14.5
