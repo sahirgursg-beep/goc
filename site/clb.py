@@ -88,6 +88,36 @@ f.addEventListener('input',go);f.addEventListener('change',go);go();})();
 </script>""" % json.dumps(data, separators=(",", ":"))
 
 
+PROGRAM_URL = "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-requirements.html"
+# (program, minimum level per ability in SKILLS order: reading, writing, listening, speaking)
+PROGRAMS = [("Federal Skilled Worker", (7, 7, 7, 7)),
+            ("Canadian Experience Class, job in TEER 0 or 1", (7, 7, 7, 7)),
+            ("Canadian Experience Class, job in TEER 2 or 3", (5, 5, 5, 5)),
+            ("Federal Skilled Trades", (4, 4, 5, 5))]
+
+
+def fmt(v):
+    return f"{v:g}"
+
+
+def program_table(t):
+    d, m = TESTS[t], mins(t)
+    rows = ""
+    for name, lv in PROGRAMS:
+        cells = "".join(f'<td class="num">{fmt(m[l][i])}</td>' if l in m else '<td class="num">–</td>' for i, l in enumerate(lv))
+        need = f"{d['unit']} {lv[0]}" if len(set(lv)) == 1 else f"{d['unit']} {lv[2]} listening and speaking, {d['unit']} {lv[0]} reading and writing"
+        rows += f"<tr><td>{name}<br><span class=\"note\">{need}</span></td>{cells}</tr>"
+    head = "<tr><th>Program</th>" + "".join(f'<th class="num">{s.capitalize()}</th>' for s in SKILLS) + "</tr>"
+    targets = "".join(f"<li><b>{d['unit']} {lv}:</b> " + ", ".join(f"{s} {fmt(m[lv][i])}" for i, s in enumerate(SKILLS)) + "</li>" for lv in (5, 7, 9) if lv in m)
+    return f"""<h2>Minimum {d['name']} scores for Express Entry</h2>
+<p>Each program sets a minimum level for every ability. These are the lowest {d['name']} scores that reach it:</p>
+<div class="tablewrap"><table><thead>{head}</thead><tbody>{rows}</tbody></table></div>
+<h3>Scores for the levels people ask about most</h3>
+<ul>{targets}</ul>
+<p>These are eligibility minimums. Higher levels earn more CRS points: points for the first official language keep rising up to level 10 in each ability, and the skill-transferability points that depend on language reach their maximum at level 9 in all four abilities.</p>
+<p class="note">Program minimums: IRCC, <a href="{PROGRAM_URL}" rel="noopener">Language test results for Express Entry</a>.</p>"""
+
+
 def build(pages, page, intro, human):
     url0 = "/canada/express-entry/clb-converter/"
     crumbs = [("/", "VisaTide"), ("/canada/express-entry/draws/", "Express Entry"), (url0, "CLB converter")]
@@ -114,6 +144,7 @@ def build(pages, page, intro, human):
         body += f"""<section><div class="wrap">{form(k)}</div></section>
 <section style="padding-top:0"><div class="wrap">
 <h2>{d['name']} to {d['unit']} chart</h2><p class="sub">{d['note']}</p>{table(k)}{src}
+<div class="prose">{program_table(k)}</div>
 <p>Other tests: {others(k)}</p></div></section>{script()}"""
         pages[u] = page(u, f"{d['name']} to {d['unit']} converter and chart (Express Entry) | VisaTide",
                         f"Convert {d['name']} scores to {d['unit']} levels with IRCC's official equivalency chart, ability by ability.", body, "crs")
