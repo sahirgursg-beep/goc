@@ -122,7 +122,31 @@ def build(pages, page, intro, human, DATA):
 
     idx = intro("Skilled Worker going rates by occupation code",
                 f"The going rate for each of the {len(rows)} occupation codes open to new Skilled Worker applicants, from the Immigration Rules.", crumbs[:2] + [(IDX, "Going rates")])
-    idx += f"""<section><div class="wrap"><p><a class="btnlink" href="{URL}">Check a salary</a></p>{rate_table(rows)}{src}</div></section>"""
+    MAJOR = {"1": "Managers, directors and senior officials", "2": "Professional occupations", "3": "Associate professional occupations",
+             "4": "Administrative and secretarial", "5": "Skilled trades", "6": "Caring, leisure and other service",
+             "7": "Sales and customer service", "8": "Process, plant and machine operatives", "9": "Elementary occupations"}
+    by_rate = sorted(rows, key=lambda r: r["rate"][0])
+    med = by_rate[len(by_rate) // 2]["rate"][0]
+    below = [r for r in rows if r["rate"][0] < GENERAL]
+    groups = {}
+    for r in rows:
+        groups.setdefault(r["code"][0], []).append(r)
+    grows = "".join(f'<tr><td>{g} {e(MAJOR.get(g, ""))}</td><td class="num">{len(rs)}</td><td class="num">{gbp(min(x["rate"][0] for x in rs))}</td><td class="num">{gbp(max(x["rate"][0] for x in rs))}</td></tr>'
+                    for g, rs in sorted(groups.items()))
+    hi, lo = by_rate[-1], by_rate[0]
+    expl = f"""<div class="prose"><h2>What the going rate is</h2>
+<p>Every occupation code open to the Skilled Worker visa has a going rate in the Immigration Rules: the annual salary a job in that code must pay, for a 37.5-hour week. For most applicants the job must pay <b>the going rate or {gbp(GENERAL)}, whichever is higher</b>. Some applicants can be paid 70%, 80% or 90% of the going rate, with lower minimums; our <a href="{URL}">salary calculator</a> applies those rules and pro-rates the going rate for other weekly hours.</p>
+<h2>The going rates at a glance</h2>
+<ul>
+<li>The highest going rate is {gbp(hi["rate"][0])}, for <a href="{IDX}{hi["code"]}/">{hi["code"]} {e(hi["title"])}</a>; the lowest is {gbp(lo["rate"][0])}, shared by {sum(1 for r in rows if r["rate"][0] == lo["rate"][0])} codes.</li>
+<li>The median going rate across the {len(rows)} codes is {gbp(med)}.</li>
+<li>For {len(below)} of the {len(rows)} codes the going rate is below {gbp(GENERAL)}, so for a standard applicant in those jobs the general threshold, not the going rate, sets the minimum salary.</li>
+</ul>
+<h2>Going rates by occupation group</h2>
+<p>The first digit of the code is the major group of the UK Standard Occupational Classification (SOC 2020).</p></div>
+<div class="tablewrap"><table><thead><tr><th>Major group</th><th class="num">Codes</th><th class="num">Lowest going rate</th><th class="num">Highest going rate</th></tr></thead><tbody>{grows}</tbody></table></div>
+<h2>Every occupation code</h2>"""
+    idx += f"""<section><div class="wrap"><p><a class="btnlink" href="{URL}">Check a salary</a></p>{expl}{rate_table(rows)}{src}</div></section>"""
     pages[IDX] = page(IDX, "Skilled Worker going rates 2026: every occupation code | VisaTide",
                       "Annual going rates, 70% rates and PhD eligibility for every Skilled Worker occupation code open to new applicants.", idx, "sal")
 

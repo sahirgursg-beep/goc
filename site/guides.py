@@ -54,6 +54,37 @@ def _vb_table(cats):
     return "".join(out) + '<p class="note">Updated automatically from the latest Visa Bulletin on VisaTide.</p>'
 
 
+def _ym(months):
+    y, m = divmod(months, 12)
+    parts = ([f"{y} year" + ("s" if y != 1 else "")] if y else []) + ([f"{m} month" + ("s" if m != 1 else "")] if m else [])
+    return " ".join(parts) or "less than a month"
+
+
+def _vb_wait(cats):
+    """How long ago the people being approved now filed: bulletin month minus the final action date."""
+    files = sorted((DATA / "us-visa-bulletin").glob("*.json"))
+    if not files:
+        return ""
+    doc = json.loads(files[-1].read_text())
+    ref = datetime.strptime(doc["month"] + "-01", "%Y-%m-%d")
+    mname = ref.strftime("%B %Y")
+    rows = ""
+    for key, name in CNAMES:
+        for c in cats:
+            grp = "family" if c.startswith("F") else "employment"
+            v = doc["final_action"][grp].get(c, {}).get(key)
+            try:
+                d = datetime.strptime(v, "%Y-%m-%d")
+            except (TypeError, ValueError):
+                continue
+            months = (ref.year - d.year) * 12 + ref.month - d.month - (1 if ref.day < d.day else 0)
+            rows += f'<tr><td>{e(name)}</td><td class="num">{_d(v)}</td><td class="num">{_ym(months)}</td></tr>'
+    if not rows:
+        return ""
+    return (f'<div class="tablewrap"><table><thead><tr><th>Chargeability</th><th>Final action date</th><th>Filed this long before {mname}</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div><p class="note">From the {mname} Visa Bulletin. Updated automatically each month.</p>')
+
+
 def _ee_table(year):
     path = DATA / "ca-express-entry" / "draws.csv"
     if not path.exists():
@@ -79,6 +110,7 @@ def _ee_table(year):
 
 def fill(body):
     body = re.sub(r"<!--VB:([A-Z0-9,]+)-->", lambda m: _vb_table(m.group(1).split(",")), body)
+    body = re.sub(r"<!--VBWAIT:([A-Z0-9,]+)-->", lambda m: _vb_wait(m.group(1).split(",")), body)
     return re.sub(r"<!--EE:(\d{4})-->", lambda m: _ee_table(m.group(1)), body)
 
 GUIDES = [
@@ -261,6 +293,10 @@ GUIDES = [
 <p>A case can be approved when the beneficiary’s priority date is earlier than the final action date for their country of chargeability (normally the country of birth). The dates for filing let you start the National Visa Center paperwork, or an I-485 if USCIS accepts that chart this month.</p>
 <!--VB:F4-->
 <p>Read the dates as “now serving”: someone whose I-130 was filed on the cut-off date has been waiting since then. For applicants charged to Mexico, that is more than two decades.</p>
+<h2>How long is the F-4 wait?</h2>
+<p>There is no official processing time for F-4: the wait is set by the queue, not by how fast USCIS works. The closest measure is how long ago the people who can be approved this month filed their I-130:</p>
+<!--VBWAIT:F4-->
+<p>This is the age of the queue, not a forecast. The dates do not move one month per month: they can stand still for months, jump forward, or move backward (retrogress) when demand outruns the annual limit. So use the table as a rough guide to the scale of the wait, not as a date to plan around.</p>
 <h2>The steps</h2>
 <ol><li><b>Form I-130.</b> The citizen files it with USCIS with proof of citizenship and of the shared parent, usually both birth certificates. The date USCIS receives it is the priority date.</li>
 <li><b>Approval and wait.</b> USCIS approval does not move the case forward by itself. It waits at the National Visa Center until the priority date is close to current.</li>
@@ -268,18 +304,22 @@ GUIDES = [
 <li><b>Affidavit of support.</b> The citizen sibling files Form I-864. If their income is below 125% of the poverty guidelines for the household size, a joint sponsor can add one.</li>
 <li><b>Interview.</b> When the final action date is reached, the embassy or consulate schedules the interview. Beneficiaries living in the U.S. in lawful status may instead be able to file Form I-485.</li></ol>
 <h2>Common questions</h2>
+<p><b>Is there an age limit?</b> Only for the U.S. citizen, who must be at least 21 to file. There is no maximum age for the brother or sister: an F-4 beneficiary can be any age. The only other age rule is for derivative children, who must be unmarried and under 21, with the Child Status Protection Act adjustment described below.</p>
 <p><b>What if the sibling gets married or divorced?</b> F-4 does not depend on marital status, so marriage or divorce does not change the category. A new spouse can be added as a derivative if the marriage takes place before the beneficiary immigrates.</p>
 <p><b>What happens to children who turn 21?</b> Derivative children must be under 21 when they immigrate. The Child Status Protection Act lets a child subtract the time the I-130 was pending at USCIS, but with a wait this long most children who are teenagers at filing will age out. In 2014 the Supreme Court held (Scialabba v. Cuellar de Osorio) that an aged-out F-4 derivative generally cannot carry the original priority date into a new category, so plan for this early.</p>
 <p><b>What if the citizen sibling dies?</b> An approved petition is normally revoked when the petitioner dies, but the beneficiary can ask for humanitarian reinstatement, or may be protected under section 204(l) if they were living in the U.S. at the time. Speak to an immigration attorney if this happens.</p>
 <p><b>Can the wait be shortened?</b> Not inside F-4. Some families find a faster route through another category, for example employment-based immigration, or a U.S. citizen child over 21 filing for the parent as an immediate relative.</p>
 <h2>How to track the case</h2>
+<p>An F-4 case has two status checks, one for each stage. While the I-130 is with USCIS, enter the receipt number from the I-797 notice in USCIS Case Status Online. Once the petition is approved and sent to the National Visa Center, the case gets an NVC case number, and its status appears in the State Department’s CEAC status tracker; the same applies to applicants in India, Mexico, the Philippines or anywhere else. Neither tool shows the place in line: that comes only from the priority date and the Visa Bulletin.</p>
 <p>Keep the I-797 notices, check the priority date against the F-4 row for the country of chargeability each month, and watch the monthly history on our <a href="/us/visa-bulletin/f4/">F-4 page</a> to see how fast the date moves. Keep the mailing address with USCIS and NVC current: missed NVC letters are a common reason for delays.</p>
 """,
         "sources": [("U.S. Department of State: Visa Bulletin", "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"),
                     ("USCIS: Bringing siblings to live in the United States as permanent residents", "https://www.uscis.gov/family/family-of-us-citizens/bringing-siblings-to-live-in-the-united-states-as-permanent-residents"),
                     ("Foreign Affairs Manual 9 FAM 502.1-1: definition of sibling", "https://fam.state.gov/fam/09FAM/09FAM050201.html"),
                     ("USCIS: Form I-130, Petition for Alien Relative", "https://www.uscis.gov/i-130"),
-                    ("USCIS: Child Status Protection Act", "https://www.uscis.gov/green-card/green-card-processes-and-procedures/child-status-protection-act-cspa")],
+                    ("USCIS: Child Status Protection Act", "https://www.uscis.gov/green-card/green-card-processes-and-procedures/child-status-protection-act-cspa"),
+                    ("USCIS: Case Status Online", "https://egov.uscis.gov/"),
+                    ("U.S. Department of State: CEAC visa status check", "https://ceac.state.gov/CEACStatTracker/Status.aspx")],
     },
     {
         "slug": "eb2-eb3-india-china-backlog",
