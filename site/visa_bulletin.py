@@ -248,6 +248,7 @@ f.addEventListener('input',go);f.addEventListener('change',go);go();}})();</scri
 <h2>What this means for you</h2>
 <p>Compare your priority date, shown on your I-797 notice, with the final action date. If yours is earlier, a visa number is available and your case can be approved once everything else is complete. The dates for filing chart is usually later and tells you when you can start the paperwork. If you are inside the United States, check which chart <a href="{USCIS_CHART}" rel="noopener">USCIS accepts this month</a>.</p>
 <p><a class="btn" href="{BASE}/">Check your priority date</a></p>
+{'<p>Waiting for a sibling petition? See <a href="/guides/f4-visa-siblings-of-us-citizens/">how long the F-4 wait is for each country, the age rules and how to check your case status</a>.</p>' if k == "F4" else ""}
 <p>Same category, other countries: {others}</p>
 <p class="note">Source: U.S. Department of State, <a href="{SOURCE}" rel="noopener">Visa Bulletin</a>, {mname}. Not legal advice.</p></div></section>"""
             pages[u] = page(u, f"{SHORT[k]} {cn.split(' (')[0]} Visa Bulletin {mname}: {show(fa, human)} | VisaTide",

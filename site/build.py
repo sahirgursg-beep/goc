@@ -575,6 +575,27 @@ def us_pages(pages):
         hi_m = max(ms, key=lambda m: hist[m]["avg_months"] if hist[m]["avg_months"] is not None else -1)
         dec = (r["approvals"] or 0) + (r["denials"] or 0)
         rate = f'{(r["approvals"] or 0) / dec * 100:.0f}%' if dec else "–"
+        def months_ago(m, k):
+            y, mo = int(m[:4]), int(m[5:7]) - k
+            while mo < 1:
+                y, mo = y - 1, mo + 12
+            return f"{y:04d}-{mo:02d}"
+        read = []
+        if dec:
+            read.append(f"At the pace of {month_name(latest)}, when USCIS decided {fmt(dec)} {name} cases, the {fmt(r['pending'])} pending cases equal about <b>{r['pending'] / dec:.1f} months of decisions</b>.")
+            if r["received"]:
+                diff = r["received"] - dec
+                read.append(f"USCIS received {fmt(r['received'])} new cases and decided {fmt(dec)}: {fmt(abs(diff))} {'more cases came in than were decided' if diff > 0 else 'more cases were decided than came in'}." if diff else "")
+        if r.get("pending_6m") and r["pending"]:
+            read.append(f"{r['pending_6m'] / r['pending'] * 100:.0f}% of pending cases had been waiting more than six months.")
+        ago = months_ago(latest, 12)
+        if ago in hist and hist[ago]["avg_months"] is not None and r["avg_months"] is not None:
+            d = r["avg_months"] - hist[ago]["avg_months"]
+            read.append(f"A year earlier, in {month_name(ago)}, the average was {hist[ago]['avg_months']} months; it is {abs(d):.1f} months {'longer' if d > 0 else 'shorter'} now." if abs(d) >= 0.05 else f"The average is about the same as a year earlier ({month_name(ago)}).")
+        reading = "".join(f"<li>{x}</li>" for x in read if x)
+        reading = f"""<h2>Reading the {name} numbers</h2>
+<ul>{reading}</ul>
+<p>The average here looks back: it is how long the cases decided that month took, from receipt to decision. It is not the wait for a case filed today, which depends on whether the backlog is growing or shrinking. USCIS publishes a separate estimate for each form and office on its processing-times page; if your case has been pending longer than the time listed there, you can send USCIS a case inquiry.</p>""" if reading else ""
         body = intro(f"{name} processing time and backlog",
                      f'{e(r["description"])}. USCIS took <b>{r["avg_months"]} months</b> on average to decide these cases in {month_name(latest)}, '
                      f'and <b>{fmt(r["pending"])}</b> were still pending.', [("/", "VisaTide"), ("/us/uscis/monthly/", "USCIS backlog")])
@@ -584,6 +605,7 @@ def us_pages(pages):
 <div class="card"><div class="k">Decided in {month_name(latest)}</div><div class="v">{fmt(dec)}</div><div class="n">{rate} approved, {fmt(r["received"])} new cases received</div></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
+<div class="prose">{reading}</div>
 <h2>Average processing time by month</h2><p class="sub">Months from receipt to decision, averaged over every case USCIS decided that month.</p>
 {line_chart([(m, hist[m]["avg_months"]) for m in ms], f"Average {name} processing time by month", lambda v: f"{v:g}")}
 <div style="height:28px"></div>
@@ -594,7 +616,7 @@ def us_pages(pages):
 <div class="tablewrap"><table><thead><tr><th>Month</th><th class="num">Received</th><th class="num">Approved</th><th class="num">Denied</th><th class="num">Pending</th><th class="num">Avg. months</th></tr></thead><tbody>{rows_h}</tbody></table></div>
 <p class="note">Source: USCIS, Application Processing Data reported monthly to Congress. These are averages for cases decided in each month, not a prediction for any single case; individual cases can take much longer or shorter. Some months were never published at a findable address and are missing.</p>
 <h2>Other USCIS forms</h2><p>{other}</p>
-{rel}<p><a href="/guides/uscis-processing-times-explained/">How to read USCIS processing times</a> · <a href="/us/uscis/monthly/">All forms, month by month</a></p>
+{rel}<p><a href="https://egov.uscis.gov/processing-times/" rel="noopener">USCIS processing times by form and office</a> · <a href="/guides/uscis-processing-times-explained/">How to read USCIS processing times</a> · <a href="/us/uscis/monthly/">All forms, month by month</a></p>
 </div></section>"""
         pages[f"/us/uscis/{sl}/"] = page(f"/us/uscis/{sl}/", f"{name} processing time: {r['avg_months']} months ({month_name(latest)}) | VisaTide",
             f"How long USCIS takes to decide {name}: {r['avg_months']} months on average in {month_name(latest)}, {fmt(r['pending'])} pending. Monthly history since {month_name(ms[0])}.", body, "us")
