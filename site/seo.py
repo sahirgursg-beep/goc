@@ -68,7 +68,8 @@ def graph(path, body, site, site_name, site_desc, guides=None, reviewed=None, da
                "image": site + "/assets/og.png",
                "author": EDITOR, "publisher": {"@id": ORG["@id"], "@type": "Organization", "name": ORG["name"]}}
         if found.get("reviewed") or reviewed:
-            art["dateModified"] = found.get("reviewed") or reviewed
+            dm = str(found.get("reviewed") or reviewed)
+            art["dateModified"] = dm + "T00:00:00+00:00" if len(dm) == 10 else dm
         src = [u for _, u in found.get("sources", [])]
         if src:
             art["citation"] = src
