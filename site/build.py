@@ -87,6 +87,12 @@ def page(path, title, desc, body, current=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisaTide">
+<meta property="og:image" content="{SITE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B2545">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 {seo.script(seo.graph(path, body, SITE, "VisaTide", "Public immigration data for the US, UK and Canada, kept with its history: Express Entry draws, the UK sponsor register, UK going rates, the Visa Bulletin and USCIS backlogs.", guides.GUIDES, guides.REVIEWED, DATASETS))}<style>{CSS}</style>
