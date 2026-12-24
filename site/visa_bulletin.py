@@ -161,7 +161,7 @@ f.addEventListener('input',go);f.addEventListener('change',go);go();}})();</scri
 <h2 style="margin-top:32px">Family-sponsored: final action dates</h2>{chart(m, None, "final_action", "family", human)}
 <h2 style="margin-top:32px">Family-sponsored: dates for filing</h2>{chart(m, None, "filing", "family", human)}
 <p class="note">Source: U.S. Department of State, Visa Bulletin, {mn}. <a href="{BASE}/">See the latest bulletin</a>.</p></div></section>"""
-        pages[url] = page(url, f"Visa Bulletin {mn} charts | VisaTide", f"All charts from the {mn} Visa Bulletin.", b, "vb")
+        pages[url] = page(url, f"Visa Bulletin {mn} charts | VisaTide", f"All charts from the {mn} Visa Bulletin: employment-based and family-sponsored final action dates and dates for filing, by category and country.", b, "vb")
 
     # ---- one page per category and per category x country: the way people search ("EB-2 India visa bulletin")
     part_of = {k: part for part in ("family", "employment") for k in cur["final_action"][part]}

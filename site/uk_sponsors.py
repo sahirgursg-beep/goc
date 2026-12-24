@@ -198,7 +198,7 @@ def build(pages, page, intro, fmt, human, data_dir, dist, version, thin=None):
     body = intro("UK visa sponsors by town", f"Towns and cities with at least {MIN_TOWN} licensed sponsors on the Home Office register, version {vtxt}.", crumbs)
     body += f'<section><div class="wrap"><div class="tablewrap" style="max-width:640px"><table><thead><tr><th>Town</th><th class="num">Licensed organisations</th></tr></thead><tbody>{trs}</tbody></table></div>{NOTE}</div></section>'
     pages[f"{BASE}/towns/"] = page(f"{BASE}/towns/", "UK visa sponsors by town and city | VisaTide",
-                                   f"Licensed visa sponsors in {len(big)} UK towns and cities, from the Home Office register.", body, "uk")
+                                   f"Licensed UK visa sponsors in {len(big)} towns and cities, from the Home Office register of licensed sponsors, with the number of sponsors in each place.", body, "uk")
 
     by_route = defaultdict(list)
     for o in orgs:
@@ -214,7 +214,7 @@ def build(pages, page, intro, fmt, human, data_dir, dist, version, thin=None):
         top = "".join(f'<tr><td>{f"<a href={chr(34)}{town_url[k]}{chr(34)}>{e(towns[k])}</a>" if k in town_url else e(towns[k] or "Not stated")}</td><td class="num">{fmt(n)}</td></tr>' for k, n in tc.most_common(10))
         head = f'<div class="wrap" style="margin-bottom:28px"><h2>Where they are</h2><div class="tablewrap" style="max-width:560px"><table><thead><tr><th>Town</th><th class="num">Sponsors</th></tr></thead><tbody>{top}</tbody></table></div></div>'
         list_pages(pages, page, intro, url, f"{r} sponsors in the UK: {fmt(len(lst))} licensed organisations",
-                   f"All {fmt(len(lst))} Home Office licensed sponsors for the {r} route. Updated {vtxt}.",
+                   f"All {fmt(len(lst))} Home Office licensed sponsors for the {r} route and the towns with the most of them, from the register dated {vtxt}.",
                    f"Organisations licensed to sponsor workers on the {e(r)} route. Register version {vtxt}.", crumbs, lst, True, head_html=head)
 
     brated = [o for o in orgs if "B" in o["ratings"]]

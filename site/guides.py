@@ -471,7 +471,7 @@ def build(pages, page, intro):
     body = intro("Immigration guides", "Plain-English explainers for the official data on VisaTide.", crumbs)
     body += f'<section><div class="wrap prose"><ul>{lis}</ul></div></section>'
     pages[idx] = page(idx, "Immigration guides: Visa Bulletin and UK sponsor register explained | VisaTide",
-                      "Plain-English guides to reading the U.S. Visa Bulletin and the UK register of licensed sponsors.", body, "guides")
+                      "Plain-English guides to the U.S. Visa Bulletin, green card backlogs, the H-1B lottery, UK visa sponsorship and salary rules, and Express Entry draws.", body, "guides")
     for g in GUIDES:
         u = f"{idx}{g['slug']}/"
         src = "".join(f'<li><a href="{s}" rel="noopener">{e(t)}</a></li>' for t, s in g["sources"])

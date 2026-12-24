@@ -343,7 +343,7 @@ def uk_pages(pages):
 <p class="sub">A move from A to B rating usually means the Home Office found compliance problems; a B-rated sponsor cannot assign new certificates of sponsorship until it follows an action plan.</p>
 {ctable(d["rating_changes"], [("Organisation", "name"), ("Town", "town"), ("Route", "route"), ("From", "from"), ("To", "to")])}</div></section>"""
         pages[f"/uk/sponsor-register/changes/{v}/"] = page(f"/uk/sponsor-register/changes/{v}/", f"UK sponsor register changes, {human(v)} | VisaTide",
-            f"{len(d['added'])} sponsors added, {len(d['removed'])} removed and {len(d['rating_changes'])} rating changes in the {human(v)} Home Office register.", body, "uk")
+            f"{len(d['added'])} sponsors added, {len(d['removed'])} removed and {len(d['rating_changes'])} rating changes in the {human(v)} Home Office register of licensed sponsors, with the town and route of each.", body, "uk")
 
     # ---- running lists across every update: added, removed, downgraded (100 per page, newest first)
     PER = 100
@@ -759,7 +759,7 @@ def build():
     pages["/open-data/"] = page("/open-data/", "Open data: Express Entry draws and UK going rates as CSV | VisaTide",
                                 "Download every Express Entry draw since 2015 and the UK Skilled Worker going rates table as free CSV files, with sources and licences.",
                                 opendata.page_body(intro, _counts, e), "about")
-    pages["/about/"] = page("/about/", "About the data | VisaTide", "Sources, collection method and limits of VisaTide's immigration data.", about, "about")
+    pages["/about/"] = page("/about/", "About the data | VisaTide", "Where VisaTide's immigration data comes from: the official sources, how each dataset is collected and updated, who runs the site and the limits of the data.", about, "about")
 
     privacy = intro("Privacy", "What VisaTide collects about visitors.")
     privacy += """<section><div class="wrap"><div class="prose">
@@ -830,7 +830,7 @@ def build():
 <h2>Corrections</h2><p>We fix confirmed errors as soon as we can and do not hide them. To report one, see the <a href="/contact/">contact page</a>.</p>
 <h2>Not professional advice</h2><p>Everything on the site is general information to help you understand official data and rules. It is not legal, tax or professional advice for your situation.</p>
 </div></section>"""
-    pages["/editorial-policy/"] = page("/editorial-policy/", "Editorial policy | VisaTide", "How VisaTide collects, checks, updates and corrects its information.", ed)
+    pages["/editorial-policy/"] = page("/editorial-policy/", "Editorial policy | VisaTide", "How VisaTide collects, checks, updates and corrects the immigration data and guides it publishes, and how to report an error or an out-of-date figure.", ed)
 
     nf = intro("Page not found", 'The address may have changed. Try the <a href="/" style="color:#fff">home page</a>.')
     pages["/404.html"] = page("/404.html", "Page not found | VisaTide", "Page not found.", nf)
