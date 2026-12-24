@@ -105,7 +105,7 @@ def page(path, title, desc, body, current=""):
 <footer class="foot"><div class="wrap">
 <div><b>VisaTide</b>Public government immigration data, kept with its history. Not legal advice and not affiliated with any government.</div>
 <div><b>Data</b><ul><li><a href="/canada/express-entry/draws/">Express Entry draws</a></li><li><a href="/canada/express-entry/crs-calculator/">CRS calculator</a></li><li><a href="/canada/express-entry/clb-converter/">IELTS to CLB converter</a></li><li><a href="/uk/sponsor-register/">UK sponsor register</a></li><li><a href="/uk/skilled-worker-salary-calculator/">Skilled Worker salary calculator</a></li><li><a href="/us/visa-bulletin/">Visa Bulletin</a></li><li><a href="/us/uscis/monthly/">USCIS backlog</a></li></ul></div>
-<div><b>About</b><ul><li><a href="/about/">About the data</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/open-data/">Open data</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><b>About</b><ul><li><a href="/about/">About the data</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/open-data/">Open data</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 </div>
 <div class="wrap" style="margin-top:18px;font-size:13px;opacity:.8">VisaTide is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom.</div>
 </footer>
@@ -741,8 +741,14 @@ def build():
 <p>Automated jobs check each source on a schedule and save every new version. Each version is compared with the one before it to find what changed. If a file looks wrong, for example its columns change or a large share of records disappears at once, nothing is published until a person has checked it.</p>
 <h2>What it can’t tell you</h2>
 <p>VisaTide shows public government data as published. It does not predict outcomes and is not legal advice. Removal from the sponsor register, for example, can mean a revoked licence, a surrendered licence or a change of name; the register itself does not say which. Always confirm with the official source before acting.</p>
+<h2>Who runs VisaTide</h2>
+<p>VisaTide is published by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821) that builds data tools under the name Zync AI Labs. The site is edited by Sahir Gür. It is independent: it is not run by, paid by or affiliated with any government agency, law firm or consultancy.</p>
+<p>The site exists because immigration figures are published in separate places by separate agencies, and older versions disappear when a new one comes out. We collect the official figures, keep every version, and show what changed, with a link back to the source on each page so you can check it yourself.</p>
+<h2>How pages are written</h2>
+<p>Tables and charts are generated directly from the official files, so a figure on the site is the figure in the source. The guides and the explanations around the tables are written and reviewed by the editor from the primary sources listed on each page: the Visa Bulletin, USCIS reports, IRCC rounds of invitations, the Home Office register and the Immigration Rules. When a rule or figure cannot be confirmed in an official source, it is left out, not estimated.</p>
+<p>The site is free to read and is paid for by advertising. Advertisers have no say in what is published. See the <a href="/editorial-policy/">editorial policy</a> for how updates and corrections work.</p>
 <h2>Corrections</h2>
-<p>If you spot an error, email <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
+<p>If you spot an error, email <a href="mailto:info@visatide.com">info@visatide.com</a> with the page address and, if you can, a link to the official source. Confirmed errors are fixed, usually within the week.</p>
 </div></div></section>"""
     pages["/open-data/"] = page("/open-data/", "Open data: Express Entry draws and UK going rates as CSV | VisaTide",
                                 "Download every Express Entry draw since 2015 and the UK Skilled Worker going rates table as free CSV files, with sources and licences.",
@@ -760,21 +766,55 @@ def build():
 <h2>Advertising</h2>
 <p>VisaTide shows ads served by Google AdSense, which keeps the site free. Google and its partners use cookies to show ads and measure them, and may personalise ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com">Google’s Ad Settings</a>, and learn more in <a href="https://policies.google.com/technologies/ads">how Google uses cookies in advertising</a>.</p>
 <p>Visitors in the United Kingdom, the European Economic Area and Switzerland are asked for consent before any advertising or analytics cookies are used.</p>
-<p>Questions: <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
+<h2>Cookies</h2>
+<p>The site itself sets no cookies of its own for sign-in or tracking. The cookies you may see come from the two Google services above: Google Analytics (names beginning <code>_ga</code>) and Google advertising cookies. You can delete or block cookies in your browser settings at any time; the site keeps working without them.</p>
+<h2>What we do not do</h2>
+<p>We do not sell personal data, we do not build profiles of visitors, and we do not ask for your name, email address or any document to use the site. If you email us, we use your address only to reply.</p>
+<h2>Where data is processed</h2>
+<p>The site is hosted by Hostinger. Google processes analytics and advertising data on its own servers, which may be outside the United Kingdom and the European Economic Area, under the safeguards described in Google’s own privacy policy.</p>
+<h2>Your rights</h2>
+<p>Under UK and EU data protection law you can ask for a copy of the personal data we hold about you, ask us to correct or delete it, and object to or restrict its use. Because the site has no accounts, we normally hold nothing that identifies you unless you have emailed us. To make a request, write to <a href="mailto:info@visatide.com">info@visatide.com</a>. You also have the right to complain to your data protection authority; in the United Kingdom that is the Information Commissioner’s Office (ico.org.uk).</p>
+<h2>Children</h2>
+<p>The site is written for adults and is not directed at children.</p>
+<h2>Changes to this page</h2>
+<p>If the way the site handles data changes, this page is updated first. Last updated 24 December 2026.</p>
+<p>Questions: <a href="mailto:info@visatide.com">info@visatide.com</a>.</p>
 </div></div></section>"""
-    pages["/privacy/"] = page("/privacy/", "Privacy | VisaTide", "What VisaTide collects about visitors.", privacy)
+    pages["/privacy/"] = page("/privacy/", "Privacy policy | VisaTide", "What VisaTide collects about visitors, the cookies Google sets for analytics and ads, and your data protection rights.", privacy)
 
     # ---- trust pages
     contact = intro("Contact", "How to reach the people behind VisaTide.", [("/", "VisaTide"), ("/contact/", "Contact")])
     contact += """<section><div class="wrap prose">
 <p>VisaTide is an independent site published by ZAL Enterprise Ltd (Zync AI Labs) and edited by Sahir Gür (<a href="https://sahirgur.com/">sahirgur.com</a>). It is not affiliated with any government agency.</p>
-<h2>Email</h2><p><a href="mailto:info@sahirgur.com">info@sahirgur.com</a>. We read every message and usually reply within two working days.</p>
+<h2>Email</h2><p><a href="mailto:info@visatide.com">info@visatide.com</a>. We read every message and usually reply within two working days.</p>
 <h2>Corrections</h2><p>If a number, rule or link on the site is wrong or out of date, please tell us the page address and what you found, with a link to the official source if you have one. We check every report against the source and fix confirmed errors, usually the same week.</p>
 <h2>What we cannot help with</h2><p>We cannot give advice on individual cases, file applications or contact agencies on your behalf. For that, please speak to a qualified professional.</p>
 <h2>Company details</h2>
 <p>VisaTide is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom.</p>
 </div></section>"""
-    pages["/contact/"] = page("/contact/", "Contact | VisaTide", "How to contact VisaTide and report a correction.", contact)
+    terms = intro("Terms of use", "The rules for using VisaTide.", [("/", "VisaTide"), ("/terms/", "Terms of use")])
+    terms += """<section><div class="wrap prose">
+<p>These terms apply to everyone who uses visatide.com (the “site”). The site is published by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821), registered office 128 City Road, London, EC1V 2NX, United Kingdom. By using the site you agree to these terms.</p>
+<h2>What the site is</h2>
+<p>VisaTide publishes public government data and explanations of official rules. It is general information. It is not legal, immigration, tax or other professional advice, and using the site does not create a client or advisory relationship with us.</p>
+<h2>Accuracy</h2>
+<p>We take care to copy official data correctly and to keep it current, and every page links to its source. Even so, official sources change, sometimes without notice, and mistakes can happen. The official source always prevails over this site. Check it, or ask a qualified professional, before you make a decision that matters.</p>
+<h2>Using the content</h2>
+<p>You may read, link to, quote and share pages of the site for personal or professional use, with a link back to the page. The underlying government data remains subject to the terms of the agency that published it. Our own text, charts, design and code belong to ZAL Enterprise Ltd. Please do not copy the site in bulk, republish it as your own, or load it with automated tools in a way that disrupts it.</p>
+<h2>Calculators and tools</h2>
+<p>The calculators and checkers on the site give estimates from the published rules and the values you enter. They are aids to understanding, not decisions by any authority.</p>
+<h2>Advertising and links</h2>
+<p>The site shows advertising served by Google and links to official and other third-party websites. We do not control those sites or adverts and are not responsible for their content.</p>
+<h2>Liability</h2>
+<p>The site is provided free of charge and “as is”. To the extent the law allows, ZAL Enterprise Ltd is not liable for loss or damage arising from use of, or reliance on, the site. Nothing in these terms limits liability that cannot be limited by law.</p>
+<h2>Privacy</h2>
+<p>How we handle visitor data is set out in the <a href="/privacy/">privacy policy</a>.</p>
+<h2>Changes and governing law</h2>
+<p>We may update these terms; the date below shows the latest version. These terms are governed by the law of England and Wales. Last updated 24 December 2026.</p>
+<p>Questions: <a href="mailto:info@visatide.com">info@visatide.com</a>.</p>
+</div></section>"""
+    pages["/terms/"] = page("/terms/", "Terms of use | VisaTide", "The terms for using VisaTide: what the site is, how its content may be used, accuracy and liability.", terms)
+    pages["/contact/"] = page("/contact/", "Contact VisaTide: email and corrections", "How to contact VisaTide, report a correction or an out-of-date figure, and the company details of the publisher.", contact)
     ed = intro("Editorial policy", "How VisaTide collects, checks and updates the information it publishes.", [("/", "VisaTide"), ("/editorial-policy/", "Editorial policy")])
     ed += """<section><div class="wrap prose">
 <h2>What we publish</h2><p>Immigration data for the United States, Canada and the United Kingdom, presented as tables, charts and calculators, and guides that explain how to read it.</p>
