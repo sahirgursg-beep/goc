@@ -25,6 +25,7 @@ OGL_UK = "https://www.nationalarchives.gov.uk/doc/open-government-licence/versio
 OGL_CA = "https://open.canada.ca/en/open-government-licence-canada"
 PD_US = "https://www.usa.gov/government-copyright"  # U.S. federal government works are in the public domain
 
+LANG_HOMES = {"/es/": "es", "/zh/": "zh-Hans"}
 CRUMBS = re.compile(r'<div class="crumbs">(.*?)</div>', re.S)
 LINK = re.compile(r'<a href="([^"]+)">(.*?)</a>', re.S)
 GUIDE = re.compile(r"^/guides/([^/]+)/$")
@@ -41,8 +42,14 @@ def graph(path, body, site, site_name, site_desc, guides=None, reviewed=None, da
     site_ref = {"@id": site + "/#website"}
     if path == "/":
         nodes.append(ORG)
+        nodes.append({"@type": "Organization", "@id": site + "/#brand", "name": site_name, "url": site + "/",
+                      "logo": {"@type": "ImageObject", "url": site + "/assets/logo-512.png", "width": 512, "height": 512},
+                      "image": site + "/assets/og.png", "parentOrganization": {"@id": ORG["@id"]}})
         nodes.append({"@type": "WebSite", "@id": site + "/#website", "name": site_name, "url": site + "/",
-                      "description": site_desc, "inLanguage": "en", "publisher": {"@id": ORG["@id"]}})
+                      "description": site_desc, "inLanguage": "en", "image": site + "/assets/og.png",
+                      "publisher": {"@id": site + "/#brand"}})
+    elif path in LANG_HOMES:
+        nodes.append({"@type": "CollectionPage", "url": url, "inLanguage": LANG_HOMES[path], "isPartOf": site_ref})
     m = CRUMBS.search(body)
     if m:
         items = [(u, _text(t)) for u, t in LINK.findall(m.group(1))]
