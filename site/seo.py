@@ -65,6 +65,7 @@ def graph(path, body, site, site_name, site_desc, guides=None, reviewed=None, da
     if found:
         art = {"@type": "Article", "headline": found["title"][:110], "description": found.get("desc", ""),
                "mainEntityOfPage": url, "url": url, "inLanguage": "en", "isPartOf": site_ref,
+               "image": site + "/assets/og.png",
                "author": EDITOR, "publisher": {"@id": ORG["@id"], "@type": "Organization", "name": ORG["name"]}}
         if found.get("reviewed") or reviewed:
             art["dateModified"] = found.get("reviewed") or reviewed
