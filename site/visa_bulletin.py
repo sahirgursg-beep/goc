@@ -148,7 +148,7 @@ f.addEventListener('input',go);f.addEventListener('change',go);go();}})();</scri
 <p>If you are applying for adjustment of status inside the United States, USCIS says each month which of the two charts it will accept. Check <a href="{USCIS_CHART}" rel="noopener">USCIS’s adjustment of status filing charts page</a> before you file.</p>
 <p class="note">Source: U.S. Department of State, <a href="{SOURCE}" rel="noopener">Visa Bulletin</a>, {mname}. VisaTide is not affiliated with the State Department or USCIS. Always confirm with the official bulletin before filing.</p>
 </div></div></section>"""
-    pages[BASE + "/"] = page(BASE + "/", f"Visa Bulletin {mname}: final action dates and dates for filing | VisaTide",
+    pages[BASE + "/"] = page(BASE + "/", f"Visa Bulletin {mname}: final action and filing dates",
                              f"The {mname} Visa Bulletin: EB-1, EB-2, EB-3 and family final action dates and dates for filing for India, China, Mexico, the Philippines and all other countries, with a priority date checker.",
                              body, "vb")
     for m in months:
@@ -230,7 +230,7 @@ f.addEventListener('input',go);f.addEventListener('change',go);go();}})();</scri
 <p>Your priority date is shown on your I-797 notice. When it is earlier than the <b>final action date</b> for your country, a visa number is available and the case can be approved. The <b>date for filing</b> is usually later: it shows who may already submit documents. “Current” means there is no queue. The last column shows how far the final action date lies behind the bulletin month; it describes today’s cutoff and is not a forecast of how long a new applicant will wait.</p></div>
 <p class="sub" style="margin-top:12px">Choose a country for its history and what the dates mean. <a href="/guides/how-to-read-the-visa-bulletin/">How to read the Visa Bulletin</a>{GUIDE_LINKS.get(k, "")}</p>
 <p class="note">Source: U.S. Department of State, <a href="{SOURCE}" rel="noopener">Visa Bulletin</a>, {mname}.</p></div></section>"""
-        pages[kurl] = page(kurl, f"{SHORT[k]} Visa Bulletin {mname}: final action and filing dates by country | VisaTide",
+        pages[kurl] = page(kurl, f"{SHORT[k]} Visa Bulletin {mname}: dates by country",
                            f"{SHORT[k]} ({NAMES[k].split(': ', 1)[-1]}) in the {mname} Visa Bulletin: final action dates and dates for filing for India, China, Mexico, the Philippines and all other countries.", b, "vb")
         for c, cn in COUNTRIES:
             u = f"{kurl}{cslug[c]}/"
