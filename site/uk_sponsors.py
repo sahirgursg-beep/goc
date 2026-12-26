@@ -90,6 +90,76 @@ def pager(url, n, total_pages, letters):
     return nav, jump
 
 
+ROUTES = {  # what each route is for, in one or two sentences (GOV.UK visa pages)
+    "Skilled Worker": "The main route for people with a job offer in an eligible skilled occupation. The job must meet a salary threshold and the going rate for its occupation code.",
+    "Global Business Mobility: Senior or Specialist Worker": "For managers and specialists transferred to the UK by an overseas employer linked to the UK sponsor. It does not lead to settlement.",
+    "Global Business Mobility: Graduate Trainee": "For recent graduates on a structured training program who are transferred to the UK by the group they already work for.",
+    "Global Business Mobility: UK Expansion Worker": "For overseas businesses sending staff to set up their first branch or subsidiary in the UK.",
+    "Global Business Mobility: Service Supplier": "For overseas workers and self-employed professionals providing services in the UK under a contract covered by a trade agreement.",
+    "Global Business Mobility: Secondment Worker": "For staff seconded to the UK as part of a high-value contract or investment by their overseas employer.",
+    "Tier 2 Ministers of Religion": "For ministers, missionaries and members of religious orders taking up a role in a faith community. The register still uses the old Tier 2 name.",
+    "Religious Worker": "For temporary, non-pastoral religious work, such as living and working in a religious order.",
+    "Creative Worker": "For actors, dancers, musicians, film crew and other people coming to work temporarily in the creative industries.",
+    "Charity Worker": "For unpaid voluntary work for a charity. It is a temporary route.",
+    "International Sportsperson": "For elite sportspeople and qualified coaches endorsed by the governing body of their sport.",
+    "Government Authorised Exchange": "For work experience, training, research or fellowships under an approved exchange scheme.",
+    "International Agreement": "For work covered by international law or treaty, such as staff of overseas governments and private servants in diplomatic households.",
+    "Scale-up": "For skilled jobs at fast-growing UK businesses. After six months the worker can change employer without a new sponsor.",
+    "Seasonal Worker": "For seasonal farm and poultry work arranged through an approved scheme operator.",
+}
+
+
+def pct(a, b):
+    v = a * 100 / b if b else 0
+    return f"{v:.0f}%" if v >= 10 else f"{v:.1f}%"
+
+
+def _and(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def route_text(r, lst, orgs, towns, town_url, fmt):
+    """How large a route is, how concentrated, and what its sponsors also hold."""
+    n = len(lst)
+    name = lambda k: f'<a href="{town_url[k]}">{e(towns[k])}</a>' if k in town_url else e(towns[k])
+    tc = Counter(o["tkey"] for o in lst if o["tkey"] != "other")
+    (k1, n1), top5 = tc.most_common(1)[0], sum(v for _, v in tc.most_common(5))
+    out = f"<p>{e(ROUTES[r])}</p>" if r in ROUTES else ""
+    out += (f"<p>{fmt(n)} of the {fmt(len(orgs))} organisations on the register{", " + pct(n, len(orgs)) + "," if n * 1000 >= len(orgs) / 2 else ""} are licensed for it. ")
+    if n >= 50:
+        out += f"They are spread over {fmt(len(tc))} towns and cities. {name(k1)} alone has {fmt(n1)} ({pct(n1, n)}), and the five largest places together have {pct(top5, n)}."
+        allt = sum(o["tkey"] == k1 for o in orgs)
+        out += f" For comparison, {e(towns[k1])} has {pct(allt, len(orgs))} of all sponsors, so this route is {'more' if n1 / n > allt / len(orgs) * 1.15 else 'less' if n1 / n < allt / len(orgs) * 0.85 else 'about as'} concentrated there {'than' if not 0.85 <= (n1 / n) / (allt / len(orgs)) <= 1.15 else 'as'} the register as a whole."
+    out += "</p>"
+    only = sum(len(o["routes"]) == 1 for o in lst)
+    also = Counter(x for o in lst for x in o["routes"] if x != r).most_common(2)
+    b = sum("B" in o["ratings"] for o in lst)
+    out += f"<p>{fmt(only)} of them ({pct(only, n)}) are licensed for this route only."
+    if also:
+        out += f" Among the others, the most common other {'licences are' if len(also) > 1 else 'licence is'} {_and([f'{e(x)} ({fmt(c)})' for x, c in also])}."
+    out += f" {'None has' if not b else fmt(b) + (' has' if b == 1 else ' have')} a B rating on the register.</p>"
+    return f'<div class="prose" style="margin-bottom:28px"><h2>The {e(r)} route in numbers</h2>{out}</div>'
+
+
+def town_text(name, lst, n_all, route_tot, rank, big, towns, town_url, fmt):
+    """What sets one town apart from the national mix, and which places are of similar size."""
+    n = len(lst)
+    rc = Counter(x for o in lst for x in o["routes"])
+    ratio = sorted(((c / n) / (route_tot[x] / n_all), x, c) for x, c in rc.items() if c >= 10)
+    out = ""
+    if ratio and ratio[-1][0] >= 1.3:
+        q, x, c = ratio[-1]
+        out += f"<p>Compared with the whole register, {e(name)} stands out for <b>{e(x)}</b>: {pct(c, n)} of its sponsors hold that licence, against {pct(route_tot[x], n_all)} nationally, or {q:.1f} times the usual share.</p>"
+    else:
+        out += f"<p>The mix of routes in {e(name)} is close to the national one: no route with at least ten sponsors here is much more common than on the register as a whole.</p>"
+    around = [k for i, (_, k) in enumerate(big, 1) if i != rank and abs(i - rank) <= 2]
+    size = dict((k, c) for c, k in big)
+    out += f"<p>Places with a similar number of sponsors: {_and([f'<a href={chr(34)}{town_url[k]}{chr(34)}>{e(towns[k])}</a> ({fmt(size[k])})' for k in around])}.</p>"
+    out += ("<p>The town is the one each organisation gave the Home Office, usually its registered or head office. A company listed elsewhere can have jobs here, and one listed here can place workers in other parts of the UK, "
+            f'so also <a href="{BASE}/search/">search by employer name</a>.</p>')
+    return out
+
+
 NOTE = ('<p class="note">Being on the register means the Home Office has licensed the organisation to sponsor workers on the routes shown. '
         'It does not mean the organisation is hiring or will sponsor you. Source: Home Office, Register of licensed sponsors: workers, '
         'published on GOV.UK under the Open Government Licence v3.0.</p>')
@@ -186,7 +256,8 @@ def build(pages, page, intro, fmt, human, data_dir, dist, version, thin=None):
                      f'{one / n * 100:.0f}% of its sponsors are licensed for a single route; the rest can sponsor on two or more. '
                      f'{"None of them is" if b == 0 else f"{fmt(b)} ({b / n * 100:.1f}%) are"} B-rated, compared with {nat_b / len(orgs) * 100:.1f}% nationally.</p>'
                      f'<h3>Sponsors by visa route</h3><div class="tablewrap" style="max-width:760px"><table><thead><tr><th>Route</th><th class="num">Sponsors</th><th class="num">Share here</th><th class="num">Share of UK total</th></tr></thead>'
-                     f'<tbody>{rrows}</tbody></table></div><p class="note">An organisation can hold more than one route, so shares add up to more than 100%.</p></div>')
+                     f'<tbody>{rrows}</tbody></table></div><p class="note">An organisation can hold more than one route, so shares add up to more than 100%.</p>'
+                     f'<div class="prose"><h3>How {e(name)} compares</h3>{town_text(name, lst, len(orgs), route_tot, rank, big, towns, town_url, fmt)}</div></div>')
         cards = (f'<div class="wrap grid" style="margin-bottom:28px"><div class="card"><div class="k">Licensed organisations</div><div class="v">{fmt(n)}</div><div class="n">in {e(name)}</div></div>'
                  f'<div class="card"><div class="k">Licensed for Skilled Worker</div><div class="v">{fmt(sw)}</div><div class="n">{sw / n * 100:.0f}% of them</div></div>'
                  f'<div class="card"><div class="k">B-rated</div><div class="v">{fmt(b)}</div><div class="n">cannot assign new certificates until compliant</div></div></div>') + extra
@@ -212,7 +283,7 @@ def build(pages, page, intro, fmt, human, data_dir, dist, version, thin=None):
         route_url[r] = url
         tc = Counter(o["tkey"] for o in lst)
         top = "".join(f'<tr><td>{f"<a href={chr(34)}{town_url[k]}{chr(34)}>{e(towns[k])}</a>" if k in town_url else e(towns[k] or "Not stated")}</td><td class="num">{fmt(n)}</td></tr>' for k, n in tc.most_common(10))
-        head = f'<div class="wrap" style="margin-bottom:28px"><h2>Where they are</h2><div class="tablewrap" style="max-width:560px"><table><thead><tr><th>Town</th><th class="num">Sponsors</th></tr></thead><tbody>{top}</tbody></table></div></div>'
+        head = f'<div class="wrap" style="margin-bottom:28px">{route_text(r, lst, orgs, towns, town_url, fmt)}<h2>Where they are</h2><div class="tablewrap" style="max-width:560px"><table><thead><tr><th>Town</th><th class="num">Sponsors</th></tr></thead><tbody>{top}</tbody></table></div></div>'
         list_pages(pages, page, intro, url, f"{r} sponsors in the UK: {fmt(len(lst))} licensed organisations",
                    f"All {fmt(len(lst))} Home Office licensed sponsors for the {r} route and the towns with the most of them, from the register dated {vtxt}.",
                    f"Organisations licensed to sponsor workers on the {e(r)} route. Register version {vtxt}.", crumbs, lst, True, head_html=head)

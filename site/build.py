@@ -5,7 +5,7 @@ Usage: python3 site/build.py   (from the repo root)
 """
 import csv, html, json, re, shutil, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-import uk_sponsors, crs, clb, visa_bulletin, guides, salary, ee_year, seo, opendata
+import uk_sponsors, crs, clb, visa_bulletin, guides, salary, ee_comment, ee_year, seo, opendata
 from datetime import date, datetime, timedelta
 from pathlib import Path
 import seo_len
@@ -277,6 +277,8 @@ m.addEventListener('click',function(){{lim+=100;go();}});go();}})();
 <section style="padding-top:0"><div class="wrap">
 <h2>Cut-off scores over time</h2>
 {crs_chart(ds, months=60, autoscale=True)}
+<div style="height:28px"></div>
+<div class="prose">{ee_comment.text(label, ds, draws, fmt, human, year)}</div>
 <div style="height:28px"></div>
 <h2>By year</h2>
 <div class="tablewrap" style="max-width:720px"><table><thead><tr><th>Year</th><th class="num">Draws</th><th class="num">Invitations</th><th class="num">Lowest cut-off</th><th class="num">Highest cut-off</th></tr></thead><tbody>{yrows}</tbody></table></div>

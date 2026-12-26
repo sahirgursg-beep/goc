@@ -108,7 +108,31 @@ def _ee_table(year):
             f'from IRCC’s rounds of invitations. Updated automatically.</p>')
 
 
+_ROUTES = {}
+
+
+def _routes():
+    """{route: number of organisations} and the total, from the latest sponsor register."""
+    if not _ROUTES:
+        import uk_sponsors
+        orgs, _ = uk_sponsors.load(DATA)
+        for o in orgs:
+            for r in o["routes"]:
+                _ROUTES[r] = _ROUTES.get(r, 0) + 1
+        _ROUTES["*"] = len(orgs)
+    return _ROUTES
+
+
+def _route_count(route):
+    n, sw, tot = _routes().get(route, 0), _routes().get("Skilled Worker", 0), _routes()["*"]
+    ver = json.loads((DATA / "uk-sponsors" / "state.json").read_text())["version"]
+    return (f"<p>On the Home Office register dated {_d(ver)}, <b>{n:,}</b> of {tot:,} licensed organisations hold a {e(route)} licence. "
+            f"The Skilled Worker route has {sw:,}, or about {sw // max(n, 1):,} for every {e(route)} sponsor.</p>")
+
+
 def fill(body):
+    body = re.sub(r"<!--ROUTE:([^>]+?)-->", lambda m: _route_count(m.group(1)), body)
+    body = body.replace("<!--ROUTEROW-->", f'<tr><td>Licensed organisations</td><td>{_routes().get("Scale-up", 0):,}</td><td>{_routes().get("Skilled Worker", 0):,}</td></tr>') if "<!--ROUTEROW-->" in body else body
     body = re.sub(r"<!--VB:([A-Z0-9,]+)-->", lambda m: _vb_table(m.group(1).split(",")), body)
     body = re.sub(r"<!--VBWAIT:([A-Z0-9,]+)-->", lambda m: _vb_wait(m.group(1).split(",")), body)
     return re.sub(r"<!--EE:(\d{4})-->", lambda m: _ee_table(m.group(1)), body)
@@ -460,6 +484,88 @@ GUIDES = [
                     ("IRCC: Express Entry rounds of invitations, category-based selection", "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/submit-profile/rounds-invitations/category-based-selection.html"),
                     ("IRCC: Express Entry rounds of invitations", "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html"),
                     ("IRCC: Comprehensive Ranking System criteria", "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html")],
+    },
+    {
+        "slug": "f2a-visa-spouses-children-green-card-holders",
+        "title": "F2A visa: spouses and children of green card holders",
+        "short": "The F2A visa",
+        "desc": "Who qualifies for the F2A category, how long the wait is in the latest Visa Bulletin, why Mexico is different, and what changes when the sponsor becomes a U.S. citizen.",
+        "tool": ("/us/visa-bulletin/f2a/", "See this month’s F2A dates"),
+        "body": """
+<p>F2A is the family preference category for the <b>husband, wife or unmarried child under 21 of a green card holder</b>. It is the fastest of the family preference lines, because the law gives it a large share of the visas and lets most of them ignore the limit per country.</p>
+<h2>How long is the wait now?</h2>
+<p>The table shows how long before the bulletin month the people now reaching the front of the line had filed.</p>
+<!--VBWAIT:F2A-->
+<p>This is only the time spent waiting for a visa number. USCIS also has to approve the petition, and the green card application or consular interview comes after that. So a short wait in the table does not mean a green card within weeks.</p>
+<h2>Who qualifies</h2>
+<ul><li><b>The petitioner</b> is a lawful permanent resident.</li>
+<li><b>The beneficiary</b> is the resident’s spouse, or their unmarried child under 21.</li>
+<li><b>Derivatives:</b> the unmarried children under 21 of a spouse can be included in the same petition.</li></ul>
+<p>Unmarried sons and daughters aged 21 or over belong to <b>F2B</b>, a separate and much slower line. Green card holders cannot petition for married children, parents, brothers or sisters.</p>
+<h2>How many visas there are</h2>
+<p>The second preference as a whole, F2A and F2B together, gets at least 114,200 visas a year. F2A receives 77% of that number, which is about 87,900. Three quarters of the F2A visas are exempt from the 7% limit per country, so applicants from high-demand countries wait far less here than in the F-1, F-3 or F-4 categories.</p>
+<h2>Why Mexico has its own date</h2>
+<p>The bulletin splits F2A into two pools. The exempt visas go to applicants from every country, in order of priority date. The rest count toward the per-country limit and are open to every country except Mexico. Mexican applicants can use only the exempt pool, so their date is earlier than everyone else’s.</p>
+<h2>This month’s dates</h2>
+<!--VB:F2A-->
+<p>The two charts do different jobs. A visa can be issued only when your priority date is earlier than the <b>final action date</b>. The <b>dates for filing</b> chart lets you hand in documents or, in months when USCIS accepts that chart, file Form I-485 earlier. See <a href="/guides/how-to-read-the-visa-bulletin/">how to read the Visa Bulletin</a>.</p>
+<h2>If the petitioner becomes a U.S. citizen</h2>
+<p>The petition converts by itself; there is no need to start again.</p>
+<ul><li><b>A spouse, and an unmarried child under 21,</b> become immediate relatives. That category has no annual limit, so there is no priority date to wait for.</li>
+<li><b>A child who has turned 21</b> moves to F-1, or stays with F2B if that line is faster and they opt out in writing. The original priority date is kept.</li>
+<li><b>Children included only as derivatives of the spouse lose that place.</b> An immediate relative’s child cannot ride on the parent’s petition and needs one of their own. If the family has children on one petition, ask a lawyer before the naturalization date.</li></ul>
+<h2>Children close to 21</h2>
+<p>The Child Status Protection Act subtracts the time the petition was pending from the child’s age on the day a visa becomes available. USCIS gives this example: a child who is 21 years and 4 months old when the visa becomes available, and whose petition was pending for 6 months, has a protected age of 20 years and 10 months and still counts as a child. Two conditions apply: the child must remain unmarried, and must seek permanent residence within one year of the visa becoming available, for example by filing Form I-485.</p>
+<h2>The steps</h2>
+<ol><li><b>File Form I-130</b> for the spouse or child. The day USCIS receives it is the priority date.</li>
+<li><b>Watch the bulletin.</b> Compare the priority date with the F2A column for the beneficiary’s country of birth.</li>
+<li><b>In the United States:</b> a beneficiary who is eligible to adjust can file Form I-485 when the chart USCIS uses that month allows it.</li>
+<li><b>Abroad:</b> the National Visa Center collects the fees, the DS-260 form and the civil documents, and the consulate holds the interview.</li></ol>
+""",
+        "sources": [("U.S. Department of State: Visa Bulletin for December 2026 (statutory numbers and F2A note)", "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html"),
+                    ("8 U.S.C. 1153: allocation of immigrant visas", "https://www.law.cornell.edu/uscode/text/8/1153"),
+                    ("8 CFR 204.2: petitions for relatives and automatic conversion", "https://www.law.cornell.edu/cfr/text/8/204.2"),
+                    ("USCIS: Child Status Protection Act", "https://www.uscis.gov/green-card/green-card-processes-and-procedures/child-status-protection-act-cspa"),
+                    ("USCIS: Form I-130, Petition for Alien Relative", "https://www.uscis.gov/i-130")],
+    },
+    {
+        "slug": "uk-scale-up-visa-sponsors",
+        "title": "UK Scale-up visa: which companies can sponsor and how it works",
+        "short": "UK Scale-up visa",
+        "desc": "The Scale-up Worker visa explained: how many companies hold the licence, what makes a business a scale-up, the £39,100 salary rule and leaving after six months.",
+        "tool": ("/uk/sponsor-register/route/scale-up/", "See every Scale-up sponsor"),
+        "body": """
+<p>The Scale-up Worker visa lets a fast-growing UK company hire a skilled worker from abroad. Its attraction is freedom: after six months the worker can leave the sponsor and take another job without a new certificate. Its problem is that very few companies have the licence.</p>
+<h2>How many companies can sponsor</h2>
+<!--ROUTE:Scale-up-->
+<p>The full list, with towns and ratings, is on our <a href="/uk/sponsor-register/route/scale-up/">Scale-up sponsors page</a>. Being on it means the company may sponsor on this route. It does not mean it has a vacancy.</p>
+<h2>What makes a company a scale-up</h2>
+<p>There are two ways for a business to get the licence.</p>
+<ul><li><b>Standard pathway.</b> The business has grown by at least 20% a year on average over three years, in turnover or in staff, and had at least 10 employees at the start of the three years. The Home Office checks this against tax records held by HMRC.</li>
+<li><b>Endorsing body pathway.</b> For businesses too young to show three years of records. They need at least 10 employees, less than four years of HMRC history, an endorsement from an approved body and at least three of five growth signs, such as £1 million or more raised in a single funding round.</li></ul>
+<p>The licence lasts four years and cannot be renewed. After that a company that wants to keep sponsoring needs a licence for another route, usually Skilled Worker. Sponsors do not pay the Immigration Skills Charge for Scale-up workers.</p>
+<h2>What the worker needs</h2>
+<ul><li>A confirmed job offer from a licensed scale-up business for at least 6 months, with a certificate of sponsorship used within 3 months.</li>
+<li>A job on the list of eligible occupations.</li>
+<li>Pay of at least <b>£39,100 a year</b> or the going rate for the occupation, whichever is higher. You can look up going rates by code on our <a href="/uk/going-rates/">going rates pages</a>.</li>
+<li>English and enough savings, under the rules on GOV.UK.</li></ul>
+<p>The application fee is £937 for each person, plus the healthcare surcharge for each year of the stay.</p>
+<h2>After six months</h2>
+<p>The first visa lasts two years. For the first six months you work for the sponsor. After that you can stay, move to another employer, or work for yourself, with no new sponsor.</p>
+<p>The catch comes at the extension. You extend for three years at a time without a sponsor, but you must show that you earned the required salary in PAYE employment during at least half of your last stay. For a two-year visa that is at least 12 months. For a certificate issued on or after 22 July 2025 the figure is £39,100 a year. Self-employed income does not count, and if you hold two jobs at once only the higher salary counts. After five years you may be able to apply to settle.</p>
+<h2>Scale-up or Skilled Worker?</h2>
+<div class="tablewrap"><table><thead><tr><th></th><th>Scale-up</th><th>Skilled Worker</th></tr></thead><tbody>
+<!--ROUTEROW-->
+<tr><td>Changing employer</td><td>Free after 6 months</td><td>Needs a new sponsor and a new application</td></tr>
+<tr><td>Extension</td><td>Based on PAYE earnings, no sponsor needed</td><td>Needs a sponsor</td></tr>
+</tbody></table></div>
+<p>For most people the choice is made by the employer: if it holds only a Skilled Worker licence, that is the route. If you have an offer from a company on the Scale-up list, ask which licence it plans to use. For the salary rules on the main route, see the <a href="/guides/uk-skilled-worker-salary-threshold/">Skilled Worker salary threshold</a>.</p>
+""",
+        "sources": [("GOV.UK: Scale-up Worker visa", "https://www.gov.uk/scale-up-worker-visa"),
+                    ("GOV.UK: Scale-up Worker visa, your job", "https://www.gov.uk/scale-up-worker-visa/your-job"),
+                    ("GOV.UK: Scale-up Worker visa, extend your visa", "https://www.gov.uk/scale-up-worker-visa/extend-your-visa"),
+                    ("Home Office: Sponsor a Scale-up Worker, guidance for sponsors", "https://www.gov.uk/government/publications/sponsor-a-scale-up-worker/guidance-for-sponsors-sponsor-a-scale-up-worker-workers-and-temporary-workers-accessible"),
+                    ("Home Office: Register of licensed sponsors, workers", "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers")],
     },
 ]
 
