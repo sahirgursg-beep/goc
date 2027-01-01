@@ -96,7 +96,7 @@ def page(path, title, desc, body, current=""):
 <meta name="theme-color" content="#0B2545">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 {seo.script(seo.graph(path, body, SITE, "VisaTide", "Public immigration data for the US, UK and Canada, kept with its history: Express Entry draws, the UK sponsor register, UK going rates, the Visa Bulletin and USCIS backlogs.", guides.GUIDES, guides.REVIEWED, DATASETS))}<style>{CSS}</style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1543873596510156" crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9891895184059494" crossorigin="anonymous"></script>
 </head>
 <body>
 {GTM_BODY}
